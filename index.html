@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>두부쌤과 꿈 찾기 동사로 나의 적성과 직업을 찾아봐요</title>
+<style>
+:root{
+  --ink:#4b3f5c;
+  --muted:#837896;
+  --pink:#ff9ebb;
+  --pink-soft:#fff0f6;
+  --lav:#a594f9;
+  --lav-soft:#f4f0ff;
+  --sky:#90d5ff;
+  --sky-soft:#eef8ff;
+  --panel:rgba(255,255,255,0.92);
+  --shadow:0 14px 36px rgba(154,132,199,0.14);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255,205,226,0.68) 0%, transparent 38%),
+    radial-gradient(circle at 88% 14%, rgba(203,232,255,0.72) 0%, transparent 40%),
+    radial-gradient(circle at 80% 88%, rgba(226,216,255,0.65) 0%, transparent 42%),
+    linear-gradient(135deg, #fff6fa 0%, #f6f3ff 52%, #eff8ff 100%);
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.wrap{max-width:1000px;margin:auto;padding:24px 16px 70px}
+
+@keyframes floatDubu {
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+.dubu-hero{
+  width:124px;height:124px;object-fit:cover;
+  border-radius:28px;border:3.5px solid #fff;
+  box-shadow:0 10px 24px rgba(165,148,249,0.28);
+  flex:none;animation:floatDubu 3.4s ease-in-out infinite;
+  background:linear-gradient(135deg,#ffe9f2,#eef6ff);
+}
+
+header{
+  display:flex;align-items:center;gap:22px;
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(12px);
+  border:1.5px solid #fff;border-radius:30px;
+  padding:20px 26px;box-shadow:var(--shadow);
+}
+.tag{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(100deg,#ffe4ef,#ece8ff);
+  color:#7a5ea8;border-radius:999px;
+  padding:6px 13px;font-size:12px;font-weight:800;margin-bottom:8px;
+}
+h1{font-size:clamp(22px,3.8vw,32px);line-height:1.25;margin:0 0 8px;letter-spacing:-1px}
+header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
+
+/* 진행 바 */
+.progress-wrap{margin:22px 0 18px}
+.progress{
+  height:11px;background:rgba(255,255,255,0.85);
+  border-radius:999px;overflow:hidden;padding:2px;
+  box-shadow:inset 0 1px 4px rgba(138,120,175,0.16);
+}
+.bar{
+  height:100%;width:16.6%;
+  background:linear-gradient(90deg,#ff9ebb,#c4a7ff,#8fd3ff);
+  border-radius:999px;transition:width .4s cubic-bezier(.34,1.35,.64,1);
+}
+.steps{
+  display:flex;justify-content:space-between;
+  font-size:12.5px;color:var(--muted);margin-top:8px;font-weight:700;padding:0 4px;
+}
+
+.panel{
+  background:var(--panel);backdrop-filter:blur(12px);
+  border:1.5px solid #fff;border-radius:30px;
+  padding:clamp(20px,4vw,32px);box-shadow:var(--shadow);margin:18px 0;
+}
+.step-head{
+  background:linear-gradient(120deg,#fff4f9 0%,#f5f2ff 100%);
+  border:1.5px solid #f2e8fa;border-radius:22px;
+  padding:16px 20px;margin-bottom:22px;
+}
+.step-head h2{font-size:21px;margin:0 0 6px;letter-spacing:-.6px}
+.step-head p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+
+/* INTRO 유튜브 일러스트 이동 버튼 */
+.yt-illust-btn{
+  display:block;
+  text-decoration:none;
+  border-radius:26px;
+  overflow:hidden;
+  border:3px solid #ffffff;
+  box-shadow:0 12px 30px rgba(165,148,249,0.22);
+  transition:transform .24s cubic-bezier(.34,1.56,.64,1), box-shadow .24s ease;
+  background:#fff;
+  max-width:680px;
+  margin:0 auto;
+}
+.yt-illust-btn:hover{
+  transform:translateY(-5px) scale(1.01);
+  box-shadow:0 18px 36px rgba(255,148,184,0.32);
+}
+.yt-illust-btn svg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.yt-illust-caption{
+  padding:14px 20px;
+  background:linear-gradient(100deg,#fff5fa,#f4f0ff);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border-top:1.5px solid #f1e6fa;
+}
+.yt-illust-caption strong{font-size:15px;color:var(--ink)}
+.yt-illust-caption span{
+  background:linear-gradient(120deg,#ff7aa8,#ff9ebb);
+  color:#fff;font-size:12.5px;font-weight:800;
+  padding:6px 14px;border-radius:999px;
+}
+
+.video-source{
+  margin-top:16px;padding:13px 16px;
+  background:#faf8ff;border:1.5px solid #ece4f8;border-radius:16px;
+  font-size:13px;color:var(--muted);line-height:1.6;
+}
+.video-source a{color:#7a5ea8;font-weight:800;text-decoration:none}
+.video-source a:hover{text-decoration:underline}
+
+.field{margin:20px 0}
+.field label,.field .q{display:block;font-weight:800;margin-bottom:10px;font-size:15px}
+input[type=text]{
+  width:100%;padding:13px 16px;border:1.5px solid #e6def3;
+  border-radius:16px;background:#fff;color:var(--ink);outline:none;transition:.2s;
+}
+input[type=text]:focus{border-color:var(--lav);box-shadow:0 0 0 4px rgba(165,148,249,0.16)}
+
+/* 활동1 직업 입력 & 하트 선택 */
+.add-row{display:flex;gap:10px;margin-bottom:14px}
+.add-btn{
+  flex:none;padding:0 20px;border-radius:16px;font-weight:800;
+  background:linear-gradient(120deg,#ff9ebb,#a594f9);color:#fff;
+  box-shadow:0 5px 14px rgba(165,148,249,0.28);
+}
+.job-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.job-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 14px;border-radius:999px;
+  background:#fff;border:1.5px solid #ebe4f5;
+  font-size:13.5px;font-weight:700;cursor:pointer;transition:.2s;
+}
+.job-chip:hover{border-color:#d4c6f7;transform:translateY(-1px)}
+.job-chip.loved{
+  background:linear-gradient(120deg,#fff0f6,#f2edff);
+  border-color:#ff8fb5;color:#b84371;
+  box-shadow:0 4px 12px rgba(255,143,181,0.24);
+}
+.job-chip .del{font-size:11.5px;color:#b5a9c7;margin-left:3px}
+
+/* 동사 필터 & 칩 */
+.counter-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#f4f0ff;color:#6c55a8;border-radius:999px;
+  padding:6px 14px;font-size:13px;font-weight:800;margin-bottom:12px;
+}
+.counter-pill.done{background:#ffe5f0;color:#b84371}
+.filter-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.f-tab{
+  padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;
+  background:#fff;color:var(--muted);border:1.5px solid #ebe4f5;transition:.18s;
+}
+.f-tab.active{
+  background:#ede7ff;color:#654ca8;border-color:#c4b2f5;font-weight:800;
+}
+.verb-grid{display:flex;flex-wrap:wrap;gap:8px}
+.verb-btn{
+  padding:9px 15px;border-radius:999px;
+  background:#fff;border:1.5px solid #ebe4f5;
+  color:var(--ink);font-size:13.8px;font-weight:700;
+  transition:.18s;box-shadow:0 3px 9px rgba(154,132,199,0.06);
+}
+.verb-btn:hover{border-color:#cbbef7;transform:translateY(-1px)}
+.verb-btn.selected{
+  background:linear-gradient(120deg,#ff94b8,#9e8df5);
+  color:#fff;border-color:transparent;
+  box-shadow:0 5px 14px rgba(165,148,249,0.32);
+}
+.selected-preview{
+  margin-top:16px;padding:12px 15px;border-radius:16px;
+  background:#faf8ff;border:1.5px dashed #d6c8f5;
+  font-size:13px;color:#6d58a3;line-height:1.6;
+}
+
+/* 버튼 */
+.btnrow{display:flex;gap:12px;justify-content:space-between;margin-top:28px;flex-wrap:wrap}
+.btn{padding:14px 26px;border-radius:999px;font-weight:800;font-size:15px;transition:.2s}
+.primary{
+  background:linear-gradient(120deg,#ff94b8 0%,#9e8df5 100%);
+  color:#fff;box-shadow:0 8px 20px rgba(173,138,236,0.35);
+}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.secondary{background:#fff;color:var(--ink);border:1.5px solid #e6def3}
+.secondary:hover{background:#faf8ff;border-color:#d1c3f0}
+.hidden{display:none!important}
+
+/* 활동4 공통점 & 추천 직업 일러스트 카드 */
+.common-box{
+  background:linear-gradient(125deg,#fff0f6 0%,#f2edff 55%,#eaf6ff 100%);
+  border:1.5px solid #ecdff8;border-radius:24px;
+  padding:20px 22px;margin-bottom:22px;
+}
+.verb-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.v-badge{
+  background:#fff;color:#6d55a6;font-weight:800;font-size:13px;
+  padding:6px 13px;border-radius:999px;box-shadow:0 3px 8px rgba(154,132,199,0.12);
+}
+.job-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.j-card{
+  background:#fff;border:1.5px solid #ebe4f5;border-radius:24px;
+  overflow:hidden;cursor:pointer;transition:.22s;
+  box-shadow:0 8px 22px rgba(154,132,199,0.09);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.j-card:hover{transform:translateY(-4px);border-color:var(--lav);box-shadow:0 12px 28px rgba(165,148,249,0.22)}
+.j-illust{
+  height:112px;display:flex;align-items:center;justify-content:center;
+  font-size:50px;position:relative;
+}
+.j-tag{
+  position:absolute;top:12px;left:14px;
+  background:rgba(255,255,255,0.88);color:#6c55a8;
+  font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;
+}
+.j-body{padding:16px 18px}
+.j-body strong{font-size:18px;display:block;margin-bottom:6px}
+.j-body p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.52}
+.j-foot{
+  padding:11px 18px;background:#faf8ff;border-top:1px solid #f1ecfa;
+  font-size:13px;font-weight:800;color:#735bb0;text-align:center;
+}
+
+/* STEP 5 상세 인포그래픽 */
+.infographic{
+  border-radius:28px;overflow:hidden;background:#fff;
+  border:1.5px solid #ece4f8;box-shadow:0 12px 32px rgba(154,132,199,0.14);
+}
+.infohead{
+  padding:24px;display:flex;align-items:center;gap:18px;
+  background:linear-gradient(125deg,#ffe9f2 0%,#f0ebff 52%,#e6f5ff 100%);
+}
+.info-icon{
+  width:88px;height:88px;border-radius:26px;background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:44px;box-shadow:0 8px 20px rgba(165,148,249,0.2);flex:none;
+}
+.infobody{padding:24px}
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat-card{background:#faf8ff;border:1.5px solid #efe9fa;border-radius:18px;padding:13px 15px}
+.stat-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#6c5c8f;margin-bottom:8px}
+.stat-bar-bg{height:9px;background:#ece6f8;border-radius:999px;overflow:hidden}
+.stat-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#ff9ebb,#a594f9)}
+
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 18px}
+.road-step{
+  background:linear-gradient(160deg,#fff9fc,#f7f4ff);
+  border:1.5px solid #efe6fa;border-radius:18px;padding:15px;
+}
+.road-step span{
+  display:inline-block;background:linear-gradient(100deg,#ff9ebb,#a594f9);
+  color:#fff;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px;
+}
+.road-step strong{display:block;font-size:13.8px;line-height:1.55}
+
+.infogrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:18px}
+.infobox{padding:16px 18px;border-radius:20px;background:#fcfbff;border:1.5px solid #f0e9fa}
+.infobox small{color:#8671b8;font-weight:800;display:block;margin-bottom:7px;font-size:12.5px}
+.infobox strong{font-size:14px;line-height:1.6;font-weight:700;display:block}
+
+.advice-box{
+  background:linear-gradient(135deg,#fff4f8 0%,#f5f1ff 100%);
+  border:1.5px solid #f1dff5;border-radius:22px;padding:18px 20px;margin-bottom:20px;
+}
+.advice-box h3{margin:0 0 12px;font-size:17px;color:#5e4687}
+.advice-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.advice-list li{
+  display:flex;align-items:flex-start;gap:9px;
+  background:rgba(255,255,255,0.88);border-radius:14px;
+  padding:11px 14px;font-size:13.8px;line-height:1.55;font-weight:600;
+}
+.advice-num{
+  flex:none;width:22px;height:22px;border-radius:999px;
+  background:linear-gradient(120deg,#ff9ebb,#a594f9);
+  color:#fff;font-size:12px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+
+.studio-box{
+  background:linear-gradient(135deg,#f4f0ff 0%,#fff2f8 100%);
+  border:1.5px solid #e9ddf8;border-radius:24px;
+  padding:22px;text-align:center;
+}
+.studio-box h3{margin:0 0 6px;font-size:18px}
+.studio-box p{margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+.upload-label{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:999px;
+  background:#fff;border:2px dashed #c4b2f2;
+  color:#6c55a8;font-weight:800;font-size:14px;cursor:pointer;transition:.2s;
+}
+.upload-label:hover{background:#faf8ff;border-color:#9e8df5}
+.canvas-wrap{margin:18px auto 12px;max-width:360px}
+#illustCanvas{
+  width:100%;height:auto;border-radius:22px;
+  box-shadow:0 12px 30px rgba(154,132,199,0.22);display:none;
+}
+
+.footer{font-size:12px;color:#938aa6;text-align:center;line-height:1.7;margin-top:26px}
+@media(max-width:720px){
+  header,.infohead{flex-direction:column;align-items:flex-start}
+  .job-cards,.stat-strip,.roadmap,.infogrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img class="dubu-hero" src="dubu_hero.png" alt="두부쌤 캐릭터" onerror="this.style.display='none'">
+  <div>
+    <span class="tag">✨ 진로정보 탐색활동 · 꿈 찾기 동사 프로젝트</span>
+    <h1>두부쌤과 꿈 찾기 동사로<br>나의 적성과 직업을 찾아봐요</h1>
+    <p>내 가슴을 뛰게 하는 동사를 골라, 나만의 적성과 미래 직업을 예쁘게 발견해 봐요! 🎀</p>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="steps"><span id="stepText">INTRO · 활동 안내 영상 보기</span><span id="stepCount">준비 / 5</span></div>
+</div>
+
+<!-- INTRO: 유튜브 영상 일러스트 이동 버튼 -->
+<section class="panel" id="step0">
+  <div class="step-head">
+    <h2>🎬 시작하기 전에 · 꿈 찾기 동사 영상 보기</h2>
+    <p>아래의 <b>유튜브 영상 일러스트 버튼</b>을 눌러 영상을 시청한 뒤 활동을 시작해 보세요! 이미 봤거나 바로 시작하고 싶다면 아래 스킵 버튼으로 넘어갈 수 있어요.</p>
+  </div>
+
+  <a class="yt-illust-btn" href="https://www.youtube.com/watch?v=tQgYSkstenY" target="_blank" rel="noopener noreferrer" aria-label="유튜브 꿈 찾기 동사 영상 보러 가기">
+    <svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ytBg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffe5f1"/>
+          <stop offset="50%" stop-color="#efe9ff"/>
+          <stop offset="100%" stop-color="#dff3ff"/>
+        </linearGradient>
+        <linearGradient id="playGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff6b9d"/>
+          <stop offset="100%" stop-color="#ff4d7d"/>
+        </linearGradient>
+      </defs>
+      <!-- 파스텔 배경 -->
+      <rect width="680" height="340" fill="url(#ytBg)"/>
+      <!-- 구름 일러스트 -->
+      <g fill="#ffffff" opacity="0.78">
+        <circle cx="95" cy="90" r="34"/><circle cx="130" cy="84" r="26"/><circle cx="155" cy="96" r="20"/>
+        <circle cx="565" cy="82" r="30"/><circle cx="600" cy="78" r="24"/><circle cx="538" cy="90" r="20"/>
+        <circle cx="80" cy="285" r="38"/><circle cx="122" cy="292" r="28"/>
+        <circle cx="595" cy="278" r="40"/><circle cx="552" cy="290" r="26"/>
+      </g>
+      <!-- 반짝이 별 -->
+      <g fill="#ffd166">
+        <path d="M190 70 L194 82 L206 86 L194 90 L190 102 L186 90 L174 86 L186 82 Z"/>
+        <path d="M495 235 L499 245 L509 249 L499 253 L495 263 L491 253 L481 249 L491 245 Z"/>
+      </g>
+      <g fill="#b8a4ff">
+        <path d="M485 68 L488 76 L496 79 L488 82 L485 90 L482 82 L474 79 L482 76 Z"/>
+        <path d="M175 230 L178 238 L186 241 L178 244 L175 252 L172 244 L164 241 L172 238 Z"/>
+      </g>
+      <!-- 귀여운 유튜브 플레이어 프레임 -->
+      <rect x="130" y="54" width="420" height="232" rx="28" fill="#ffffff" stroke="#d9ccf7" stroke-width="4"/>
+      <rect x="148" y="72" width="384" height="162" rx="18" fill="#fff6fa"/>
+      <!-- 중앙 유튜브 재생 버튼 -->
+      <rect x="284" y="114" width="112" height="78" rx="24" fill="url(#playGrad)"/>
+      <polygon points="328,134 328,172 364,153" fill="#ffffff"/>
+      <!-- 하단 플레이어 진행 바 -->
+      <rect x="164" y="252" width="352" height="10" rx="5" fill="#eee8fa"/>
+      <rect x="164" y="252" width="145" height="10" rx="5" fill="#ff94b8"/>
+      <circle cx="309" cy="257" r="8" fill="#9e8df5" stroke="#ffffff" stroke-width="3"/>
+    </svg>
+    <div class="yt-illust-caption">
+      <strong>🎬 「잘하는 게 없다구? +꿈찾기 동사지」 영상 보러 가기</strong>
+      <span>YouTube 열기 ↗</span>
+    </div>
+  </a>
+
+  <div class="video-source">
+    <b>📌 영상 출처:</b> 유튜브 채널 <b>이조잘 JOJAL LEE</b> · 「잘하는 게 없다구? 이 중에 하나라도 해당되면 재능 있는 거야. (하고 싶은 일 찾는 법 2탄, +꿈찾기 동사지, 진로고민)」<br>
+    링크 주소: <a href="https://www.youtube.com/watch?v=tQgYSkstenY" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=tQgYSkstenY</a>
+  </div>
+
+  <div class="btnrow">
+    <button class="btn secondary" onclick="showStep(1)">영상 스킵하고 바로 시작하기 ⏭️</button>
+    <button class="btn primary" onclick="showStep(1)">영상 다 봤어요! 활동 1 시작하기 →</button>
+  </div>
+</section>
+
+<!-- 활동 1 -->
+<section class="panel hidden" id="step1">
+  <div class="step-head">
+    <h2>🌷 활동 1 · 돈과 관계없이 계속하고 싶은 직업 찾기</h2>
+    <p>내가 되고 싶거나 '저런 거 해보면 어떨까?' 생각했던 직업들을 골라 보고, 그중 <b>돈이 아주 많아도 계속하고 싶은 직업 3개 이상</b>을 클릭해 💗 하트를 눌러 주세요!</p>
+  </div>
+
+  <div class="field">
+    <label for="studentName">나의 이름 또는 별명</label>
+    <input id="studentName" type="text" maxlength="15" placeholder="예: 반짝이는 민지">
+  </div>
+
+  <div class="field">
+    <label>해보고 싶은 직업 고르기 (마음에 드는 직업을 클릭하거나 직접 추가해 보세요!)</label>
+    <div class="add-row">
+      <input id="jobInput" type="text" placeholder="목록에 없는 직업 직접 입력 (예: 성우, 게임 기획자, 천문학자...)" onkeydown="if(event.key==='Enter') addJob()">
+      <button type="button" class="add-btn" onclick="addJob()">+ 추가</button>
+    </div>
+    <div id="loveCounter" class="counter-pill">💗 하트 선택한 직업: 0개 (3개 이상 골라주세요)</div>
+    <div class="job-chips" id="jobChips"></div>
+  </div>
+
+  <div class="btnrow">
+    <button class="btn secondary" onclick="showStep(0)">← 영상 안내로</button>
+    <button class="btn primary" onclick="goStep2()">활동 2로 이동하기 →</button>
+  </div>
+</section>
+
+<!-- 활동 2 -->
+<section class="panel hidden" id="step2">
+  <div class="step-head">
+    <h2>💓 활동 2 · 내 가슴을 뛰게 하는 '꿈 찾기 동사' 10개 고르기</h2>
+    <p>그럴듯해 보이는 단어가 아니라, <b>정말 내 마음이 두근거리는 동사 10개</b>를 골라 주세요! (총 75개 동사)</p>
+  </div>
+
+  <div id="verb10Counter" class="counter-pill">✨ 선택한 동사: 0 / 10개</div>
+
+  <div class="filter-tabs" id="verbFilterTabs">
+    <button type="button" class="f-tab active" onclick="setVerbFilter('all', this)">전체 (75)</button>
+    <button type="button" class="f-tab" onclick="setVerbFilter('art', this)">🎨 예술·창작</button>
+    <button type="button" class="f-tab" onclick="setVerbFilter('care', this)">🧸 소통·치유·교육</button>
+    <button type="button" class="f-tab" onclick="setVerbFilter('tech', this)">🔬 탐구·과학·IT</button>
+    <button type="button" class="f-tab" onclick="setVerbFilter('plan', this)">📣 기획·표현·리더</button>
+    <button type="button" class="f-tab" onclick="setVerbFilter('life', this)">🌿 활동·자연·라이프</button>
+  </div>
+
+  <div class="verb-grid" id="verbGrid10"></div>
+  <div class="selected-preview" id="selected10Preview">아직 선택한 동사가 없어요. 마음에 드는 동사를 콕콕 눌러 보세요!</div>
+
+  <div class="btnrow">
+    <button class="btn secondary" onclick="showStep(1)">← 활동 1로</button>
+    <button class="btn primary" onclick="goStep3()">활동 3으로 이동하기 →</button>
+  </div>
+</section>
+
+<!-- 활동 3 -->
+<section class="panel hidden" id="step3">
+  <div class="step-head">
+    <h2>✨ 활동 3 · 나의 눈을 반짝이게 하는 핵심 동사 3개 고르기</h2>
+    <p>활동 2에서 고른 10개의 동사 중, <b>유독 시선이 오래 머물고 눈이 반짝이는 최종 동사 3개</b>를 남겨 보세요!</p>
+  </div>
+
+  <div id="verb3Counter" class="counter-pill">🌟 핵심 동사: 0 / 3개</div>
+  <div class="verb-grid" id="verbGrid3"></div>
+
+  <div class="btnrow">
+    <button class="btn secondary" onclick="showStep(2)">← 활동 2로</button>
+    <button class="btn primary" onclick="goStep4()">활동 4 · 적성과 직업 찾기 ✨</button>
+  </div>
+</section>
+
+<!-- 활동 4 -->
+<section class="panel hidden" id="step4">
+  <div class="step-head">
+    <h2>🎀 활동 4 · 동사 3개의 공통점 & 구체적인 추천 직업</h2>
+    <p>내가 고른 3개 동사의 공통점을 분석해 꼭 어울리는 직업을 찾았어요. <b>가장 끌리는 직업 1개</b>를 클릭해 자세히 알아보세요!</p>
+  </div>
+
+  <div class="common-box" id="commonAnalysis"></div>
+  <div class="job-cards" id="recommendedJobs"></div>
+
+  <div class="btnrow">
+    <button class="btn secondary" onclick="showStep(3)">← 동사 3개 다시 고르기</button>
+    <span></span>
+  </div>
+</section>
+
+<!-- STEP 5 -->
+<section class="panel hidden" id="step5">
+  <div class="infographic" id="jobDetailView"></div>
+
+  <div class="studio-box" style="margin-top:22px">
+    <h3>🎨 나만의 직업 일러스트 카드 만들기</h3>
+    <p>내 얼굴이 나온 사진을 올리면, 선택한 직업의 특징이 담긴 깔끔한 파스텔 일러스트 카드로 만들어 드려요!</p>
+    <label class="upload-label">
+      📸 내 사진 업로드하기
+      <input type="file" id="photoUpload" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
+    </label>
+    <div class="canvas-wrap">
+      <canvas id="illustCanvas" width="720" height="900"></canvas>
+    </div>
+    <button id="downloadBtn" class="btn primary hidden" onclick="downloadCard()">💾 일러스트 카드 다운로드 (PNG)</button>
+  </div>
+
+  <div class="btnrow">
+    <button class="btn secondary" onclick="showStep(4)">← 다른 추천 직업 보기</button>
+    <button class="btn primary" onclick="location.reload()">처음부터 다시 탐험하기</button>
+  </div>
+</section>
+
+<div class="footer">
+  두부쌤과 꿈 찾기 동사로 나의 적성과 직업을 찾아봐요 · 진로정보탐색활동 워크북 기반<br>
+  영상 출처: 유튜브 [이조잘 JOJAL LEE] (https://www.youtube.com/watch?v=tQgYSkstenY) · 업로드한 사진은 브라우저 내부에서만 처리됩니다.
+</div>
+</div>
+
+<script>
+let myJobs = [
+  { name:"웹툰·일러스트 작가", loved:false },
+  { name:"뷰티·메이크업 아티스트", loved:false },
+  { name:"아이돌·가수", loved:false },
+  { name:"조향사(퍼퓨머)", loved:false },
+  { name:"드라마·웹소설 작가", loved:false },
+  { name:"유튜브·방송 PD", loved:false },
+  { name:"패션·스타일 디자이너", loved:false },
+  { name:"파티시에·디저트 셰프", loved:false },
+  { name:"심리상담사", loved:false },
+  { name:"반려동물 수의사", loved:false },
+  { name:"초등·중등 교사", loved:false },
+  { name:"간호사·약사", loved:false },
+  { name:"아나운서·성우", loved:false },
+  { name:"항공사 승무원", loved:false },
+  { name:"외교관·국제기구 전문가", loved:false },
+  { name:"프로파일러·경찰관", loved:false },
+  { name:"플로리스트", loved:false },
+  { name:"UI/UX·게임 디자이너", loved:false },
+  { name:"AI·앱 개발자", loved:false },
+  { name:"바리스타·카페 창업가", loved:false }
+];
+
+const VERBS = [
+  { text:"그리다", domain:"art", tag:"draw" }, { text:"노래하다", domain:"art", tag:"stage" },
+  { text:"춤추다", domain:"art", tag:"stage" }, { text:"꾸미다", domain:"art", tag:"style" },
+  { text:"디자인하다", domain:"art", tag:"design" }, { text:"촬영하다", domain:"art", tag:"media" },
+  { text:"연기하다", domain:"art", tag:"stage" }, { text:"글쓰다", domain:"art", tag:"write" },
+  { text:"상상하다", domain:"art", tag:"draw" }, { text:"공연하다", domain:"art", tag:"stage" },
+  { text:"편집하다", domain:"art", tag:"media" }, { text:"작곡하다", domain:"art", tag:"stage" },
+  { text:"색칠하다", domain:"art", tag:"draw" }, { text:"창작하다", domain:"art", tag:"write" },
+  { text:"향기를 조합하다", domain:"art", tag:"scent" },
+
+  { text:"위로하다", domain:"care", tag:"counsel" }, { text:"경청하다", domain:"care", tag:"counsel" },
+  { text:"가르치다", domain:"care", tag:"teach" }, { text:"치료하다", domain:"care", tag:"medical" },
+  { text:"돌보다", domain:"care", tag:"medical" }, { text:"공감하다", domain:"care", tag:"counsel" },
+  { text:"감동시키다", domain:"care", tag:"stage" }, { text:"대화하다", domain:"care", tag:"counsel" },
+  { text:"돕다", domain:"care", tag:"medical" }, { text:"응원하다", domain:"care", tag:"teach" },
+  { text:"설명하다", domain:"care", tag:"teach" }, { text:"상담하다", domain:"care", tag:"counsel" },
+  { text:"치유하다", domain:"care", tag:"medical" }, { text:"배려하다", domain:"care", tag:"service" },
+  { text:"존중하다", domain:"care", tag:"global" },
+
+  { text:"탐구하다", domain:"tech", tag:"science" }, { text:"실험하다", domain:"tech", tag:"bio" },
+  { text:"발명하다", domain:"tech", tag:"robot" }, { text:"코딩하다", domain:"tech", tag:"dev" },
+  { text:"분석하다", domain:"tech", tag:"data" }, { text:"관찰하다", domain:"tech", tag:"bio" },
+  { text:"해결하다", domain:"tech", tag:"dev" }, { text:"설계하다", domain:"tech", tag:"design" },
+  { text:"검색하다", domain:"tech", tag:"data" }, { text:"추리하다", domain:"tech", tag:"profile" },
+  { text:"검증하다", domain:"tech", tag:"bio" }, { text:"개발하다", domain:"tech", tag:"dev" },
+  { text:"연구하다", domain:"tech", tag:"science" }, { text:"기록하다", domain:"tech", tag:"write" },
+  { text:"계산하다", domain:"tech", tag:"data" },
+
+  { text:"기획하다", domain:"plan", tag:"pd" }, { text:"이끌다", domain:"plan", tag:"leader" },
+  { text:"발표하다", domain:"plan", tag:"speak" }, { text:"설득하다", domain:"plan", tag:"market" },
+  { text:"홍보하다", domain:"plan", tag:"market" }, { text:"연출하다", domain:"plan", tag:"pd" },
+  { text:"창업하다", domain:"plan", tag:"market" }, { text:"조직하다", domain:"plan", tag:"ent" },
+  { text:"말하다", domain:"plan", tag:"speak" }, { text:"보여주다", domain:"plan", tag:"media" },
+  { text:"표현하다", domain:"plan", tag:"speak" }, { text:"주장하다", domain:"plan", tag:"global" },
+  { text:"협상하다", domain:"plan", tag:"global" }, { text:"진행하다", domain:"plan", tag:"speak" },
+  { text:"연결하다", domain:"plan", tag:"ent" },
+
+  { text:"요리하다", domain:"life", tag:"food" }, { text:"여행하다", domain:"life", tag:"travel" },
+  { text:"운동하다", domain:"life", tag:"sport" }, { text:"만들다", domain:"life", tag:"food" },
+  { text:"기르다", domain:"life", tag:"pet" }, { text:"도전하다", domain:"life", tag:"sport" },
+  { text:"보호하다", domain:"life", tag:"eco" }, { text:"탐험하다", domain:"life", tag:"travel" },
+  { text:"가꾸다", domain:"life", tag:"flower" }, { text:"안내하다", domain:"life", tag:"travel" },
+  { text:"체험하다", domain:"life", tag:"travel" }, { text:"봉사하다", domain:"life", tag:"eco" },
+  { text:"수집하다", domain:"life", tag:"style" }, { text:"굽다", domain:"life", tag:"food" },
+  { text:"움직이다", domain:"life", tag:"sport" }
+];
+
+const DOMAIN_META = {
+  art:  { label:"문화·예술·창작", desc:"나만의 감성과 상상력을 그림·음악·이야기·스타일로 아름답게 표현하는 적성이 빛나요!" },
+  care: { label:"소통·치유·교육", desc:"사람과 생명의 마음을 따뜻하게 어루만지고 함께 성장하는 데서 큰 보람을 느끼는 적성이에요!" },
+  tech: { label:"과학·탐구·IT", desc:"호기심을 가지고 원리를 파헤치며 논리적으로 새로운 기술과 해답을 찾아내는 탐구 적성이 돋보여요!" },
+  plan: { label:"기획·미디어·표현", desc:"아이디어를 매력적으로 기획하고 말과 콘텐츠로 사람들에게 선한 영향력을 전하는 적성이에요!" },
+  life: { label:"활동·자연·라이프스타일", desc:"직접 손으로 만들고 몸으로 경험하며 일상과 자연을 풍요롭게 가꾸는 실천적 적성이 강해요!" }
+};
+
+const JOBS_DB = [
+  { id:"art1", domain:"art", tags:["draw","write"], name:"웹툰·캐릭터 이모티콘 작가", emoji:"🎨", bg:"linear-gradient(135deg,#ffe5f1,#efe8ff)",
+    shortDesc:"매력적인 캐릭터와 이야기로 웹툰·이모티콘·굿즈를 창작해요.",
+    stats:{ a:98, b:78, c:85 },
+    detail:"독자의 공감을 부르는 캐릭터를 디자인하고 콘티·채색·연출을 거쳐 웹툰, 메신저 이모티콘, 브랜드 캐릭터를 제작하는 직업이에요.",
+    road:["중학교: 미술·국어 활동, 나만의 4컷 만화·캐릭터 드로잉 노트 채우기", "고등학교: 예술고·디자인예술고 또는 일반고 미술/콘텐츠 동아리", "대학/진출: 만화애니메이션·시각디자인학과 → 웹툰 플랫폼·이모티콘 작가"],
+    prep:"매일 10분 크로키 연습하기, 좋아하는 웹툰의 컷 연출과 대사 필사해 보기",
+    advice:["완벽한 그림보다 '끝까지 완성한 한 편의 이야기'가 훨씬 큰 실력이 돼요!", "일상에서 친구들과 나눈 웃긴 대화를 메모해 두면 멋진 스토리의 보물창고가 된답니다.", "클립스튜디오·프로크리에이트 같은 디지털 드로잉 툴을 가볍게 익혀 보세요."]
+  },
+  { id:"art2", domain:"art", tags:["stage"], name:"뮤지컬 배우·보컬 퍼포머", emoji:"🎭", bg:"linear-gradient(135deg,#ffebd6,#ffe3f0)",
+    shortDesc:"노래·연기·안무로 무대 위에서 관객의 마음을 울리는 종합 예술가예요.",
+    stats:{ a:96, b:92, c:82 },
+    detail:"음악과 대사, 춤을 하나로 어우러지게 표현하며 무대 위에서 관객과 실시간으로 호흡하고 감동을 전하는 직업이에요.",
+    road:["중학교: 합창·연극·댄스 동아리, 학교 축제 무대 경험 쌓기", "고등학교: 예술고(연극영화/실용음악)·한국K-POP고 또는 일반고 공연 동아리", "대학/진출: 뮤지컬·연극영화·실용음악학과 → 뮤지컬 배우·보컬 트레이너"],
+    prep:"복식호흡·발성 기초 연습, 뮤지컬·공연 관람하며 인물 감정선 분석해 보기",
+    advice:["무대에 서는 두근거림을 즐기는 용기가 가장 멋진 재능이에요!", "노래와 연기 모두 '이야기를 진심으로 전달하는 힘'에서 시작된답니다.", "꾸준한 스트레칭과 체력 관리도 프로 무대인의 기본 습관이에요."]
+  },
+  { id:"art3", domain:"art", tags:["design","dev"], name:"모바일 앱 UI/UX 디자이너", emoji:"📱", bg:"linear-gradient(135deg,#e7f3ff,#f3eaff)",
+    shortDesc:"예쁘고 쓰기 편한 스마트폰 앱 화면과 사용자 경험을 설계해요.",
+    stats:{ a:94, b:86, c:90 },
+    detail:"사람들이 매일 쓰는 앱과 웹사이트의 버튼 위치, 색감, 아이콘, 화면 흐름을 직관적이고 아름답게 디자인하는 IT 감각 전문가예요.",
+    road:["중학교: 미술·정보 교과, PPT·카드뉴스·앱 화면 스케치해 보기", "고등학교: 디자인 특성화고·SW마이스터고 또는 일반고 미술·정보 선택", "대학/진출: 시각디자인·디지털미디어디자인학과 → IT기업·스타트업"],
+    prep:"자주 쓰는 앱의 편리한 점·불편한 점 찾아서 개선안 그려 보기",
+    advice:["디자인은 예쁘게 꾸미는 것을 넘어 '사용자를 배려하는 마음'이에요!", "피그마(Figma)나 미리캔버스 같은 무료 툴로 작은 포스터부터 만들어 보세요.", "감각적인 색감과 함께 논리적으로 설명하는 힘도 같이 키우면 최고예요."]
+  },
+  { id:"art4", domain:"art", tags:["scent","style","bio"], name:"조향사(퍼퓨머)·화장품 기획자", emoji:"🧴", bg:"linear-gradient(135deg,#ffe9f4,#fff3dd)",
+    shortDesc:"기억에 남는 향기를 조합하고 트렌디한 뷰티 제품을 기획해요.",
+    stats:{ a:95, b:82, c:92 },
+    detail:"천연·합성 향료를 섬세하게 조합해 향수·디퓨저·화장품의 향을 만들고, 콘셉트와 패키지까지 기획하는 감각적인 전문가예요.",
+    road:["중학교: 과학(화학)·미술 관심, 다양한 향과 색감 기록 노트 쓰기", "고등학교: 일반고(화학·생명과학·미술 선택) 또는 뷰티·화학 특성화고", "대학/진출: 화장품과학·화학공학·향장학과 → 글로벌 뷰티 브랜드·조향 연구소"],
+    prep:"일상 속 꽃·과일·비 온 뒤 흙냄새 등 향기를 단어로 표현해 보는 연습",
+    advice:["향기를 다루는 일은 예술적 감성과 화학적 정교함이 만나는 멋진 분야예요!", "중학교 과학 시간의 물질의 성질 단원과 친해져 두면 나중에 큰 도움이 됩니다.", "나만의 향수 콘셉트와 라벨 디자인을 스케치북에 그려 보세요."]
+  },
+  { id:"art5", domain:"art", tags:["write"], name:"드라마·웹소설 시나리오 작가", emoji:"✍️", bg:"linear-gradient(135deg,#f1ecff,#ffeef6)",
+    shortDesc:"사람들이 밤새워 읽고 보는 매력적인 드라마·웹소설을 집필해요.",
+    stats:{ a:97, b:88, c:84 },
+    detail:"독특한 세계관과 입체적인 등장인물을 만들어 드라마 대본, 웹소설, 영화 시나리오를 쓰는 스토리텔링 전문가예요.",
+    road:["중학교: 국어·독서·문예창작 동아리, 짧은 단편 소설 써 보기", "고등학교: 일반고(문학·심화국어 선택) 또는 예술고 문예창작과", "대학/진출: 문예창작·국어국문·방송영상학과 → 드라마 작가·웹소설 작가"],
+    prep:"장르 가리지 않고 다양한 책·드라마 보기, 매일 짧은 관찰 일기 쓰기",
+    advice:["거창한 작품이 아니어도 오늘 본 인상 깊은 장면 5줄 쓰기부터 시작해 보세요!", "사람들의 말투와 표정을 세심하게 관찰하는 습관이 생생한 대사를 만든답니다.", "내 글을 친구나 선생님께 보여주고 피드백을 나누는 용기도 큰 자산이에요."]
+  },
+  { id:"art6", domain:"art", tags:["style","design"], name:"공간·인테리어 스타일리스트", emoji:"🛋️", bg:"linear-gradient(135deg,#fff5e6,#eaf6ff)",
+    shortDesc:"카페·방·전시 공간을 감성적이고 편안하게 꾸미고 연출해요.",
+    stats:{ a:95, b:85, c:86 },
+    detail:"조명, 가구, 색감, 소품을 조화롭게 배치해 머물고 싶은 카페, 주거 공간, 팝업스토어를 디자인하는 공간 예술가예요.",
+    road:["중학교: 미술·수학(도형) 관심, 내 방 꾸미기·미니어처 제작", "고등학교: 디자인예술고·건축 특성화고 또는 일반고(미술·기하 선택)", "대학/진출: 실내건축·공간디자인학과 → 인테리어 스튜디오·브랜드 공간팀"],
+    prep:"예쁜 카페나 전시회에 가면 조명과 가구 배치를 사진으로 기록해 보기",
+    advice:["공간을 꾸미는 일은 그곳에 머무는 사람의 기분까지 디자인하는 멋진 일이에요!", "예쁜 색 조합을 모으는 무드보드를 만들며 나만의 안목을 키워 보세요.", "도형과 비례 감각이 중요하니 수학의 도형 단원도 즐겁게 챙겨 두세요."]
+  },
+  { id:"care1", domain:"care", tags:["counsel"], name:"청소년 전문상담교사·심리상담사", emoji:"🧸", bg:"linear-gradient(135deg,#ffeef5,#e9f5ff)",
+    shortDesc:"학교 Wee클래스나 상담센터에서 청소년의 마음을 따뜻하게 보듬어요.",
+    stats:{ a:82, b:98, c:90 },
+    detail:"진로·교우관계·감정 고민으로 힘든 학생들의 이야기를 깊이 경청하고, 심리검사와 대화를 통해 마음을 회복하도록 돕는 전문가예요.",
+    road:["중학교: 또래상담 동아리, 감정 일기 및 심리학 입문 도서 읽기", "고등학교: 일반고(심리학·사회문화 선택) 및 꾸준한 봉사활동", "대학/진출: 심리학과·교육학과(교직이수/대학원) → 전문상담교사·임상심리사"],
+    prep:"친구의 말을 판단하지 않고 끝까지 들어주는 연습, 마음 관련 책 읽기",
+    advice:["누군가의 이야기에 진심으로 귀 기울이는 능력은 AI도 대신할 수 없는 보물이에요!", "먼저 나 자신의 감정을 알아차리고 다독이는 연습이 최고의 상담 공부가 됩니다.", "글쓰기와 독서로 감정을 섬세하게 표현하는 어휘력을 넓혀 보세요."]
+  },
+  { id:"care2", domain:"care", tags:["medical"], name:"임상 간호사·학교 보건교사", emoji:"🩺", bg:"linear-gradient(135deg,#e8f7ff,#f3eeff)",
+    shortDesc:"전문 의학 지식과 따뜻한 손길로 사람들의 건강과 생명을 지켜요.",
+    stats:{ a:78, b:95, c:94 },
+    detail:"대학병원에서 환자를 세심하게 간호하거나, 학교 보건실에서 학생들의 건강을 관리하고 보건 교육을 이끄는 의료 전문가예요.",
+    road:["중학교: 생명과학·보건 동아리, 심폐소생술 등 응급처치 체험", "고등학교: 일반고(생명과학·화학 선택) 또는 보건 특성화고", "대학/진출: 간호학과(국가면허) → 대학병원 간호사·보건교사·해외 간호사"],
+    prep:"생명과학 기초 탄탄히 다지기, 규칙적인 생활과 체력 관리하기",
+    advice:["환자에게 건네는 따뜻한 미소와 꼼꼼한 관찰력이 가장 큰 힘이에요!", "생명과학과 영어 공부를 꾸준히 해 두면 해외 진출까지 길이 활짝 열려요.", "봉사활동으로 누군가를 돕는 보람을 직접 느껴 보세요."]
+  },
+  { id:"care3", domain:"care", tags:["teach"], name:"중·고등 교과 교사·교육 기획자", emoji:"📚", bg:"linear-gradient(135deg,#fff5e4,#f1ecff)",
+    shortDesc:"배움의 즐거움을 전하고 학생들의 꿈이 자라도록 곁에서 이끌어요.",
+    stats:{ a:88, b:96, c:88 },
+    detail:"학교에서 전공 교과를 쉽고 재미있게 가르치며 학생들의 진로와 성장을 함께 고민하고 응원하는 교육 전문가예요.",
+    road:["중학교: 학습 도우미·멘토링 활동, 발표 수업 적극 참여하기", "고등학교: 일반고(교육학·희망 교과 심화 선택) 및 교육 동아리", "대학/진출: 사범대학·교육대학 → 초·중·고교 교사·에듀테크 콘텐츠 기획"],
+    prep:"친구에게 어려운 문제를 쉽게 풀어서 설명해 주는 연습, 다양한 독서",
+    advice:["두부쌤처럼 학생들의 반짝이는 눈빛을 볼 때 가장 행복한 직업이에요!", "내가 좋아하는 과목 하나를 깊게 파고들며 '어떻게 하면 재밌을까?' 고민해 봐요.", "따뜻한 공감 능력과 차분한 말투가 이미 멋진 선생님의 자질이랍니다."]
+  },
+  { id:"care4", domain:"care", tags:["pet","medical"], name:"반려동물 수의사·행동교정 전문가", emoji:"🐾", bg:"linear-gradient(135deg,#fff0f5,#e8faee)",
+    shortDesc:"말 못 하는 동물 친구들의 아픔을 치료하고 행복한 공존을 도와요.",
+    stats:{ a:80, b:90, c:96 },
+    detail:"반려동물의 질병을 진단·치료하거나, 동물의 행동 언어를 분석해 보호자와 행복하게 살아가도록 돕는 생명 전문가예요.",
+    road:["중학교: 생명과학·동물보호 동아리, 생태 관찰 기록하기", "고등학교: 일반고(생명과학·화학 심화) 또는 농생명·반려동물 특성화고", "대학/진출: 수의과대학·반려동물학과 → 동물병원·동물행동연구소"],
+    prep:"생명 존중 마음가짐, 과학·수학 기초 실력 꾸준히 다지기",
+    advice:["동물을 사랑하는 따뜻한 마음과 차분하게 관찰하는 과학적 태도가 모두 필요해요!", "생명과학 교과와 영어 단어에 친숙해지면 나중에 전공 공부에 큰 힘이 된답니다.", "동물 보호 캠페인이나 수의사 진로 다큐멘터리를 찾아보며 꿈을 키워 보세요."]
+  },
+  { id:"care5", domain:"care", tags:["medical","counsel"], name:"언어재활사·아동발달 치료사", emoji:"💬", bg:"linear-gradient(135deg,#e9f8ff,#fff0f6)",
+    shortDesc:"말하기와 소통이 어려운 아이들이 세상과 연결되도록 도와줘요.",
+    stats:{ a:85, b:97, c:91 },
+    detail:"놀이, 그림책, 발음 훈련 등을 활용해 언어 발달이 느리거나 의사소통에 어려움을 겪는 아이와 어른의 회복을 돕는 전문가예요.",
+    road:["중학교: 국어·독서·봉사 동아리, 동화 구연이나 아동 돌봄 체험", "고등학교: 일반고(심리학·생명과학·언어와 매체 선택)", "대학/진출: 언어치료학과·특수교육학과(국가자격) → 병원·발달센터"],
+    prep:"또박또박 따뜻하게 말하는 습관, 아이들의 눈높이에서 소통하는 연습",
+    advice:["작은 변화에도 진심으로 기뻐해 줄 줄 아는 인내심과 따뜻함이 최고의 무기예요!", "국어(음운·표현)와 생명과학 기초를 함께 챙겨 두면 정말 좋답니다.", "그림책을 소리 내어 읽어 보는 연습부터 즐겁게 시작해 보세요."]
+  },
+  { id:"care6", domain:"care", tags:["medical","bio"], name:"임상 약사·맞춤형 헬스케어 전문가", emoji:"💊", bg:"linear-gradient(135deg,#edf9f3,#f0ebff)",
+    shortDesc:"안전한 약 복용을 안내하고 개인에게 맞는 건강 관리를 설계해요.",
+    stats:{ a:76, b:90, c:97 },
+    detail:"병원이나 약국, 제약회사에서 약의 성분과 상호작용을 분석해 환자가 안전하게 치료받도록 돕고 건강 상담을 진행해요.",
+    road:["중학교: 과학(화학·생명)·수학 교과 기초 탄탄히 다지기", "고등학교: 일반고(화학·생명과학 심화 선택) 및 의약학 탐구 동아리", "대학/진출: 약학대학(6년제, 약사 면허) → 병원·약국·글로벌 제약사"],
+    prep:"화학 원리와 생명 현상 노트 정리하기, 꼼꼼하게 확인하는 습관 기르기",
+    advice:["정확한 과학 지식에 환자를 배려하는 따뜻한 설명이 더해지는 멋진 직업이에요!", "중학교 때부터 화학·생명과학 개념을 이해 위주로 공부해 두면 큰 자산이 됩니다.", "건강·의학 관련 흥미로운 기사를 스크랩하며 호기심을 키워 보세요."]
+  },
+  { id:"tech1", domain:"tech", tags:["dev"], name:"AI 서비스·모바일 앱 개발자", emoji:"💻", bg:"linear-gradient(135deg,#e6f4ff,#efeaff)",
+    shortDesc:"상상했던 아이디어를 코딩과 인공지능으로 멋진 앱으로 구현해요.",
+    stats:{ a:90, b:80, c:98 },
+    detail:"스마트폰 앱, 웹서비스, 인공지능 챗봇을 직접 설계하고 코딩해 사람들의 일상을 더 편리하고 즐겁게 바꾸는 크리에이터형 공학자예요.",
+    road:["중학교: 정보·수학 교과, 엔트리·파이썬·HTML 기초 코딩 체험", "고등학교: SW마이스터고·IT 특성화고 또는 일반고(정보·수학 심화)", "대학/진출: 컴퓨터공학·인공지능학과 → IT 플랫폼·AI 스타트업·창업"],
+    prep:"문제를 단계별로 쪼개서 해결하는 연습, 작은 웹페이지나 미니 게임 만들기",
+    advice:["코딩은 외우는 공부가 아니라 '내 아이디어를 현실로 만드는 마법 도구'예요!", "수학과 영어 기초를 챙기면서 아주 작은 웹페이지부터 직접 만들어 보세요.", "에러를 고쳐 나가는 과정 자체가 멋진 개발자로 성장하는 순간이랍니다."]
+  },
+  { id:"tech2", domain:"tech", tags:["bio","science"], name:"바이오·신약 개발 연구원", emoji:"🧪", bg:"linear-gradient(135deg,#e9f9f2,#eceaff)",
+    shortDesc:"세포와 유전자를 연구해 질병을 치료하는 새로운 약을 만들어요.",
+    stats:{ a:86, b:76, c:98 },
+    detail:"생명과학과 화학 원리를 바탕으로 난치병 치료제, 백신, 친환경 바이오 화장품 원료 등을 실험·개발하는 과학자예요.",
+    road:["중학교: 과학 실험 동아리, 탐구 보고서 꼼꼼히 작성해 보기", "고등학교: 과학고·과학중점고 또는 일반고(화학·생명과학 심화)", "대학/진출: 생명공학·바이오의약·화학과 → 바이오 연구소·제약기업"],
+    prep:"실험 과정과 결과를 정확히 기록하는 습관, 과학 잡지·뉴스 읽기",
+    advice:["'왜 이런 결과가 나왔을까?' 질문을 멈추지 않는 호기심이 최고의 재능이에요!", "실험 노트를 깔끔하게 정리하는 습관이 중학교 때부터 큰 무기가 됩니다.", "생명과학과 화학의 기초 개념을 그림으로 그려가며 이해해 보세요."]
+  },
+  { id:"tech3", domain:"tech", tags:["profile","data","counsel"], name:"범죄심리 분석관(프로파일러)", emoji:"🔍", bg:"linear-gradient(135deg,#ebeaff,#ffeef5)",
+    shortDesc:"사건 현장의 단서와 심리를 과학적으로 분석해 진실을 밝혀내요.",
+    stats:{ a:84, b:88, c:97 },
+    detail:"사건 자료와 행동 패턴, 통계 데이터를 논리적으로 분석해 용의자의 심리와 동선을 추리하며 수사 기관을 돕는 전문가예요.",
+    road:["중학교: 독서·추리·토론 동아리, 사회·과학·국어 논리적 글쓰기", "고등학교: 일반고(심리학·사회문화·확률과 통계 선택)", "대학/진출: 심리학·범죄학·경찰행정학과 → 경찰청 과학수사·프로파일러"],
+    prep:"근거를 바탕으로 논리적으로 추론하기, 인간 심리와 사회 현상에 관심 갖기",
+    advice:["날카로운 관찰력과 차분한 논리력, 그리고 정의로운 마음이 빛나는 직업이에요!", "추리소설을 읽거나 뉴스를 볼 때 '왜 이런 행동을 했을까?' 근거를 찾아보는 연습이 좋아요.", "심리학과 통계(데이터) 공부를 함께 해 두면 엄청난 강점이 됩니다."]
+  },
+  { id:"tech4", domain:"tech", tags:["data"], name:"빅데이터·트렌드 데이터 분석가", emoji:"📊", bg:"linear-gradient(135deg,#eef5ff,#fff2e8)",
+    shortDesc:"수많은 데이터 속에서 K-POP·패션·소비 트렌드의 힌트를 찾아요.",
+    stats:{ a:85, b:86, c:96 },
+    detail:"유튜브 조회수, 음악 차트, 쇼핑 패턴 같은 방대한 데이터를 분석해 다음 유행을 예측하고 똑똑한 전략을 제안하는 현대의 탐정이에요.",
+    road:["중학교: 수학(확률과 통계)·정보 교과, 설문조사 그래프 만들어 보기", "고등학교: 일반고(확률과 통계·인공지능 수학·정보 선택)", "대학/진출: 통계학·데이터사이언스·경영학과 → IT·엔터·패션 기업"],
+    prep:"숫자와 그래프를 보고 숨은 이야기를 찾아내는 연습, 엑셀·파이썬 맛보기",
+    advice:["데이터는 차가운 숫자가 아니라 '사람들의 취향이 담긴 보물지도'예요!", "좋아하는 K-POP이나 브랜드의 인기 요인을 숫자와 그래프로 정리해 보면 정말 재밌어요.", "수학의 통계 단원과 논리적 발표 능력을 함께 키워 보세요."]
+  },
+  { id:"tech5", domain:"tech", tags:["robot","science"], name:"로봇·우주항공 엔지니어", emoji:"🚀", bg:"linear-gradient(135deg,#e8f0ff,#ffeaf5)",
+    shortDesc:"사람을 돕는 스마트 로봇과 드론, 우주 비행체를 직접 설계해요.",
+    stats:{ a:92, b:78, c:97 },
+    detail:"기계·전자·소프트웨어를 융합해 의료 보조 로봇, 자율주행 드론, 인공위성을 만들고 제어하는 미래 첨단 공학자예요.",
+    road:["중학교: 발명·로봇·드론 동아리, 과학 탐구 대회 참여해 보기", "고등학교: 마이스터고(스마트팩토리/반도체)·과학고 또는 일반고(물리·수학)", "대학/진출: 로봇공학·항공우주·기계공학과 → 우주항공청·로봇기업"],
+    prep:"물리·수학 기초 원리 이해하기, 아두이노나 조립 키트로 움직이는 작품 만들기",
+    advice:["머릿속 상상을 내 손으로 움직이게 만드는 짜릿함이 있는 직업이에요!", "수학과 물리학을 '세상의 움직임을 푸는 언어'로 생각하며 친해져 보세요.", "일상에서 불편한 점을 개선하는 발명 아이디어를 노트에 그려 보는 것도 좋아요."]
+  },
+  { id:"tech6", domain:"tech", tags:["draw","dev","design"], name:"게임 그래픽·3D 모델링 디자이너", emoji:"🎮", bg:"linear-gradient(135deg,#efe8ff,#e5f7ff)",
+    shortDesc:"게임 속 환상적인 캐릭터와 3D 배경 세계를 생생하게 구현해요.",
+    stats:{ a:97, b:80, c:92 },
+    detail:"게임과 메타버스 속 캐릭터의 표정, 의상, 판타지 배경을 2D 원화와 3D 그래픽으로 정교하게 만들어 내는 디지털 아티스트예요.",
+    road:["중학교: 미술·정보 교과, 캐릭터 디자인 및 3D 툴(블렌더 등) 구경해 보기", "고등학교: 디자인예술고·애니메이션고·SW마이스터고 또는 일반고", "대학/진출: 게임그래픽·영상애니메이션·디지털아트학과 → 게임사·메타버스"],
+    prep:"다양한 게임과 영화의 배경·빛 표현 관찰하기, 꾸준한 드로잉 연습",
+    advice:["예술적 감각과 디지털 기술이 만나 나만의 세계를 창조하는 멋진 직업이에요!", "인체 비례와 빛·그림자 표현을 천천히 익히면 그림이 훨씬 입체적으로 변한답니다.", "무료 3D 프로그램(블렌더) 튜토리얼로 작은 소품부터 만들어 보면 재밌어요."]
+  },
+  { id:"plan1", domain:"plan", tags:["pd","media"], name:"예능·OTT 영상 콘텐츠 PD", emoji:"🎬", bg:"linear-gradient(135deg,#ffebf2,#eae8ff)",
+    shortDesc:"사람들이 열광하는 예능·다큐·유튜브 콘텐츠를 기획하고 연출해요.",
+    stats:{ a:95, b:94, c:84 },
+    detail:"새로운 주제를 발굴하고 대본 구성, 촬영 연출, 편집 방향까지 총괄하며 시청자에게 웃음과 감동을 전하는 미디어 리더예요.",
+    road:["중학교: 방송반·영상 동아리, 1분짜리 브이로그나 숏폼 직접 기획·편집", "고등학교: 일반고·미디어 특성화고(방송·언론·영상 동아리)", "대학/진출: 미디어커뮤니케이션·방송영상학과 → 방송국·OTT·제작사"],
+    prep:"재밌게 본 영상의 자막·음악·편집 리듬 분석해 보기, 친구들과 팀 프로젝트",
+    advice:["사람들이 무엇에 웃고 공감하는지 관찰하는 따뜻한 시선이 최고의 기획력이에요!", "스마트폰 무료 편집 앱으로 학교생활 1분 영상부터 직접 만들어 보세요.", "여러 친구와 협업하며 아이디어를 하나로 모으는 경험이 정말 큰 힘이 됩니다."]
+  },
+  { id:"plan2", domain:"plan", tags:["ent","stage"], name:"K-POP A&R·엔터테인먼트 기획자", emoji:"🎤", bg:"linear-gradient(135deg,#ffe6f5,#e8f4ff)",
+    shortDesc:"아티스트의 앨범 콘셉트, 곡 선정, 팬덤 무대를 총괄 기획해요.",
+    stats:{ a:94, b:96, c:84 },
+    detail:"아티스트의 매력을 가장 잘 살리는 음악과 비주얼 콘셉트를 기획하고, 뮤직비디오·콘서트·글로벌 프로모션을 이끄는 전문가예요.",
+    road:["중학교: 학교 축제 기획·학생회 활동, 음악·문화 트렌드 스크랩", "고등학교: 일반고 또는 문화·콘텐츠·K-POP 관련 특성화고", "대학/진출: 문화예술경영·엔터테인먼트·경영학과 → 엔터 기획사·공연제작사"],
+    prep:"좋아하는 앨범의 콘셉트와 스토리텔링 분석하기, 영어 회화 실력 키우기",
+    advice:["화려한 무대 뒤에서 모든 퍼즐을 완성하는 든든한 지휘자 같은 직업이에요!", "학교 축제나 학급 행사를 직접 기획해 보면 아주 생생한 실전 경험이 됩니다.", "전 세계 팬들과 소통하는 분야이니 외국어 공부도 즐겁게 챙겨 두세요."]
+  },
+  { id:"plan3", domain:"plan", tags:["speak","media"], name:"아나운서·성우·오디오 크리에이터", emoji:"🎙️", bg:"linear-gradient(135deg,#e8f4ff,#fff0f6)",
+    shortDesc:"신뢰감 있고 매력적인 목소리로 뉴스·애니메이션·이야기를 전해요.",
+    stats:{ a:91, b:97, c:85 },
+    detail:"정확한 발음과 풍부한 감정 표현으로 방송 진행, 애니메이션 더빙, 오디오북 낭독, 라이브 방송을 이끄는 목소리 전문가예요.",
+    road:["중학교: 방송반 아나운서, 낭독·스피치 대회 참여, 녹음하며 목소리 듣기", "고등학교: 일반고(화법과 작문·언론 동아리) 또는 예술고 연극영화과", "대학/진출: 언론방송·연극영화·국어국문학과 → 방송국·성우극회·쇼호스트"],
+    prep:"매일 5분 신문 기사나 동화책 소리 내어 읽기, 바른 호흡과 발음 연습",
+    advice:["내 목소리를 녹음해서 들어보는 연습만으로도 전달력이 깜짝 놀랄 만큼 좋아져요!", "말을 잘하는 비결은 화려한 어휘보다 '상대방이 듣기 편하게 전하려는 진심'이랍니다.", "다양한 감정을 담아 대사를 읽어 보며 목소리의 매력을 발견해 보세요."]
+  },
+  { id:"plan4", domain:"plan", tags:["market","style"], name:"뷰티·패션 브랜드 마케터(MD)", emoji:"🛍️", bg:"linear-gradient(135deg,#fff0e6,#f0ebff)",
+    shortDesc:"유행할 상품을 기획하고 마음을 사로잡는 SNS·광고 캠페인을 만들어요.",
+    stats:{ a:94, b:95, c:86 },
+    detail:"소비자의 취향과 트렌드를 빠르게 읽어 신상품 콘셉트를 정하고, 매력적인 광고 카피와 SNS 팝업스토어를 기획하는 센스 전문가예요.",
+    road:["중학교: 학급 홍보·포스터 제작, 인기 브랜드 성공 이유 찾아보기", "고등학교: 일반고(경제·사회문화) 또는 상업·비즈니스 특성화고", "대학/진출: 경영학·광고홍보·의류학과 → 글로벌 뷰티/패션 브랜드·광고대행사"],
+    prep:"마음에 쏙 드는 광고 문구 모아 보기, 설득력 있게 발표하는 연습",
+    advice:["'어떻게 하면 친구들이 이 이야기를 좋아할까?' 고민하는 센스가 바로 마케팅이에요!", "트렌드에 민감한 중학생의 감각 자체가 엄청난 경쟁력이랍니다.", "짧고 기억에 남는 한 줄 카피(문구)를 써 보며 말의 매력을 키워 보세요."]
+  },
+  { id:"plan5", domain:"plan", tags:["global","leader"], name:"외교관·국제기구(UN) 프로젝트 담당관", emoji:"🌍", bg:"linear-gradient(135deg,#e6f6ff,#f4ebff)",
+    shortDesc:"세계 여러 나라와 소통하며 평화·인권·기후 문제를 함께 해결해요.",
+    stats:{ a:84, b:97, c:93 },
+    detail:"UN·유니세프 같은 국제기구나 외교 무대에서 각국 대표와 협상하고 지구촌의 더 나은 내일을 위한 협력 프로젝트를 이끌어요.",
+    road:["중학교: 영어·제2외국어 관심, 모의유엔·시사 토론 동아리 활동", "고등학교: 외국어고·국제고·자사고 또는 일반고(국제정치·사회 심화)", "대학/진출: 국제학·정치외교·어문학 → 외교관·국제기구·글로벌 NGO"],
+    prep:"영어 말하기·글쓰기 습관, 세계 뉴스와 다양한 문화에 열린 마음 갖기",
+    advice:["다른 나라와 문화를 존중하며 대화하는 열린 마음이 가장 멋진 리더십이에요!", "외국어를 시험 과목이 아니라 '세상과 소통하는 열쇠'로 즐겁게 공부해 보세요.", "내 생각을 근거와 함께 논리적으로 발표하는 연습을 꾸준히 해 봐요."]
+  },
+  { id:"plan6", domain:"plan", tags:["leader","market"], name:"소셜 벤처 창업가·프로젝트 매니저", emoji:"💡", bg:"linear-gradient(135deg,#fff6df,#efeaff)",
+    shortDesc:"세상의 불편함을 해결하는 새로운 브랜드와 서비스를 직접 창업해요.",
+    stats:{ a:92, b:94, c:90 },
+    detail:"친환경 제품, 편리한 앱, 지역 문화 프로젝트 등 사회에 좋은 가치를 주는 아이디어를 사업으로 키워 팀을 이끄는 리더예요.",
+    road:["중학교: 창업·경제 동아리, 학교 플리마켓이나 캠페인 직접 운영해 보기", "고등학교: 일반고(경제·창업 일반) 또는 비즈니스 특성화고", "대학/진출: 경영학·산업공학·융합전공 → 스타트업 창업·IT 프로덕트 매니저"],
+    prep:"일상 속 작은 불편함 메모하고 해결 아이디어 적어 보기, 팀장 경험 쌓기",
+    advice:["작은 문제라도 '내가 바꿔 볼 수 있지 않을까?' 생각하는 태도가 창업가의 시작이에요!", "실패를 두려워하지 않고 작은 실험을 해 보는 용기가 큰 성장을 만든답니다.", "다양한 분야 친구들과 어울리며 서로의 강점을 연결해 보세요."]
+  },
+  { id:"life1", domain:"life", tags:["food"], name:"호텔 파티시에·디저트 푸드스타일리스트", emoji:"🧁", bg:"linear-gradient(135deg,#fff0f4,#fff7df)",
+    shortDesc:"달콤한 디저트와 예술 같은 플레이팅으로 일상에 행복을 선물해요.",
+    stats:{ a:95, b:84, c:84 },
+    detail:"재료의 비율과 온도를 연구해 맛과 비주얼이 모두 완벽한 케이크·마카롱을 만들고, 화보나 카페 메뉴를 아름답게 연출해요.",
+    road:["중학교: 가정·요리 동아리, 집에서 간단한 쿠키·디저트 베이킹 도전", "고등학교: 조리 특성화고(병천고 등)·한국식품마이스터고 또는 일반고", "대학/진출: 호텔제과제빵·식품영양학과 → 특급호텔·디저트 브랜드 창업"],
+    prep:"제과·제빵 기초 원리 익히기, 깔끔한 위생과 정리정돈 습관 기르기",
+    advice:["정성껏 만든 디저트를 먹고 활짝 웃는 사람을 볼 때 가장 행복한 직업이에요!", "맛뿐만 아니라 색감과 사진 촬영 감각도 함께 키우면 나만의 브랜드가 된답니다.", "작은 레시피 노트를 만들어 나만의 꿀조합을 기록해 보세요."]
+  },
+  { id:"life2", domain:"life", tags:["travel","service"], name:"항공사 승무원·글로벌 호텔리어", emoji:"✈️", bg:"linear-gradient(135deg,#eaf6ff,#f3eeff)",
+    shortDesc:"전 세계 여행객의 안전과 품격 있는 휴식을 책임지는 글로벌 서비스 리더예요.",
+    stats:{ a:86, b:98, c:82 },
+    detail:"기내 안전을 지키고 세심한 서비스를 제공하거나, 특급 호텔에서 세계 각국 손님에게 잊지 못할 여행의 추억을 선물해요.",
+    road:["중학교: 영어·제2외국어 회화, 바른 자세와 밝은 미소 습관 기르기", "고등학교: 관광 특성화고(충남관광보건고 등) 또는 일반고(외국어 선택)", "대학/진출: 항공서비스·호텔관광경영학과 → 국내외 항공사·글로벌 호텔"],
+    prep:"외국어 인사말·회화 연습, 다양한 나라의 예절과 문화 알아보기",
+    advice:["따뜻한 배려심과 위기 상황에서도 침착하게 대처하는 프로 의식이 빛나는 직업이에요!", "영어 회화와 함께 다른 사람의 마음을 먼저 헤아리는 센스를 키워 보세요.", "가족 여행 코스를 직접 계획해 보며 서비스 감각을 익혀 봐요."]
+  },
+  { id:"life3", domain:"life", tags:["flower","style"], name:"플로리스트·보태니컬 공간 디자이너", emoji:"💐", bg:"linear-gradient(135deg,#fff0f6,#eafae9)",
+    shortDesc:"계절의 꽃과 식물로 공간과 특별한 날을 향기롭게 디자인해요.",
+    stats:{ a:96, b:86, c:80 },
+    detail:"꽃다발·웨딩·전시 공간의 플라워 데코레이션을 기획하고, 식물의 특성을 이해해 건강한 반려식물 공간을 연출하는 직업이에요.",
+    road:["중학교: 원예·미술 동아리, 계절 꽃과 식물 사진 찍고 이름 알아보기", "고등학교: 농생명·원예 특성화고(천안제일고 등) 또는 일반고(미술·생명)", "대학/진출: 화훼디자인·원예조경학과 → 플라워 스튜디오·웨딩/공간 연출"],
+    prep:"색채 조화 감각 기르기, 작은 화분 하나 정성껏 키워 보기",
+    advice:["자연이 주는 아름다움을 내 손끝으로 새롭게 피워내는 힐링 가득한 직업이에요!", "꽃을 다루는 섬세함과 함께 색감·트렌드 감각을 키우면 브랜드로 성장할 수 있어요.", "계절마다 달라지는 꽃의 색과 모양을 관찰하는 눈을 길러 보세요."]
+  },
+  { id:"life4", domain:"life", tags:["eco","bio"], name:"기후·생태 환경 보호 연구원", emoji:"🌿", bg:"linear-gradient(135deg,#e8faee,#e8f5ff)",
+    shortDesc:"푸른 자연과 멸종 위기 생물을 연구하고 지구의 내일을 지켜요.",
+    stats:{ a:84, b:86, c:95 },
+    detail:"기후 변화 대응, 생태계 복원, 제로웨이스트와 친환경 ESG 정책을 연구하고 실천하며 지구를 지키는 과학·실천 전문가예요.",
+    road:["중학교: 환경·생태 동아리, 학교 내 친환경 캠페인 직접 기획해 보기", "고등학교: 일반고(지구과학·생명과학·환경 선택) 또는 농생명 특성화고", "대학/진출: 환경공학·생태학과 → 국립생태원·환경연구원·기업 ESG팀"],
+    prep:"자연 관찰 기록하기, 과학 교과 기초 다지기, 일상 속 환경 이슈 관심 갖기",
+    advice:["지구를 아끼는 작은 실천이 미래에는 가장 주목받는 전문 분야가 되고 있어요!", "자연 속에서 직접 관찰하고 기록하는 즐거움을 쭉 간직해 보세요.", "과학 지식에 소통 능력을 더하면 세상을 바꾸는 멋진 환경 리더가 될 거예요."]
+  },
+  { id:"life5", domain:"life", tags:["sport","medical"], name:"스포츠 재활·필라테스 건강 전문가", emoji:"🏃‍♀️", bg:"linear-gradient(135deg,#e8f4ff,#fff0f6)",
+    shortDesc:"건강한 움직임을 설계하고 다친 몸이 활력을 되찾도록 도와요.",
+    stats:{ a:82, b:94, c:89 },
+    detail:"운동 생리학과 해부학을 바탕으로 바른 체형을 교정하고, 운동선수나 일반인의 부상 회복과 건강한 체력 관리를 지도해요.",
+    road:["중학교: 체육·스포츠 클럽 활동, 스트레칭과 규칙적인 운동 습관 기르기", "고등학교: 체육고·체육중점고 또는 일반고(체육·생명과학 선택)", "대학/진출: 체육학·물리치료·스포츠의학과 → 재활센터·전문 강사·트레이너"],
+    prep:"인체 근육과 뼈의 움직임에 관심 갖기, 밝은 에너지와 꾸준한 체력 관리",
+    advice:["건강한 움직임으로 사람들에게 활력을 선물하는 에너지 넘치는 직업이에요!", "운동 실력뿐만 아니라 생명과학(인체) 공부를 함께하면 더욱 전문가가 된답니다.", "상대방을 응원하고 격려하는 따뜻한 소통 능력을 키워 보세요."]
+  },
+  { id:"life6", domain:"life", tags:["travel","media"], name:"여행 콘텐츠 작가·테마 여행 기획자", emoji:"🗺️", bg:"linear-gradient(135deg,#e7f6ff,#fff3e8)",
+    shortDesc:"숨겨진 명소를 탐험하고 나만의 시선으로 테마 여행과 여행기를 만들어요.",
+    stats:{ a:92, b:90, c:84 },
+    detail:"전 세계와 국내의 매력적인 도시·맛집·문화를 직접 탐험해 여행 에세이, 영상 콘텐츠, 특별한 테마 여행 상품을 기획해요.",
+    road:["중학교: 지리·역사·사진 동아리, 우리 동네 숨은 명소 지도 만들어 보기", "고등학교: 일반고(세계지리·외국어 선택) 또는 관광 특성화고", "대학/진출: 관광학·지리학·미디어학과 → 여행 플랫폼·여행 작가·기획자"],
+    prep:"나들이 갈 때 사진과 짧은 감상 기록하기, 지도 보는 습관과 외국어 공부",
+    advice:["낯선 곳에서 새로운 이야기를 발견하는 호기심이 가장 멋진 재능이에요!", "멀리 가지 않아도 우리 동네의 예쁜 골목이나 카페를 기록하는 것부터 시작해 봐요.", "사진 촬영과 글쓰기, 외국어 실력이 만나면 전 세계가 내 무대가 됩니다."]
+  }
+];
+
+let selected10 = [];
+let selected3 = [];
+let currentVerbFilter = 'all';
+let currentRecommendedJobs = [];
+let selectedJob = null;
+let uploadedPhotoImg = null;
+
+function renderMyJobs() {
+  const wrap = document.getElementById('jobChips');
+  const lovedCount = myJobs.filter(j => j.loved).length;
+  const pill = document.getElementById('loveCounter');
+  pill.textContent = `💗 하트 선택한 직업: ${lovedCount}개 (3개 이상 골라주세요)`;
+  pill.classList.toggle('done', lovedCount >= 3);
+
+  wrap.innerHTML = myJobs.map((j, idx) => `
+    <div class="job-chip ${j.loved ? 'loved' : ''}" onclick="toggleLove(${idx})">
+      <span>${j.loved ? '💗' : '🤍'}</span>
+      <span>${j.name}</span>
+      <span class="del" onclick="event.stopPropagation(); removeJob(${idx})" title="삭제">✕</span>
+    </div>
+  `).join('');
+}
+
+function addJob() {
+  const inp = document.getElementById('jobInput');
+  const val = inp.value.trim();
+  if (!val) return;
+  myJobs.unshift({ name: val, loved: true });
+  inp.value = '';
+  renderMyJobs();
+}
+
+function toggleLove(idx) {
+  myJobs[idx].loved = !myJobs[idx].loved;
+  renderMyJobs();
+}
+
+function removeJob(idx) {
+  myJobs.splice(idx, 1);
+  renderMyJobs();
+}
+
+function setVerbFilter(domain, btnEl) {
+  currentVerbFilter = domain;
+  document.querySelectorAll('#verbFilterTabs .f-tab').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  renderVerbs10();
+}
+
+function renderVerbs10() {
+  const wrap = document.getElementById('verbGrid10');
+  const pill = document.getElementById('verb10Counter');
+  pill.textContent = `✨ 선택한 동사: ${selected10.length} / 10개`;
+  pill.classList.toggle('done', selected10.length === 10);
+
+  const list = currentVerbFilter === 'all' ? VERBS : VERBS.filter(v => v.domain === currentVerbFilter);
+  wrap.innerHTML = list.map(v => {
+    const isSel = selected10.includes(v.text);
+    return `<button type="button" class="verb-btn ${isSel ? 'selected' : ''}" onclick="toggleVerb10('${v.text}')">${v.text}</button>`;
+  }).join('');
+
+  const preview = document.getElementById('selected10Preview');
+  preview.innerHTML = selected10.length
+    ? `<b>현재 고른 동사 (${selected10.length}/10):</b> ${selected10.map(v => `#${v}`).join('  ')}`
+    : '아직 선택한 동사가 없어요. 마음에 드는 동사를 콕콕 눌러 보세요!';
+}
+
+function toggleVerb10(text) {
+  if (selected10.includes(text)) {
+    selected10 = selected10.filter(x => x !== text);
+  } else {
+    if (selected10.length >= 10) {
+      alert("동사는 딱 10개까지 고를 수 있어요! 다른 동사를 고르려면 하나를 해제해 주세요.");
+      return;
+    }
+    selected10.push(text);
+  }
+  renderVerbs10();
+}
+
+function renderVerbs3() {
+  const wrap = document.getElementById('verbGrid3');
+  const pill = document.getElementById('verb3Counter');
+  pill.textContent = `🌟 핵심 동사: ${selected3.length} / 3개`;
+  pill.classList.toggle('done', selected3.length === 3);
+
+  wrap.innerHTML = selected10.map(text => {
+    const isSel = selected3.includes(text);
+    return `<button type="button" class="verb-btn ${isSel ? 'selected' : ''}" onclick="toggleVerb3('${text}')">${text}</button>`;
+  }).join('');
+}
+
+function toggleVerb3(text) {
+  if (selected3.includes(text)) {
+    selected3 = selected3.filter(x => x !== text);
+  } else {
+    if (selected3.length >= 3) {
+      alert("핵심 동사는 3개까지 고를 수 있어요!");
+      return;
+    }
+    selected3.push(text);
+  }
+  renderVerbs3();
+}
+
+function showStep(n) {
+  [0,1,2,3,4,5].forEach(i => document.getElementById('step' + i).classList.toggle('hidden', i !== n));
+  const titles = {
+    0: "INTRO · 활동 안내 영상 보기",
+    1: "활동 1 · 내가 해보고 싶은 직업",
+    2: "활동 2 · 꿈 찾기 동사 10개 고르기",
+    3: "활동 3 · 핵심 동사 3개 고르기",
+    4: "활동 4 · 공통점 & 구체적인 추천 직업",
+    5: "STEP 5 · 나의 꿈 직업 인포그래픽 & 일러스트"
+  };
+  document.getElementById('stepText').textContent = titles[n];
+  document.getElementById('stepCount').textContent = n === 0 ? "준비 / 5" : `${n} / 5`;
+  document.getElementById('bar').style.width = `${((n + 1) / 6) * 100}%`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goStep2() {
+  const lovedCount = myJobs.filter(j => j.loved).length;
+  if (lovedCount < 3) {
+    alert("돈과 관계없이 계속하고 싶은 직업을 3개 이상 하트(💗)로 선택해 주세요!");
+    return;
+  }
+  renderVerbs10();
+  showStep(2);
+}
+
+function goStep3() {
+  if (selected10.length !== 10) {
+    alert(`동사를 10개 골라 주세요! (현재 ${selected10.length}개 선택됨)`);
+    return;
+  }
+  selected3 = selected3.filter(v => selected10.includes(v));
+  renderVerbs3();
+  showStep(3);
+}
+
+function goStep4() {
+  if (selected3.length !== 3) {
+    alert(`핵심 동사를 3개 골라 주세요! (현재 ${selected3.length}개 선택됨)`);
+    return;
+  }
+
+  const name = document.getElementById('studentName').value.trim() || "멋진 탐험가";
+  const chosenVerbObjs = selected3.map(t => VERBS.find(v => v.text === t)).filter(Boolean);
+  const chosenTags = chosenVerbObjs.map(v => v.tag);
+
+  const counts = { art:0, care:0, tech:0, plan:0, life:0 };
+  chosenVerbObjs.forEach(v => counts[v.domain]++);
+
+  const sortedDomains = Object.entries(counts)
+    .filter(([, c]) => c > 0)
+    .sort((a, b) => b[1] - a[1]);
+
+  const top1 = sortedDomains[0][0];
+  const top2 = sortedDomains[1] ? sortedDomains[1][0] : null;
+  const top3 = sortedDomains[2] ? sortedDomains[2][0] : null;
+
+  let commonText = "";
+  if (!top2) {
+    commonText = `<b>${name}</b>님이 고른 3개의 동사는 모두 <b>[${DOMAIN_META[top1].label}]</b> 분야로 뚜렷하게 모여 있어요! ${DOMAIN_META[top1].desc}`;
+  } else if (!top3) {
+    commonText = `<b>${name}</b>님은 <b>[${DOMAIN_META[top1].label}]</b> 역량을 중심으로 <b>[${DOMAIN_META[top2].label}]</b> 매력까지 함께 갖추고 있어요! ${DOMAIN_META[top1].desc}`;
+  } else {
+    commonText = `<b>${name}</b>님은 <b>[${DOMAIN_META[top1].label}]</b>, <b>[${DOMAIN_META[top2].label}]</b>, <b>[${DOMAIN_META[top3].label}]</b> 역량이 조화롭게 어우러진 다재다능한 융합형 인재예요!`;
+  }
+
+  document.getElementById('commonAnalysis').innerHTML = `
+    <div class="verb-badges">
+      ${selected3.map(v => `<span class="v-badge"># ${v}</span>`).join('')}
+    </div>
+    <p style="margin:0;font-size:15px;line-height:1.65">${commonText}</p>
+  `;
+
+  const scoredJobs = JOBS_DB.map(job => {
+    let score = counts[job.domain] * 10;
+    job.tags.forEach(t => { if (chosenTags.includes(t)) score += 12; });
+    return { job, score };
+  }).sort((a, b) => b.score - a.score);
+
+  currentRecommendedJobs = scoredJobs.slice(0, 4).map(item => item.job);
+
+  document.getElementById('recommendedJobs').innerHTML = currentRecommendedJobs.map(job => `
+    <div class="j-card" onclick="selectJob('${job.id}')">
+      <div>
+        <div class="j-illust" style="background:${job.bg}">
+          <span class="j-tag">${DOMAIN_META[job.domain].label}</span>
+          <span>${job.emoji}</span>
+        </div>
+        <div class="j-body">
+          <strong>${job.name}</strong>
+          <p>${job.shortDesc}</p>
+        </div>
+      </div>
+      <div class="j-foot">이 직업 자세히 알아보기 →</div>
+    </div>
+  `).join('');
+
+  showStep(4);
+}
+
+function selectJob(jobId) {
+  selectedJob = JOBS_DB.find(j => j.id === jobId);
+  if (!selectedJob) return;
+
+  const name = document.getElementById('studentName').value.trim() || "멋진 탐험가";
+  const lovedJobs = myJobs.filter(j => j.loved).map(j => j.name).slice(0, 3).join(', ');
+
+  document.getElementById('jobDetailView').innerHTML = `
+    <div class="infohead">
+      <div class="info-icon">${selectedJob.emoji}</div>
+      <div>
+        <span class="tag" style="margin-bottom:6px">✨ ${DOMAIN_META[selectedJob.domain].label} 추천 직업</span>
+        <h2 style="margin:0 0 6px;font-size:25px">${selectedJob.name}</h2>
+        <p style="margin:0;color:var(--muted);font-size:14px"><b>${name}</b>님의 핵심 동사 [${selected3.join(' · ')}]와 꼭 어울려요!</p>
+      </div>
+    </div>
+
+    <div class="infobody">
+      <div class="stat-strip">
+        <div class="stat-card">
+          <div class="stat-top"><span>🎨 창의·표현력</span><span>${selectedJob.stats.a}%</span></div>
+          <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${selectedJob.stats.a}%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span>💬 소통·공감력</span><span>${selectedJob.stats.b}%</span></div>
+          <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${selectedJob.stats.b}%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span>🔍 탐구·전문성</span><span>${selectedJob.stats.c}%</span></div>
+          <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${selectedJob.stats.c}%"></div></div>
+        </div>
+      </div>
+
+      <div class="infogrid">
+        <div class="infobox">
+          <small>🌸 어떤 일을 하나요?</small>
+          <strong>${selectedJob.detail}</strong>
+        </div>
+        <div class="infobox">
+          <small>📌 지금부터 준비해 볼 것</small>
+          <strong>${selectedJob.prep}<br><span style="color:#8b7ea3;font-size:12.5px">활동 1 관심 직업: ${lovedJobs}</span></strong>
+        </div>
+      </div>
+
+      <h3 style="margin:6px 0 8px;font-size:16px">🗺️ 한눈에 보는 진로·진학 경로</h3>
+      <div class="roadmap">
+        <div class="road-step"><span>STEP 1 · 중학교</span><strong>${selectedJob.road[0].replace('중학교: ','')}</strong></div>
+        <div class="road-step"><span>STEP 2 · 고등학교</span><strong>${selectedJob.road[1].replace('고등학교: ','')}</strong></div>
+        <div class="road-step"><span>STEP 3 · 대학 & 진출</span><strong>${selectedJob.road[2].replace('대학/진출: ','')}</strong></div>
+      </div>
+
+      <div class="advice-box">
+        <h3>💌 두부쌤의 조언</h3>
+        <ul class="advice-list">
+          ${selectedJob.advice.map((tip, i) => `
+            <li><span class="advice-num">${i + 1}</span><span>${tip}</span></li>
+          `).join('')}
+        </ul>
+      </div>
+    </div>
+  `;
+
+  if (uploadedPhotoImg) drawIllustCard(uploadedPhotoImg);
+  showStep(5);
+}
+
+function handlePhotoUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      uploadedPhotoImg = img;
+      drawIllustCard(img);
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function drawIllustCard(photo) {
+  const canvas = document.getElementById('illustCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const name = document.getElementById('studentName').value.trim() || "멋진 탐험가";
+
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, '#ffe4f1');
+  grad.addColorStop(0.5, '#f0eaff');
+  grad.addColorStop(1, '#dff2ff');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  [[110,120,55],[160,125,40],[600,150,60],[650,155,42],[90,760,50],[630,780,55]].forEach(([x,y,r])=>{
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+  });
+
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  roundRect(ctx, 44, 44, W-88, H-88, 38);
+  ctx.fill();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#e5d8fb';
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = '#f3ecff';
+  roundRect(ctx, 180, 78, 360, 44, 22);
+  ctx.fill();
+  ctx.fillStyle = '#7459ad';
+  ctx.font = '800 20px "Pretendard","Noto Sans KR",sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('✨ MY DREAM ILLUSTRATION CARD ✨', W/2, 107);
+
+  const cx = W/2, cy = 345, radius = 175;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.clip();
+
+  const size = Math.min(photo.width, photo.height);
+  const sx = (photo.width - size) / 2;
+  const sy = (photo.height - size) / 2;
+
+  ctx.filter = 'brightness(1.06) contrast(1.08) saturate(1.22)';
+  ctx.drawImage(photo, sx, sy, size, size, cx - radius, cy - radius, radius * 2, radius * 2);
+  ctx.filter = 'none';
+
+  const overlay = ctx.createRadialGradient(cx, cy, radius * 0.4, cx, cy, radius);
+  overlay.addColorStop(0, 'rgba(255,255,255,0)');
+  overlay.addColorStop(1, 'rgba(255,214,235,0.28)');
+  ctx.fillStyle = overlay;
+  ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = '#ffffff';
+  ctx.stroke();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#cbbaf8';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(cx + 125, cy + 125, 52, 0, Math.PI * 2);
+  ctx.fillStyle = '#fff5fa';
+  ctx.fill();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#ff9ebb';
+  ctx.stroke();
+  ctx.font = '54px serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(selectedJob.emoji, cx + 125, cy + 128);
+  ctx.textBaseline = 'alphabetic';
+
+  ctx.fillStyle = '#8b7da6';
+  ctx.font = '700 22px "Pretendard","Noto Sans KR",sans-serif';
+  ctx.fillText(`미래의 멋진 ${DOMAIN_META[selectedJob.domain].label} 인재`, W/2, 585);
+
+  ctx.fillStyle = '#4b3f5c';
+  ctx.font = '900 40px "Pretendard","Noto Sans KR",sans-serif';
+  ctx.fillText(`${name}`, W/2, 642);
+
+  const pillGrad = ctx.createLinearGradient(110, 670, 610, 670);
+  pillGrad.addColorStop(0, '#ff94b8');
+  pillGrad.addColorStop(1, '#9e8df5');
+  ctx.fillStyle = pillGrad;
+  roundRect(ctx, 100, 672, 520, 64, 32);
+  ctx.fill();
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 24px "Pretendard","Noto Sans KR",sans-serif';
+  ctx.fillText(`${selectedJob.emoji}  ${selectedJob.name}`, W/2, 712);
+
+  ctx.fillStyle = '#7a63a8';
+  ctx.font = '700 20px "Pretendard","Noto Sans KR",sans-serif';
+  ctx.fillText(selected3.map(v => `#${v}`).join('   '), W/2, 785);
+
+  ctx.fillStyle = '#a99dc0';
+  ctx.font = '600 15px "Pretendard","Noto Sans KR",sans-serif';
+  ctx.fillText('두부쌤과 함께하는 꿈 찾기 동사 진로 탐험대', W/2, 830);
+
+  canvas.style.display = 'block';
+  document.getElementById('downloadBtn').classList.remove('hidden');
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function downloadCard() {
+  const canvas = document.getElementById('illustCanvas');
+  const link = document.createElement('a');
+  const name = document.getElementById('studentName').value.trim() || "나의꿈";
+  link.download = `${name}_${selectedJob.name}_일러스트카드.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+renderMyJobs();
+</script>
+</body>
+</html>

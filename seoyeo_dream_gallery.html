@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>서여 꿈 전시관 · 우리들의 꿈 갤러리</title>
+<style>
+:root{
+  --ink:#4b3f5c;
+  --muted:#837896;
+  --pink:#ff9ebb;
+  --pink-soft:#fff0f6;
+  --lav:#a594f9;
+  --lav-soft:#f4f0ff;
+  --sky:#90d5ff;
+  --panel:rgba(255,255,255,0.94);
+  --shadow:0 14px 36px rgba(154,132,199,0.14);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255,205,226,0.68) 0%, transparent 38%),
+    radial-gradient(circle at 88% 14%, rgba(203,232,255,0.72) 0%, transparent 40%),
+    radial-gradient(circle at 80% 88%, rgba(226,216,255,0.65) 0%, transparent 42%),
+    linear-gradient(135deg, #fff6fa 0%, #f6f3ff 52%, #eff8ff 100%);
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.wrap{max-width:1060px;margin:auto;padding:24px 16px 70px}
+
+header{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(12px);
+  border:1.5px solid #fff;border-radius:30px;
+  padding:22px 28px;box-shadow:var(--shadow);
+}
+.tag{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(100deg,#ffe4ef,#ece8ff);
+  color:#7a5ea8;border-radius:999px;
+  padding:6px 13px;font-size:12px;font-weight:800;margin-bottom:8px;
+}
+h1{font-size:clamp(24px,3.8vw,34px);line-height:1.25;margin:0 0 8px;letter-spacing:-1px}
+header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
+
+.btn{
+  padding:12px 22px;border-radius:999px;font-weight:800;font-size:14px;
+  transition:.2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.primary{
+  background:linear-gradient(120deg,#ff94b8 0%,#9e8df5 100%);
+  color:#fff;box-shadow:0 8px 20px rgba(173,138,236,0.35);
+}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.secondary{background:#fff;color:var(--ink);border:1.5px solid #e6def3}
+.secondary:hover{background:#faf8ff;border-color:#d1c3f0}
+.hidden{display:none!important}
+
+.panel{
+  background:var(--panel);backdrop-filter:blur(12px);
+  border:1.5px solid #fff;border-radius:30px;
+  padding:clamp(20px,3.5vw,30px);box-shadow:var(--shadow);margin:20px 0;
+}
+
+.notice-banner{
+  background:linear-gradient(120deg,#fff0f6,#f3eeff);
+  border:1.5px solid #f0dff5;border-radius:18px;
+  padding:14px 18px;margin-bottom:18px;
+  font-size:14px;font-weight:700;color:#6c4c8c;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+
+.toolbar-row{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  margin-bottom:16px;padding-bottom:16px;border-bottom:1.5px solid #f2ebfa;
+}
+.gallery-controls{display:flex;gap:9px;flex-wrap:wrap}
+.gallery-tab{padding:10px 16px;border-radius:999px;background:#f5f1ff;color:#705b9d;font-weight:800;font-size:13.5px;transition:.18s}
+.gallery-tab.active{background:linear-gradient(110deg,#ff94b8,#9e8df5);color:#fff;box-shadow:0 5px 14px rgba(165,148,249,0.28)}
+
+.sub-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sub-tools .btn{padding:10px 16px;font-size:13px}
+
+.gallery-note{font-size:12.5px;color:#8a7d9c;line-height:1.6;margin:8px 0}
+.status-bar{
+  padding:10px 14px;border-radius:12px;background:#faf8ff;
+  border:1px solid #ece4f8;font-size:13px;font-weight:700;color:#6c55a8;margin:10px 0;
+}
+
+/* 교사 로그인 및 관리 패널 */
+.teacher-box{
+  background:#fcfaff;border:1.5px solid #e2d5f7;border-radius:20px;
+  padding:18px;margin:14px 0;
+}
+.teacher-login-form{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;
+}
+.teacher-login-form input{
+  padding:10px 14px;border:1.5px solid #dfd3f2;border-radius:12px;
+  background:#fff;color:var(--ink);min-width:200px;outline:none;
+}
+.teacher-login-form input:focus{border-color:var(--lav)}
+.admin-badge{
+  display:inline-block;padding:5px 12px;border-radius:999px;
+  background:#f3edff;color:#5e4687;font-size:13px;font-weight:800;
+}
+.admin-card-item{
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  padding:12px;border-top:1px solid #eee5f8;
+}
+.admin-card-item img{width:110px;border-radius:12px;border:1px solid #e8dff5}
+.admin-btn{
+  padding:7px 13px;border-radius:10px;font-size:12.5px;font-weight:800;
+  background:#ede7ff;color:#5e4687;margin-right:4px;
+}
+.admin-btn.approve{background:#e6f9ef;color:#1e7e4f}
+.admin-btn.reject{background:#ffe8ef;color:#b83b64}
+
+/* 전시 카드 그리드 */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:18px}
+.dream-card{
+  border:1.5px solid #eee5f8;border-radius:20px;overflow:hidden;
+  background:#fff;box-shadow:0 8px 22px rgba(154,132,199,.1);
+  transition:.2s;
+}
+.dream-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(154,132,199,.18)}
+.dream-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f8f4ff}
+.dream-card-body{padding:14px}
+.dream-card-body strong{display:block;font-size:15.5px;margin-bottom:5px}
+.dream-meta{font-size:12.5px;color:#897e9b;margin-bottom:10px}
+.dream-actions{display:flex;gap:6px;flex-wrap:wrap}
+.dream-actions button,.comment-row button,.comment-item button{
+  padding:7px 10px;border-radius:10px;background:#f4f0ff;color:#69558f;font-size:12px;font-weight:800;
+}
+.dream-actions button.liked{background:#ffe8f0;color:#c44c78}
+.comment-list{margin-top:10px;border-top:1px solid #f0eaf7;padding-top:9px}
+.comment-item{font-size:12.5px;padding:7px 0;border-bottom:1px dashed #eee7f5;line-height:1.5}
+.comment-row{display:flex;gap:6px;margin-top:8px}
+.comment-row input{min-width:0;flex:1;padding:8px 10px;border:1px solid #e8e0f2;border-radius:9px;font-size:12.5px}
+
+.archive-panel{
+  margin:14px 0;padding:18px;background:#fbf9ff;
+  border:1.5px solid #ece3f8;border-radius:18px;
+}
+
+.footer{font-size:12px;color:#938aa6;text-align:center;line-height:1.7;margin-top:26px}
+@media(max-width:600px){
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dream-card-body{padding:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <span class="tag">🏛️ 천안서여중 진로정보 탐색활동 아카이브</span>
+    <h1>서여 꿈 전시관</h1>
+    <p>친구들의 반짝이는 미래 직업 카드를 감상하고 따뜻한 좋아요와 응원 댓글을 남겨 보세요! 🌈</p>
+  </div>
+  <a href="index.html" class="btn primary">🎨 나도 꿈 카드 만들러 가기</a>
+</header>
+
+<section class="panel">
+  <div id="submittedBanner" class="notice-banner hidden">
+    <span>🎉 꿈 카드 전시 신청이 접수되었습니다! 교사 승인 후 아래 전시관에 공개되며, [나의 꿈 카드 보관함]에서 내 카드를 바로 확인할 수 있어요.</span>
+    <button type="button" class="secondary" style="padding:6px 12px;font-size:12px" onclick="document.getElementById('submittedBanner').classList.add('hidden')">닫기</button>
+  </div>
+
+  <!-- 상단 주요 탭 및 교사/전시회 버튼 -->
+  <div class="toolbar-row">
+    <div class="gallery-controls">
+      <button class="gallery-tab active" data-tab="year" onclick="setGalleryTab('year')">🎓 기수별 꿈 아카이브</button>
+      <button class="gallery-tab" data-tab="likes" onclick="setGalleryTab('likes')">💗 인기있는 꿈 카드</button>
+      <button class="gallery-tab" data-tab="comments" onclick="setGalleryTab('comments')">💬 응원많은 꿈 카드</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn secondary" style="padding:10px 16px;font-size:13px" onclick="showDreamExhibition()">🏆 학기 말 꿈 카드 전시회</button>
+      <button type="button" class="btn secondary" style="padding:10px 16px;font-size:13px" onclick="toggleTeacherLoginBox()">🔐 교사 관리</button>
+    </div>
+  </div>
+
+  <!-- 교사 로그인 및 관리 패널 (활성화됨) -->
+  <div id="teacherLoginBox" class="teacher-box hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <strong>🔐 교사 승인 및 전시관 관리</strong>
+      <button type="button" class="admin-btn" onclick="document.getElementById('teacherLoginBox').classList.add('hidden')">닫기</button>
+    </div>
+    <p class="gallery-note" style="margin:6px 0">교사 계정(이메일·비밀번호)으로 로그인하면 전시 신청 승인/반려, 신고 관리, 기수 보존, 통계 보고서를 이용할 수 있습니다.</p>
+    <div id="teacherAuthForm" class="teacher-login-form">
+      <input type="email" id="teacherEmail" placeholder="교사 계정 이메일">
+      <input type="password" id="teacherPassword" placeholder="비밀번호" onkeydown="if(event.key==='Enter') submitTeacherLogin()">
+      <button type="button" class="btn primary" style="padding:10px 18px;font-size:13.5px" onclick="submitTeacherLogin()">교사 로그인</button>
+    </div>
+    <div id="teacherPanel" class="hidden" style="margin-top:14px"></div>
+  </div>
+
+  <!-- 학기 말 전시회 패널 -->
+  <div id="exhibitionPanel" class="archive-panel hidden"></div>
+
+  <!-- 연도 필터 및 아카이브 버튼 -->
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div id="yearFilter" style="display:flex;align-items:center;gap:8px">
+      <label for="galleryYear" style="font-weight:800;font-size:14px">전시 입학연도</label>
+      <select id="galleryYear" onchange="renderDreamGallery()" style="padding:9px 14px;border:1.5px solid #dcd0f2;border-radius:12px;background:#fff;font-weight:700">
+        <option value="2026">2026년 입학</option>
+        <option value="2027">2027년 입학</option>
+        <option value="2028">2028년 입학</option>
+        <option value="2029">2029년 입학</option>
+        <option value="2030">2030년 입학</option>
+        <option value="2031">2031년 입학</option>
+        <option value="2032">2032년 입학</option>
+        <option value="2033">2033년 입학</option>
+        <option value="2034">2034년 입학</option>
+        <option value="2035">2035년 입학</option>
+        <option value="2036">2036년 입학</option>
+      </select>
+    </div>
+
+    <div class="sub-tools">
+      <button type="button" class="btn secondary" onclick="toggleSection('myDreamArchive', renderMyDreamArchive)">📁 나의 꿈 카드 보관함</button>
+      <button type="button" class="btn secondary" onclick="toggleSection('cohortStats', renderCohortStats)">📊 졸업 기수별 진로 통계</button>
+      <button type="button" class="btn secondary" onclick="toggleSection('alumniArchive', renderAlumniDreamArchive)">🎓 졸업생 꿈 기록관</button>
+      <button type="button" class="btn secondary" onclick="openCareerReport()">📑 진로교육 통계 보고서</button>
+    </div>
+  </div>
+
+  <div id="galleryStatus" class="status-bar" role="status">전시관 데이터를 불러오는 중입니다...</div>
+
+  <div id="myDreamArchive" class="archive-panel hidden"></div>
+  <div id="cohortStats" class="archive-panel hidden"></div>
+  <div id="alumniArchive" class="archive-panel hidden"></div>
+  <div id="careerReport" class="archive-panel hidden"></div>
+
+  <!-- 전시 카드 그리드 -->
+  <div id="dreamGallery" class="gallery-grid"></div>
+</section>
+
+<div class="footer">
+  서여 꿈 전시관 · 두부쌤과 꿈 찾기 동사로 나의 적성과 직업을 찾아봐요<br>
+  교사 승인 후 공개되며, 개인정보 보호를 위해 별명과 꿈 카드만 전시됩니다.
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Supabase 설정 (끝의 /rest/v1/ 제거된 정확한 프로젝트 URL)
+const SUPABASE_URL = 'https://susfxvtsampovqaqdaeh.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_SdKJ4L_jxXVNXxqdz9hZuA_ak7Phb_S';
+const CLOUD_MODE = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_') && !SUPABASE_ANON_KEY.includes('YOUR_');
+const REPORT_HIDE_THRESHOLD = 3;
+
+let supabaseClient = null;
+let teacherClient = null;
+let cloudUser = null;
+let galleryTab = 'year';
+let dreamGallery = [];
+let activeExhibition = null;
+let dreamCareerUpdates = [];
+let dreamCohorts = [];
+
+const DREAM_GALLERY_KEY = 'dubu_dream_gallery_v4';
+const DREAM_USER_KEY = 'dubu_dream_user_v4';
+
+try {
+  dreamGallery = JSON.parse(localStorage.getItem(DREAM_GALLERY_KEY) || '[]');
+  if (!Array.isArray(dreamGallery)) dreamGallery = [];
+} catch (e) {
+  dreamGallery = [];
+}
+
+let dreamUserId = localStorage.getItem(DREAM_USER_KEY) || ('local_' + Math.random().toString(36).slice(2));
+try { localStorage.setItem(DREAM_USER_KEY, dreamUserId); } catch (e) {}
+
+function persistDreamGallery() {
+  try {
+    localStorage.setItem(DREAM_GALLERY_KEY, JSON.stringify(dreamGallery));
+    return true;
+  } catch (e) {
+    alert('브라우저 저장 공간이 부족합니다.');
+    return false;
+  }
+}
+
+function escapeDreamText(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function cloudReady() {
+  return !!supabaseClient && !!cloudUser;
+}
+
+function setGalleryStatus(v, isError = false) {
+  const e = document.getElementById('galleryStatus');
+  if (!e) return;
+  e.textContent = v;
+  e.style.color = isError ? '#c93b6b' : '#6c55a8';
+}
+
+function toggleSection(id, renderFn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const willShow = el.classList.contains('hidden');
+  if (willShow) {
+    el.classList.remove('hidden');
+    if (renderFn) renderFn();
+  } else {
+    el.classList.add('hidden');
+  }
+}
+
+async function initDreamCloud() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('submitted') === '1') {
+    document.getElementById('submittedBanner').classList.remove('hidden');
+  }
+
+  if (!CLOUD_MODE || !window.supabase) {
+    setGalleryStatus('시범 모드: 데이터는 현재 브라우저에만 저장됩니다.');
+    renderDreamGallery();
+    renderMyDreamArchive();
+    return;
+  }
+  try {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let { data: sessionData } = await supabaseClient.auth.getSession();
+    let user = sessionData?.session?.user;
+    if (!user) {
+      const { data, error } = await supabaseClient.auth.signInAnonymously();
+      if (error) throw error;
+      user = data.user;
+    }
+    cloudUser = user;
+    dreamUserId = cloudUser.id;
+    try { localStorage.setItem(DREAM_USER_KEY, dreamUserId); } catch (e) {}
+    await loadCloudGallery();
+    await loadActiveExhibition();
+    setGalleryStatus('공동 갤러리 연결됨 · 교사 승인 카드만 공개됩니다.');
+    if (params.get('submitted') === '1') {
+      document.getElementById('myDreamArchive').classList.remove('hidden');
+      renderMyDreamArchive();
+    }
+  } catch (e) {
+    setGalleryStatus('공동 갤러리 연결 오류: ' + e.message + ' · 설정과 SQL 실행 여부를 확인해 주세요.', true);
+    renderDreamGallery();
+  }
+}
+
+function setGalleryTab(tab) {
+  galleryTab = tab;
+  document.querySelectorAll('.gallery-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('yearFilter').style.display = tab === 'year' ? 'flex' : 'none';
+  renderDreamGallery();
+}
+
+async function loadActiveExhibition() {
+  if (!cloudReady()) return;
+  const { data, error } = await supabaseClient
+    .from('dream_exhibitions')
+    .select('*')
+    .eq('is_active', true)
+    .order('created_at', { ascending: false })
+    .limit(1);
+  if (!error) activeExhibition = data?.[0] || null;
+}
+
+async function loadCloudGallery() {
+  if (!cloudReady()) return;
+  const { data, error } = await supabaseClient
+    .from('dream_cards')
+    .select('*, dream_likes(user_id), dream_comments(*)')
+    .order('created_at', { ascending: false });
+  if (error) {
+    setGalleryStatus('갤러리 자료를 불러오지 못했습니다: ' + error.message, true);
+    return;
+  }
+  dreamGallery = (data || []).map(x => ({
+    id: x.id,
+    year: x.entry_year,
+    nickname: x.nickname,
+    job: x.job,
+    image: x.image_data,
+    owner: x.owner_id,
+    likes: (x.dream_likes || []).map(v => v.user_id),
+    comments: (x.dream_comments || [])
+      .filter(c => !c.is_hidden)
+      .map(c => ({
+        id: c.id,
+        owner: c.user_id,
+        author: c.nickname,
+        text: c.body,
+        createdAt: new Date(c.created_at).getTime()
+      })),
+    createdAt: new Date(x.created_at).getTime(),
+    status: x.status
+  }));
+
+  const [{ data: updates }, { data: cohorts }] = await Promise.all([
+    supabaseClient.from('dream_career_updates').select('*').order('created_at', { ascending: false }),
+    supabaseClient.from('dream_cohorts').select('*').order('entry_year')
+  ]);
+  dreamCareerUpdates = updates || [];
+  dreamCohorts = cohorts || [];
+
+  renderDreamGallery();
+  if (!document.getElementById('myDreamArchive').classList.contains('hidden')) renderMyDreamArchive();
+  if (!document.getElementById('cohortStats').classList.contains('hidden')) renderCohortStats();
+}
+
+function renderDreamGallery() {
+  const root = document.getElementById('dreamGallery');
+  if (!root) return;
+  let rows = dreamGallery.filter(x => x.status === 'approved');
+  if (galleryTab === 'year') {
+    const targetYear = Number(document.getElementById('galleryYear').value);
+    rows = rows.filter(x => x.year === targetYear).sort((a, b) => b.createdAt - a.createdAt);
+  } else if (galleryTab === 'likes') {
+    rows.sort((a, b) => (b.likes?.length || 0) - (a.likes?.length || 0));
+  } else if (galleryTab === 'comments') {
+    rows.sort((a, b) => (b.comments?.length || 0) - (a.comments?.length || 0));
+  }
+
+  if (!rows.length) {
+    root.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:36px 16px;color:#8c809d;font-size:15px">승인되어 전시 중인 꿈 카드가 아직 없어요. 🌱<br><small>전시 신청한 카드는 교사 승인 후 이곳에 멋지게 전시됩니다!</small></p>';
+    return;
+  }
+
+  root.innerHTML = rows.map(x => {
+    const liked = (x.likes || []).includes(dreamUserId);
+    return `
+    <article class="dream-card">
+      <img src="${x.image}" alt="꿈 카드">
+      <div class="dream-card-body">
+        <strong>${escapeDreamText(x.job)}</strong>
+        <div class="dream-meta">${x.year}년 입학 · ${escapeDreamText(x.nickname)}</div>
+        <div class="dream-actions">
+          <button class="${liked ? 'liked' : ''}" onclick="toggleDreamLike('${x.id}')">${liked ? '♥' : '♡'} 좋아요 (${x.likes?.length || 0})</button>
+          <button onclick="focusDreamComment('${x.id}')">💬 응원 (${x.comments?.length || 0})</button>
+          <button onclick="reportDreamCard('${x.id}')">🚩 신고</button>
+        </div>
+        <div class="comment-list">
+          ${(x.comments || []).map(c => `
+            <div class="comment-item">
+              <b>${escapeDreamText(c.author)}</b> ${escapeDreamText(c.text)}
+              <button onclick="reportDreamComment('${x.id}','${c.id}')">🚩</button>
+              ${c.owner === dreamUserId ? `<button onclick="editDreamComment('${x.id}','${c.id}')">수정</button><button onclick="deleteDreamComment('${x.id}','${c.id}')">삭제</button>` : ''}
+            </div>
+          `).join('')}
+          <div class="comment-row">
+            <input id="comment_${x.id}" maxlength="120" placeholder="응원 한마디 남기기" onkeydown="if(event.key==='Enter') addDreamComment('${x.id}')">
+            <button onclick="addDreamComment('${x.id}')">등록</button>
+          </div>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function findDream(id) { return dreamGallery.find(x => x.id === id); }
+
+function isVoteOpen() {
+  if (!activeExhibition) return true;
+  const now = Date.now();
+  return now >= new Date(activeExhibition.starts_at).getTime() && now <= new Date(activeExhibition.vote_ends_at).getTime();
+}
+
+async function toggleDreamLike(id) {
+  const x = findDream(id);
+  if (!x) return;
+  if (cloudReady()) {
+    if (!x.likes.includes(dreamUserId) && !isVoteOpen()) return alert('현재 전시회의 투표 기간이 아닙니다.');
+    const exists = x.likes.includes(dreamUserId);
+    const q = exists
+      ? supabaseClient.from('dream_likes').delete().eq('card_id', id).eq('user_id', dreamUserId)
+      : supabaseClient.from('dream_likes').insert({ card_id: id, user_id: dreamUserId });
+    const { error } = await q;
+    if (error) alert(error.message);
+    else await loadCloudGallery();
+    return;
+  }
+  x.likes = x.likes || [];
+  const i = x.likes.indexOf(dreamUserId);
+  if (i >= 0) x.likes.splice(i, 1);
+  else x.likes.push(dreamUserId);
+  persistDreamGallery();
+  renderDreamGallery();
+}
+
+function focusDreamComment(id) { document.getElementById('comment_' + id)?.focus(); }
+
+async function addDreamComment(id) {
+  const input = document.getElementById('comment_' + id);
+  const x = findDream(id);
+  if (!input || !x || !input.value.trim()) return;
+  const nickname = (prompt('응원 댓글에 표시할 별명을 입력해 주세요.', '꿈꾸는 친구') || '꿈꾸는 친구').trim().slice(0, 15);
+  const body = input.value.trim().slice(0, 120);
+  if (cloudReady()) {
+    const { error } = await supabaseClient.from('dream_comments').insert({ card_id: id, user_id: dreamUserId, nickname, body });
+    if (error) alert(error.message);
+    else await loadCloudGallery();
+    return;
+  }
+  x.comments = x.comments || [];
+  x.comments.push({ id: 'c_' + Date.now().toString(36), owner: dreamUserId, author: nickname, text: body, createdAt: Date.now() });
+  persistDreamGallery();
+  renderDreamGallery();
+}
+
+async function editDreamComment(cardId, commentId) {
+  const x = findDream(cardId), c = x?.comments.find(v => v.id === commentId);
+  if (!c || c.owner !== dreamUserId) return;
+  const v = prompt('댓글 수정', c.text);
+  if (!v?.trim()) return;
+  if (cloudReady()) {
+    const { error } = await supabaseClient.from('dream_comments').update({ body: v.trim().slice(0, 120) }).eq('id', commentId).eq('user_id', dreamUserId);
+    if (error) alert(error.message);
+    else await loadCloudGallery();
+    return;
+  }
+  c.text = v.trim().slice(0, 120);
+  persistDreamGallery();
+  renderDreamGallery();
+}
+
+async function deleteDreamComment(cardId, commentId) {
+  const x = findDream(cardId), c = x?.comments.find(v => v.id === commentId);
+  if (!c || c.owner !== dreamUserId || !confirm('댓글을 삭제할까요?')) return;
+  if (cloudReady()) {
+    const { error } = await supabaseClient.from('dream_comments').delete().eq('id', commentId).eq('user_id', dreamUserId);
+    if (error) alert(error.message);
+    else await loadCloudGallery();
+    return;
+  }
+  x.comments = x.comments.filter(v => v.id !== commentId);
+  persistDreamGallery();
+  renderDreamGallery();
+}
+
+async function submitDreamReport(cardId, commentId) {
+  if (!cloudReady()) return alert('신고 누적 자동 숨김은 Supabase 연결 후 작동합니다.');
+  const reason = prompt('신고 사유 (부적절한 이미지, 개인정보 노출, 욕설 등)');
+  if (!reason?.trim()) return;
+  const { error } = await supabaseClient.from('dream_reports').insert({
+    card_id: cardId,
+    comment_id: commentId,
+    reporter_id: dreamUserId,
+    reason: reason.trim().slice(0, 200)
+  });
+  if (error) alert('신고 접수 실패: ' + error.message);
+  else {
+    alert('신고가 접수되었습니다. 신고가 서로 다른 사용자 ' + REPORT_HIDE_THRESHOLD + '명 이상 누적되면 교사 확인 전까지 자동으로 숨겨집니다.');
+    await loadCloudGallery();
+  }
+}
+function reportDreamCard(id) { submitDreamReport(id, null); }
+function reportDreamComment(id, cid) { submitDreamReport(id, cid); }
+
+/* 교사 관리 탭 활성화 */
+function toggleTeacherLoginBox() {
+  const box = document.getElementById('teacherLoginBox');
+  box.classList.toggle('hidden');
+  if (!box.classList.contains('hidden')) {
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+async function submitTeacherLogin() {
+  if (!CLOUD_MODE || !window.supabase) {
+    return alert('Supabase 연결 설정이 필요합니다.');
+  }
+  const email = document.getElementById('teacherEmail').value.trim();
+  const password = document.getElementById('teacherPassword').value;
+  if (!email || !password) {
+    return alert('교사 계정 이메일과 비밀번호를 모두 입력해 주세요.');
+  }
+  teacherClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+  });
+  const { error } = await teacherClient.auth.signInWithPassword({ email, password });
+  if (error) {
+    return alert('교사 로그인 실패: ' + error.message);
+  }
+  document.getElementById('teacherAuthForm').classList.add('hidden');
+  await renderTeacherPanel();
+}
+
+async function renderTeacherPanel() {
+  const panel = document.getElementById('teacherPanel');
+  panel.classList.remove('hidden');
+  panel.innerHTML = '<p>교사 현황판 데이터를 불러오는 중...</p>';
+
+  const [
+    { data: cards, error },
+    { data: reports },
+    { data: comments },
+    { data: stats }
+  ] = await Promise.all([
+    teacherClient.from('dream_cards').select('*').in('status', ['pending', 'hidden']).order('created_at'),
+    teacherClient.from('dream_reports').select('*').is('resolved_at', null).order('created_at', { ascending: false }).limit(100),
+    teacherClient.from('dream_comments').select('*').eq('is_hidden', true),
+    teacherClient.from('dream_cards').select('entry_year,job,status')
+  ]);
+
+  if (error) {
+    panel.innerHTML = '<p style="color:#c93b6b;font-weight:700">교사 권한이 없거나 현황 자료를 불러오지 못했습니다: ' + escapeDreamText(error.message) + '</p>';
+    return;
+  }
+
+  const pending = (cards || []).filter(c => c.status === 'pending');
+  const hidden = (cards || []).filter(c => c.status === 'hidden');
+
+  const reportHtml = (reports || []).map(r => `
+    <div style="padding:8px;border-top:1px solid #eee">
+      ${escapeDreamText(r.reason)} · ${new Date(r.created_at).toLocaleString('ko-KR')} · ${r.comment_id ? '댓글' : '카드'}
+      <button class="admin-btn" onclick="teacherResolveReport('${r.id}','${r.card_id}','${r.comment_id || ''}')">확인/해제</button>
+    </div>`).join('') || '<p class="gallery-note">미처리 신고가 없습니다.</p>';
+
+  const byYear = {};
+  (stats || []).filter(c => c.status === 'approved').forEach(c => {
+    const y = c.entry_year;
+    byYear[y] ??= { count: 0, jobs: {} };
+    byYear[y].count++;
+    byYear[y].jobs[c.job] = (byYear[y].jobs[c.job] || 0) + 1;
+  });
+
+  const statsHtml = Object.entries(byYear).sort((a, b) => a[0] - b[0]).map(([y, v]) => `
+    <p><b>${y}년 입학 · ${v.count}장</b> — ${Object.entries(v.jobs).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([j, n]) => `${escapeDreamText(j)}(${n})`).join(', ')}</p>
+  `).join('') || '<p class="gallery-note">승인된 카드 통계가 없습니다.</p>';
+
+  const { data: exs } = await teacherClient.from('dream_exhibitions').select('*').order('created_at', { ascending: false }).limit(5);
+  const hiddenCommentsHtml = (comments || []).map(c => `
+    <div style="padding:8px;border-top:1px solid #eee">
+      ${escapeDreamText(c.nickname)}: ${escapeDreamText(c.body)}
+      <button class="admin-btn approve" onclick="teacherSetCommentHidden('${c.id}',false)">댓글 다시 공개</button>
+      <button class="admin-btn reject" onclick="teacherDeleteHiddenComment('${c.id}')">삭제</button>
+    </div>`).join('') || '<p class="gallery-note">숨김 댓글이 없습니다.</p>';
+
+  const { data: cohorts } = await teacherClient.from('dream_cohorts').select('*').order('entry_year');
+  const cohortAdminHtml = Array.from({ length: 11 }, (_, i) => 2026 + i).map(y => {
+    const c = (cohorts || []).find(v => v.entry_year === y);
+    return `<label style="display:inline-flex;gap:5px;align-items:center;margin:5px 12px 5px 0;font-size:13px"><input type="checkbox" ${c?.is_archived ? 'checked' : ''} onchange="setCohortArchived(${y},this.checked)"> ${y}년 입학 기수</label>`;
+  }).join('');
+
+  panel.innerHTML = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <span class="admin-badge">⏳ 승인 대기 ${pending.length}건</span>
+      <span class="admin-badge">🚨 임시 숨김 ${hidden.length}건</span>
+      <span class="admin-badge">🚩 신고 접수 ${(reports || []).length}건</span>
+      <span class="admin-badge">🙈 숨김 댓글 ${(comments || []).length}건</span>
+    </div>
+
+    <h4>⏳ 승인 대기 카드</h4>
+    ${pending.map(x => `
+      <div class="admin-card-item">
+        <img src="${x.image_data}" alt="대기 카드">
+        <div>
+          <b>${escapeDreamText(x.nickname)} · ${x.entry_year}년 입학 · ${escapeDreamText(x.job)}</b><br>
+          <small style="color:#888">${new Date(x.created_at).toLocaleString('ko-KR')}</small><br><br>
+          <button class="admin-btn approve" onclick="moderateDreamCard('${x.id}','approved')">✅ 승인하기</button>
+          <button class="admin-btn reject" onclick="moderateDreamCard('${x.id}','rejected')">❌ 반려하기</button>
+        </div>
+      </div>`).join('') || '<p class="gallery-note">현재 승인 대기 중인 카드가 없습니다.</p>'}
+
+    <h4>🚨 신고 누적으로 임시 숨김된 카드</h4>
+    ${hidden.map(x => `
+      <p>${escapeDreamText(x.nickname)} · ${escapeDreamText(x.job)}
+        <button class="admin-btn approve" onclick="moderateDreamCard('${x.id}','approved')">검토 후 다시 공개</button>
+        <button class="admin-btn reject" onclick="moderateDreamCard('${x.id}','rejected')">반려</button>
+      </p>`).join('') || '<p class="gallery-note">임시 숨김 카드가 없습니다.</p>'}
+
+    <h4>🚩 신고 내역</h4>${reportHtml}
+    <h4>🙈 숨김 처리된 댓글</h4>${hiddenCommentsHtml}
+    <h4>📊 기수별 승인 통계</h4>${statsHtml}
+
+    <h4>🎓 졸업생 꿈 기록관 관리</h4>
+    <p class="gallery-note">졸업한 기수에 체크하면 해당 기수의 승인 꿈 카드와 진로 변화 기록을 기록관에 보존합니다.</p>
+    <div>${cohortAdminHtml}</div>
+
+    <h4>📑 학교 진로교육 통계 보고서</h4>
+    <button class="admin-btn" onclick="openCareerReport(true)">기간·기수별 보고서 열기</button>
+
+    <h4>🗓️ 학기별 전시회 설정</h4>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
+      <input id="exName" placeholder="예: 2026학년도 2학기 꿈 전시회" style="padding:8px;border:1px solid #ddd;border-radius:8px">
+      <label style="font-size:12.5px">시작 <input type="datetime-local" id="exStart"></label>
+      <label style="font-size:12.5px">종료 <input type="datetime-local" id="exEnd"></label>
+      <label style="font-size:12.5px">투표마감 <input type="datetime-local" id="exVote"></label>
+      <button class="admin-btn approve" onclick="saveDreamExhibition()">저장·활성화</button>
+    </div>
+    <p class="gallery-note">${(exs || []).map(e => `${escapeDreamText(e.title)} · ${new Date(e.starts_at).toLocaleString('ko-KR')} ~ ${new Date(e.ends_at).toLocaleString('ko-KR')} · 투표마감 ${new Date(e.vote_ends_at).toLocaleString('ko-KR')} ${e.is_active ? '(진행중)' : ''}`).join('<br>')}</p>
+  `;
+}
+
+async function moderateDreamCard(id, status) {
+  const { error } = await teacherClient.from('dream_cards').update({ status, reviewed_at: new Date().toISOString() }).eq('id', id);
+  if (error) alert('처리 실패: ' + error.message);
+  else {
+    await renderTeacherPanel();
+    await loadCloudGallery();
+  }
+}
+
+async function teacherResolveReport(reportId, cardId, commentId) {
+  if (!confirm('신고 내용을 확인 완료 처리할까요?')) return;
+  const { error } = await teacherClient.from('dream_reports').update({
+    resolved_at: new Date().toISOString(),
+    resolved_by: (await teacherClient.auth.getUser()).data.user.id
+  }).eq('id', reportId);
+  if (error) alert(error.message);
+  else await renderTeacherPanel();
+}
+
+async function teacherSetCommentHidden(commentId, hidden) {
+  const { error } = await teacherClient.rpc('teacher_set_dream_comment_hidden', { comment_uuid: commentId, hide_comment: hidden });
+  if (error) alert('댓글 처리 실패: ' + error.message);
+  else {
+    await renderTeacherPanel();
+    await loadCloudGallery();
+  }
+}
+
+async function teacherDeleteHiddenComment(commentId) {
+  if (!confirm('이 댓글을 삭제할까요?')) return;
+  const { error } = await teacherClient.from('dream_comments').delete().eq('id', commentId);
+  if (error) alert(error.message);
+  else {
+    await renderTeacherPanel();
+    await loadCloudGallery();
+  }
+}
+
+async function saveDreamExhibition() {
+  const title = document.getElementById('exName').value.trim();
+  const starts = document.getElementById('exStart').value;
+  const ends = document.getElementById('exEnd').value;
+  const vote = document.getElementById('exVote').value;
+  if (!title || !starts || !ends || !vote || new Date(ends) <= new Date(starts) || new Date(vote) < new Date(starts)) {
+    return alert('전시회 이름과 시작·종료·투표 마감 시간을 올바르게 입력해 주세요.');
+  }
+  const { error } = await teacherClient.from('dream_exhibitions').update({ is_active: false }).eq('is_active', true);
+  if (error) return alert(error.message);
+  const { error: e } = await teacherClient.from('dream_exhibitions').insert({
+    title,
+    starts_at: new Date(starts).toISOString(),
+    ends_at: new Date(ends).toISOString(),
+    vote_ends_at: new Date(vote).toISOString(),
+    is_active: true,
+    created_by: (await teacherClient.auth.getUser()).data.user.id
+  });
+  if (e) return alert('전시회 저장 실패: ' + e.message);
+  alert('전시회 일정이 저장되었습니다.');
+  await loadActiveExhibition();
+  await renderTeacherPanel();
+}
+
+async function showDreamExhibition() {
+  const p = document.getElementById('exhibitionPanel');
+  const willShow = p.classList.contains('hidden');
+  if (!willShow) { p.classList.add('hidden'); return; }
+  p.classList.remove('hidden');
+  if (cloudReady()) await loadActiveExhibition();
+  const rows = dreamGallery
+    .filter(x => x.status === 'approved' && (!activeExhibition || (new Date(x.createdAt) >= new Date(activeExhibition.starts_at) && new Date(x.createdAt) <= new Date(activeExhibition.ends_at))))
+    .slice()
+    .sort((a, b) => b.likes.length - a.likes.length || b.comments.length - a.comments.length);
+  const closed = activeExhibition && Date.now() > new Date(activeExhibition.vote_ends_at).getTime();
+  p.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0">🏆 ${escapeDreamText(activeExhibition?.title || '학기 말 꿈 카드 전시회')}</h3>
+      <button type="button" class="admin-btn" onclick="document.getElementById('exhibitionPanel').classList.add('hidden')">닫기</button>
+    </div>
+    <p class="gallery-note">${activeExhibition ? `전시 기간: ${new Date(activeExhibition.starts_at).toLocaleString('ko-KR')} ~ ${new Date(activeExhibition.ends_at).toLocaleString('ko-KR')}<br>투표 마감: ${new Date(activeExhibition.vote_ends_at).toLocaleString('ko-KR')}` : '교사가 전시회 일정을 등록하면 기간별로 집계합니다.'}</p>
+    <p style="font-size:13.5px">${closed ? '투표가 마감되었습니다.' : '좋아요와 응원 댓글을 참고해 우수 카드를 선정합니다.'}</p>
+    ${rows.slice(0, 3).map((x, i) => `<p><b>${['🥇', '🥈', '🥉'][i]} ${escapeDreamText(x.job)}</b> · ${escapeDreamText(x.nickname)} (♥ ${x.likes.length}, 💬 ${x.comments.length})</p>`).join('') || '<p class="gallery-note">아직 집계된 전시 카드가 없습니다.</p>'}
+  `;
+}
+
+function renderMyDreamArchive() {
+  const box = document.getElementById('myDreamArchive');
+  if (!box) return;
+  const mine = dreamGallery.filter(x => x.owner === dreamUserId).sort((a, b) => b.createdAt - a.createdAt);
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0">📁 나의 꿈 카드 보관함</h3>
+      <button type="button" class="admin-btn" onclick="document.getElementById('myDreamArchive').classList.add('hidden')">닫기</button>
+    </div>
+  ` + (mine.length ? mine.map(x => `
+    <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #eee">
+      <img src="${x.image}" style="width:64px;height:80px;object-fit:cover;border-radius:10px">
+      <div>
+        <b>${escapeDreamText(x.job)}</b><br>
+        <span style="font-size:13px;color:#6c5c8f">${x.year || 2026}년 입학 · ${new Date(x.createdAt).toLocaleDateString('ko-KR')}</span><br>
+        <span class="admin-badge" style="margin:4px 0">${({ pending: '⏳ 승인 대기', approved: '✨ 전시 중', rejected: '❌ 반려', hidden: '🚨 신고로 임시 숨김' })[x.status] || '상태 확인 필요'}</span><br>
+        <button class="admin-btn" onclick="addCareerChange('${x.id}')">진로 변화 기록</button>
+        <button class="admin-btn reject" onclick="deleteDreamCard('${x.id}')">삭제</button>
+      </div>
+    </div>`).join('') : '<p class="gallery-note">아직 등록한 꿈 카드가 없습니다.</p>')
+  + '<h4 style="margin-bottom:6px">📝 나의 진로 변화 기록</h4>'
+  + (dreamCareerUpdates.filter(v => v.owner_id === dreamUserId).map(v => `<p style="font-size:13px">${new Date(v.created_at).toLocaleDateString('ko-KR')} · <b>${escapeDreamText(v.career_goal)}</b> — ${escapeDreamText(v.note || '')}</p>`).join('') || '<p class="gallery-note">아직 진로 변화 기록이 없습니다.</p>');
+}
+
+function renderCohortStats() {
+  const box = document.getElementById('cohortStats');
+  if (!box) return;
+  const rows = dreamGallery.filter(x => x.status === 'approved'), years = {};
+  rows.forEach(x => {
+    years[x.year] ??= { count: 0, jobs: {}, likes: 0 };
+    years[x.year].count++;
+    years[x.year].jobs[x.job] = (years[x.year].jobs[x.job] || 0) + 1;
+    years[x.year].likes += x.likes?.length || 0;
+  });
+  const html = Object.entries(years).sort((a, b) => a[0] - b[0]).map(([y, v]) => {
+    const popular = Object.entries(v.jobs).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    return `<div style="padding:10px 0;border-top:1px solid #e8e0f2"><b>${y}년 입학 기수 · ${v.count}개 카드</b><p style="margin:4px 0;font-size:13.5px">관심 직업: ${popular.map(([j, n]) => `${escapeDreamText(j)} ${n}건`).join(' · ')}</p><p style="margin:0;font-size:13px;color:#7a63a8">총 좋아요 ${v.likes}개</p></div>`;
+  }).join('');
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0">📊 졸업 기수별 진로 통계</h3>
+      <button type="button" class="admin-btn" onclick="document.getElementById('cohortStats').classList.add('hidden')">닫기</button>
+    </div>
+    <p class="gallery-note">교사 승인된 꿈 카드만 집계합니다.</p>
+  ` + (html || '<p class="gallery-note">집계할 승인 카드가 없습니다.</p>');
+}
+
+async function setCohortArchived(year, archived) {
+  if (!teacherClient) return alert('교사 로그인이 필요합니다.');
+  const payload = { entry_year: year, graduation_year: year + 3, is_archived: archived, updated_at: new Date().toISOString() };
+  const { error } = await teacherClient.from('dream_cohorts').upsert(payload, { onConflict: 'entry_year' });
+  if (error) { alert('기수 보존 설정 실패: ' + error.message); return; }
+  await renderTeacherPanel();
+  await loadCloudGallery();
+}
+
+async function renderAlumniDreamArchive() {
+  const box = document.getElementById('alumniArchive');
+  if (!box) return;
+  if (cloudReady()) {
+    const [{ data: cohorts, error }, { data: cards }, { data: updates }] = await Promise.all([
+      supabaseClient.from('dream_cohorts').select('*').eq('is_archived', true).order('entry_year'),
+      supabaseClient.from('dream_cards').select('*,dream_likes(user_id),dream_comments(*)').eq('status', 'approved').order('created_at'),
+      supabaseClient.from('dream_career_updates').select('*').eq('is_public', true).order('created_at')
+    ]);
+    if (error) { box.textContent = '졸업생 기록관을 불러오지 못했습니다: ' + error.message; return; }
+    dreamCohorts = cohorts || [];
+    const html = dreamCohorts.map(c => {
+      const cs = (cards || []).filter(v => v.entry_year === c.entry_year), us = (updates || []).filter(v => v.entry_year === c.entry_year);
+      return `<section style="padding:12px 0;border-top:1px solid #e8e0f2"><h4>🎓 ${c.entry_year}년 입학 · ${c.graduation_year}년 졸업 기수</h4><p class="gallery-note">보존된 꿈 카드 ${cs.length}장 · 진로 변화 기록 ${us.length}건</p><div class="gallery-grid">${cs.map(v => `<article class="dream-card"><img src="${v.image_data}" alt="졸업생 꿈 카드"><div class="dream-card-body"><strong>${escapeDreamText(v.job)}</strong><div class="dream-meta">${escapeDreamText(v.nickname)} · ${new Date(v.created_at).toLocaleDateString('ko-KR')}</div></div></article>`).join('')}</div>${us.map(v => `<p>📝 ${escapeDreamText(v.nickname)} · ${escapeDreamText(v.career_goal)} — ${escapeDreamText(v.note || '')}</p>`).join('')}</section>`;
+    }).join('');
+    box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🎓 졸업생 꿈 기록관</h3><button type="button" class="admin-btn" onclick="document.getElementById('alumniArchive').classList.add('hidden')">닫기</button></div><p class="gallery-note">교사가 졸업 기수로 지정한 기수의 승인 작품과 공개 동의된 진로 변화 기록을 보존합니다.</p>` + (html || '<p class="gallery-note">아직 기록관에 등록된 졸업 기수가 없습니다.</p>');
+    return;
+  }
+  const localYears = [...new Set(dreamGallery.filter(v => v.status === 'approved').map(v => v.year))].sort();
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🎓 졸업생 꿈 기록관</h3><button type="button" class="admin-btn" onclick="document.getElementById('alumniArchive').classList.add('hidden')">닫기</button></div>` + (localYears.length ? localYears.map(y => `<h4>${y}년 입학 기수</h4><div class="gallery-grid">${dreamGallery.filter(v => v.year === y && v.status === 'approved').map(v => `<article class="dream-card"><img src="${v.image}"><div class="dream-card-body"><b>${escapeDreamText(v.job)}</b><div class="dream-meta">${escapeDreamText(v.nickname)}</div></div></article>`).join('')}</div>`).join('') : '<p class="gallery-note">보존된 기록이 없습니다.</p>');
+}
+
+async function addCareerChange(cardId) {
+  if (!cloudReady()) return alert('진로 변화 기록은 Supabase 연결 후 개인 보관함에 안전하게 저장할 수 있습니다.');
+  const card = findDream(cardId);
+  if (!card) return;
+  const goal = prompt('현재 새롭게 관심을 갖게 된 직업이나 진로 목표를 입력해 주세요.');
+  if (!goal?.trim()) return;
+  const note = prompt('무엇이 달라졌나요? (선택 사항)') || '';
+  const isPublic = confirm('이 진로 변화 기록을 졸업생 꿈 기록관에 별명과 함께 공개할까요?\n취소를 누르면 나만 볼 수 있습니다.');
+  const { error } = await supabaseClient.from('dream_career_updates').insert({
+    card_id: cardId,
+    owner_id: dreamUserId,
+    entry_year: card.year,
+    nickname: card.nickname,
+    career_goal: goal.trim().slice(0, 100),
+    note: note.trim().slice(0, 500),
+    is_public: isPublic
+  });
+  if (error) alert('기록 저장 실패: ' + error.message);
+  else { alert('진로 변화 기록을 저장했습니다.'); await loadCloudGallery(); }
+}
+
+function openCareerReport(fromTeacher = false) {
+  if (!teacherClient) {
+    toggleTeacherLoginBox();
+    return alert('학교 진로교육 통계 보고서는 먼저 [교사 관리]에서 로그인한 후 이용할 수 있습니다.');
+  }
+  const box = document.getElementById('careerReport');
+  box.classList.remove('hidden');
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0">📑 학교 진로교육 통계 보고서</h3>
+      <button type="button" class="admin-btn" onclick="document.getElementById('careerReport').classList.add('hidden')">닫기</button>
+    </div>
+    <p class="gallery-note">집계 기간과 입학 기수를 선택한 뒤 보고서를 미리 보거나 CSV 파일로 내려받을 수 있습니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px">
+      <label>시작일 <input type="date" id="reportStart" value="2026-03-01"></label>
+      <label>종료일 <input type="date" id="reportEnd" value="${new Date().toISOString().slice(0, 10)}"></label>
+      <label>학기 <select id="reportSemester"><option value="all">전체 학기</option><option value="1">1학기</option><option value="2">2학기</option></select></label>
+      <label>입학 기수 <select id="reportYear"><option value="all">전체 기수</option>${Array.from({ length: 11 }, (_, i) => `<option value="${2026 + i}">${2026 + i}년</option>`).join('')}</select></label>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button class="admin-btn approve" onclick="generateCareerReport()">보고서 미리보기</button>
+      <button class="admin-btn" onclick="downloadCareerReportCsv()">CSV 다운로드</button>
+      <button class="admin-btn" onclick="printCareerReport()">인쇄 / PDF 저장</button>
+    </div>
+    <div id="reportPreview" style="margin-top:12px"></div>
+  `;
+  if (fromTeacher) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function getCareerReportData() {
+  if (!teacherClient) throw new Error('교사 로그인이 필요합니다.');
+  const start = new Date((document.getElementById('reportStart')?.value || '2026-01-01') + 'T00:00:00');
+  const end = new Date((document.getElementById('reportEnd')?.value || '2099-12-31') + 'T23:59:59');
+  const year = document.getElementById('reportYear')?.value || 'all';
+  const semester = document.getElementById('reportSemester')?.value || 'all';
+  const { data, error } = await teacherClient.from('dream_cards')
+    .select('id,entry_year,nickname,owner_id,job,created_at,status,dream_likes(user_id),dream_comments(id)')
+    .eq('status', 'approved')
+    .gte('created_at', start.toISOString())
+    .lte('created_at', end.toISOString())
+    .order('created_at');
+  if (error) throw error;
+  return (data || [])
+    .filter(c => (year === 'all' || String(c.entry_year) === year) && (semester === 'all' || (semester === '1' ? (new Date(c.created_at).getMonth() >= 2 && new Date(c.created_at).getMonth() <= 7) : (new Date(c.created_at).getMonth() < 2 || new Date(c.created_at).getMonth() > 7))))
+    .map(c => ({ year: c.entry_year, nickname: c.nickname, owner: c.owner_id, job: c.job, createdAt: new Date(c.created_at).getTime(), likes: c.dream_likes || [], comments: c.dream_comments || [] }));
+}
+
+function buildCareerReportHtml(rows) {
+  const cohort = {};
+  rows.forEach(c => {
+    cohort[c.year] ??= { cards: 0, likes: 0, comments: 0, jobs: {} };
+    const v = cohort[c.year];
+    v.cards++;
+    v.participantsSet ??= new Set();
+    v.participantsSet.add(c.owner);
+    v.likes += c.likes?.length || 0;
+    v.comments += c.comments?.length || 0;
+    v.jobs[c.job] = (v.jobs[c.job] || 0) + 1;
+  });
+  return `<h4>집계 결과 · 승인된 꿈 카드 ${rows.length}장</h4>` + (Object.entries(cohort).sort((a, b) => a[0] - b[0]).map(([y, v]) => `
+    <section style="padding:10px 0;border-top:1px solid #ddd">
+      <b>${y}년 입학 기수</b>
+      <p>참여 학생 ${v.participantsSet?.size || 0}명 · 승인 카드 ${v.cards}장 · 좋아요 ${v.likes}개 · 응원 댓글 ${v.comments}개</p>
+      <p>관심 직업 TOP 5: ${Object.entries(v.jobs).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([j, n]) => `${escapeDreamText(j)}(${n})`).join(', ')}</p>
+    </section>`).join('') || '<p>선택한 조건에 해당하는 승인 카드가 없습니다.</p>');
+}
+
+async function generateCareerReport() {
+  try {
+    const rows = await getCareerReportData();
+    const preview = document.getElementById('reportPreview');
+    if (preview) preview.innerHTML = buildCareerReportHtml(rows);
+  } catch (e) { alert('보고서 생성 실패: ' + e.message); }
+}
+
+async function downloadCareerReportCsv() {
+  let rows;
+  try { rows = await getCareerReportData(); } catch (e) { return alert('보고서 자료를 불러오지 못했습니다: ' + e.message); }
+  const data = [['입학연도', '별명', '관심 직업', '등록일', '좋아요', '응원 댓글'], ...rows.map(c => [c.year, c.nickname, c.job, new Date(c.createdAt).toLocaleDateString('ko-KR'), c.likes?.length || 0, c.comments?.length || 0])];
+  const csv = '\uFEFF' + data.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = '학교_진로교육_통계보고서.csv'; a.click(); URL.revokeObjectURL(url);
+}
+
+async function printCareerReport() {
+  let rows;
+  try { rows = await getCareerReportData(); } catch (e) { return alert('보고서 자료를 불러오지 못했습니다: ' + e.message); }
+  const html = buildCareerReportHtml(rows), w = window.open('', '_blank');
+  if (!w) return alert('팝업을 허용한 뒤 다시 시도해 주세요.');
+  w.document.write(`<html lang="ko"><meta charset="utf-8"><title>학교 진로교육 통계 보고서</title><body style="font-family:Arial,sans-serif;padding:28px"><h2>학교 진로교육 통계 보고서</h2><p>출력일: ${new Date().toLocaleDateString('ko-KR')}</p>${html}<script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+
+async function deleteDreamCard(id) {
+  const x = findDream(id);
+  if (!x || x.owner !== dreamUserId || !confirm('내 꿈 카드를 삭제할까요?')) return;
+  if (cloudReady()) {
+    const { error } = await supabaseClient.from('dream_cards').delete().eq('id', id).eq('owner_id', dreamUserId);
+    if (error) alert(error.message);
+    else { await loadCloudGallery(); renderMyDreamArchive(); }
+    return;
+  }
+  dreamGallery = dreamGallery.filter(v => v.id !== id);
+  persistDreamGallery();
+  renderDreamGallery();
+  renderMyDreamArchive();
+}
+
+initDreamCloud();
+</script>
+</body>
+</html>

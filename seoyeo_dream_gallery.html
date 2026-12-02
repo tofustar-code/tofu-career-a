@@ -6,15 +6,16 @@
 <title>서여 꿈 전시관 · 우리들의 꿈 갤러리</title>
 <style>
 :root{
-  --ink:#4b3f5c;
-  --muted:#837896;
-  --pink:#ff9ebb;
-  --pink-soft:#fff0f6;
-  --lav:#a594f9;
-  --lav-soft:#f4f0ff;
-  --sky:#90d5ff;
-  --panel:rgba(255,255,255,0.94);
-  --shadow:0 14px 36px rgba(154,132,199,0.14);
+  --ink:#2d3142;
+  --muted:#6d7288;
+  --blue:#4f6bed;
+  --blue-dark:#3349b8;
+  --blue-soft:#eef2ff;
+  --pink:#ff7a9e;
+  --pink-soft:#fff0f5;
+  --line:#e6eaf5;
+  --panel:rgba(255,255,255,0.96);
+  --shadow:0 12px 32px rgba(51,73,184,0.08);
 }
 *{box-sizing:border-box}
 body{
@@ -22,30 +23,41 @@ body{
   font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;
   color:var(--ink);
   background:
-    radial-gradient(circle at 12% 10%, rgba(255,205,226,0.68) 0%, transparent 38%),
-    radial-gradient(circle at 88% 14%, rgba(203,232,255,0.72) 0%, transparent 40%),
-    radial-gradient(circle at 80% 88%, rgba(226,216,255,0.65) 0%, transparent 42%),
-    linear-gradient(135deg, #fff6fa 0%, #f6f3ff 52%, #eff8ff 100%);
+    radial-gradient(circle at 8% 8%, rgba(219,230,255,0.75) 0%, transparent 36%),
+    radial-gradient(circle at 92% 10%, rgba(255,224,235,0.72) 0%, transparent 38%),
+    radial-gradient(circle at 85% 92%, rgba(218,245,231,0.55) 0%, transparent 40%),
+    #f8faff;
   min-height:100vh;
 }
 button,input,select{font:inherit}
 button{cursor:pointer;border:0}
-.wrap{max-width:1060px;margin:auto;padding:24px 16px 70px}
+.wrap{max-width:1060px;margin:auto;padding:24px 16px 76px}
 
 header{
   display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
-  background:rgba(255,255,255,0.9);
-  backdrop-filter:blur(12px);
-  border:1.5px solid #fff;border-radius:30px;
-  padding:22px 28px;box-shadow:var(--shadow);
+  background:#ffffff;
+  border:1.5px solid var(--line);border-radius:28px;
+  padding:22px 26px;box-shadow:var(--shadow);
 }
+.header-main{display:flex;align-items:center;gap:18px;flex:1;min-width:280px}
+.hero-characters{display:flex;align-items:center;gap:10px;flex:none}
+.char-card{
+  width:92px;height:92px;border-radius:22px;
+  background:linear-gradient(160deg,#fff3f7 0%,#f2f5ff 100%);
+  border:2px solid #fadce7;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;box-shadow:0 8px 18px rgba(255,122,158,0.14);
+}
+.char-card.dubu{background:linear-gradient(160deg,#f3f6ff 0%,#fff4f8 100%);border-color:#dce3f8}
+.char-card img{width:92%;height:92%;object-fit:contain}
+
 .tag{
   display:inline-flex;align-items:center;gap:5px;
-  background:linear-gradient(100deg,#ffe4ef,#ece8ff);
-  color:#7a5ea8;border-radius:999px;
+  background:var(--blue-soft);
+  color:var(--blue-dark);border-radius:999px;
   padding:6px 13px;font-size:12px;font-weight:800;margin-bottom:8px;
 }
-h1{font-size:clamp(24px,3.8vw,34px);line-height:1.25;margin:0 0 8px;letter-spacing:-1px}
+h1{font-size:clamp(24px,3.8vw,32px);line-height:1.25;margin:0 0 6px;letter-spacing:-0.8px;color:#1f2438}
 header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
 
 .btn{
@@ -53,103 +65,104 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
   transition:.2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
 }
 .primary{
-  background:linear-gradient(120deg,#ff94b8 0%,#9e8df5 100%);
-  color:#fff;box-shadow:0 8px 20px rgba(173,138,236,0.35);
+  background:linear-gradient(120deg,var(--blue) 0%,#6c82f7 100%);
+  color:#fff;box-shadow:0 8px 18px rgba(79,107,237,0.26);
 }
-.primary:hover{transform:translateY(-2px);filter:brightness(1.03)}
-.secondary{background:#fff;color:var(--ink);border:1.5px solid #e6def3}
-.secondary:hover{background:#faf8ff;border-color:#d1c3f0}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.secondary{background:#fff;color:var(--ink);border:1.5px solid #dce2f2}
+.secondary:hover{background:#f8faff;border-color:#b9c6f2}
 .hidden{display:none!important}
 
 .panel{
-  background:var(--panel);backdrop-filter:blur(12px);
-  border:1.5px solid #fff;border-radius:30px;
+  background:var(--panel);
+  border:1.5px solid var(--line);border-radius:28px;
   padding:clamp(20px,3.5vw,30px);box-shadow:var(--shadow);margin:20px 0;
 }
 
 .notice-banner{
-  background:linear-gradient(120deg,#fff0f6,#f3eeff);
-  border:1.5px solid #f0dff5;border-radius:18px;
+  background:linear-gradient(120deg,#eef3ff,#fff2f6);
+  border:1.5px solid #dce3f8;border-radius:16px;
   padding:14px 18px;margin-bottom:18px;
-  font-size:14px;font-weight:700;color:#6c4c8c;
+  font-size:14px;font-weight:700;color:var(--blue-dark);
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
 
 .toolbar-row{
   display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;
-  margin-bottom:16px;padding-bottom:16px;border-bottom:1.5px solid #f2ebfa;
+  margin-bottom:16px;padding-bottom:16px;border-bottom:1.5px solid #edf0fa;
 }
 .gallery-controls{display:flex;gap:9px;flex-wrap:wrap}
-.gallery-tab{padding:10px 16px;border-radius:999px;background:#f5f1ff;color:#705b9d;font-weight:800;font-size:13.5px;transition:.18s}
-.gallery-tab.active{background:linear-gradient(110deg,#ff94b8,#9e8df5);color:#fff;box-shadow:0 5px 14px rgba(165,148,249,0.28)}
+.gallery-tab{padding:10px 16px;border-radius:999px;background:var(--blue-soft);color:var(--blue-dark);font-weight:800;font-size:13.5px;transition:.18s}
+.gallery-tab.active{background:linear-gradient(110deg,var(--blue),var(--pink));color:#fff;box-shadow:0 5px 14px rgba(79,107,237,0.24)}
 
 .sub-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .sub-tools .btn{padding:10px 16px;font-size:13px}
 
-.gallery-note{font-size:12.5px;color:#8a7d9c;line-height:1.6;margin:8px 0}
+.gallery-note{font-size:12.5px;color:#787f96;line-height:1.6;margin:8px 0}
 .status-bar{
-  padding:10px 14px;border-radius:12px;background:#faf8ff;
-  border:1px solid #ece4f8;font-size:13px;font-weight:700;color:#6c55a8;margin:10px 0;
+  padding:10px 14px;border-radius:12px;background:#f8faff;
+  border:1px solid #e2e8f8;font-size:13px;font-weight:700;color:var(--blue-dark);margin:10px 0;
 }
 
 /* 교사 로그인 및 관리 패널 */
 .teacher-box{
-  background:#fcfaff;border:1.5px solid #e2d5f7;border-radius:20px;
+  background:#fbfcff;border:1.5px solid #d5dff8;border-radius:20px;
   padding:18px;margin:14px 0;
 }
 .teacher-login-form{
   display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;
 }
 .teacher-login-form input{
-  padding:10px 14px;border:1.5px solid #dfd3f2;border-radius:12px;
+  padding:10px 14px;border:1.5px solid #d5ddf2;border-radius:12px;
   background:#fff;color:var(--ink);min-width:200px;outline:none;
 }
-.teacher-login-form input:focus{border-color:var(--lav)}
+.teacher-login-form input:focus{border-color:var(--blue)}
 .admin-badge{
   display:inline-block;padding:5px 12px;border-radius:999px;
-  background:#f3edff;color:#5e4687;font-size:13px;font-weight:800;
+  background:var(--blue-soft);color:var(--blue-dark);font-size:13px;font-weight:800;
 }
 .admin-card-item{
   display:flex;gap:14px;align-items:center;flex-wrap:wrap;
-  padding:12px;border-top:1px solid #eee5f8;
+  padding:12px;border-top:1px solid #e8ecf8;
 }
-.admin-card-item img{width:110px;border-radius:12px;border:1px solid #e8dff5}
+.admin-card-item img{width:110px;border-radius:12px;border:1px solid #dce3f8}
 .admin-btn{
   padding:7px 13px;border-radius:10px;font-size:12.5px;font-weight:800;
-  background:#ede7ff;color:#5e4687;margin-right:4px;
+  background:var(--blue-soft);color:var(--blue-dark);margin-right:4px;
 }
-.admin-btn.approve{background:#e6f9ef;color:#1e7e4f}
-.admin-btn.reject{background:#ffe8ef;color:#b83b64}
+.admin-btn.approve{background:#e6f9ef;color:#1b7a4b}
+.admin-btn.reject{background:#ffe8ef;color:#c23862}
 
 /* 전시 카드 그리드 */
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:18px}
 .dream-card{
-  border:1.5px solid #eee5f8;border-radius:20px;overflow:hidden;
-  background:#fff;box-shadow:0 8px 22px rgba(154,132,199,.1);
+  border:1.5px solid var(--line);border-radius:20px;overflow:hidden;
+  background:#fff;box-shadow:0 8px 20px rgba(51,73,184,0.07);
   transition:.2s;
 }
-.dream-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(154,132,199,.18)}
-.dream-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f8f4ff}
+.dream-card:hover{transform:translateY(-3px);border-color:#bcc9f5;box-shadow:0 12px 26px rgba(79,107,237,0.14)}
+.dream-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f5f8ff}
 .dream-card-body{padding:14px}
-.dream-card-body strong{display:block;font-size:15.5px;margin-bottom:5px}
-.dream-meta{font-size:12.5px;color:#897e9b;margin-bottom:10px}
+.dream-card-body strong{display:block;font-size:15.5px;margin-bottom:5px;color:#1f2438}
+.dream-meta{font-size:12.5px;color:var(--muted);margin-bottom:10px}
 .dream-actions{display:flex;gap:6px;flex-wrap:wrap}
 .dream-actions button,.comment-row button,.comment-item button{
-  padding:7px 10px;border-radius:10px;background:#f4f0ff;color:#69558f;font-size:12px;font-weight:800;
+  padding:7px 10px;border-radius:10px;background:var(--blue-soft);color:var(--blue-dark);font-size:12px;font-weight:800;
 }
-.dream-actions button.liked{background:#ffe8f0;color:#c44c78}
-.comment-list{margin-top:10px;border-top:1px solid #f0eaf7;padding-top:9px}
-.comment-item{font-size:12.5px;padding:7px 0;border-bottom:1px dashed #eee7f5;line-height:1.5}
+.dream-actions button.liked{background:var(--pink-soft);color:#c23862}
+.comment-list{margin-top:10px;border-top:1px solid #edf0fa;padding-top:9px}
+.comment-item{font-size:12.5px;padding:7px 0;border-bottom:1px dashed #e6ebf8;line-height:1.5}
 .comment-row{display:flex;gap:6px;margin-top:8px}
-.comment-row input{min-width:0;flex:1;padding:8px 10px;border:1px solid #e8e0f2;border-radius:9px;font-size:12.5px}
+.comment-row input{min-width:0;flex:1;padding:8px 10px;border:1px solid #dce2f2;border-radius:9px;font-size:12.5px}
 
 .archive-panel{
-  margin:14px 0;padding:18px;background:#fbf9ff;
-  border:1.5px solid #ece3f8;border-radius:18px;
+  margin:14px 0;padding:18px;background:#fcfdff;
+  border:1.5px solid #e2e8f8;border-radius:18px;
 }
 
-.footer{font-size:12px;color:#938aa6;text-align:center;line-height:1.7;margin-top:26px}
-@media(max-width:600px){
+.footer{font-size:12px;color:#858ca3;text-align:center;line-height:1.7;margin-top:28px}
+@media(max-width:640px){
+  header,.header-main{flex-direction:column;align-items:flex-start}
   .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dream-card-body{padding:10px}
 }
@@ -158,10 +171,20 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
 <body>
 <div class="wrap">
 <header>
-  <div>
-    <span class="tag">🏛️ 천안서여중 진로정보 탐색활동 아카이브</span>
-    <h1>서여 꿈 전시관</h1>
-    <p>친구들의 반짝이는 미래 직업 카드를 감상하고 따뜻한 좋아요와 응원 댓글을 남겨 보세요! 🌈</p>
+  <div class="header-main">
+    <div class="hero-characters">
+      <div class="char-card" title="서여진">
+        <img src="서여진_2.png" alt="서여진 캐릭터" onerror="this.src='서여진.png';this.onerror=function(){this.parentElement.style.display='none'}">
+      </div>
+      <div class="char-card dubu" title="두부쌤">
+        <img src="dubu_hero.png" alt="두부쌤 캐릭터" onerror="this.parentElement.style.display='none'">
+      </div>
+    </div>
+    <div>
+      <span class="tag">🏛️ 천안서여중 진로정보 탐색활동 아카이브</span>
+      <h1>서여 꿈 전시관</h1>
+      <p>친구들의 반짝이는 미래 직업 카드를 감상하고 따뜻한 좋아요와 응원 댓글을 남겨 보세요! 💙</p>
+    </div>
   </div>
   <a href="index.html" class="btn primary">🎨 나도 꿈 카드 만들러 가기</a>
 </header>
@@ -185,7 +208,7 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
     </div>
   </div>
 
-  <!-- 교사 로그인 및 관리 패널 (활성화됨) -->
+  <!-- 교사 로그인 및 관리 패널 -->
   <div id="teacherLoginBox" class="teacher-box hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
       <strong>🔐 교사 승인 및 전시관 관리</strong>
@@ -207,7 +230,7 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
     <div id="yearFilter" style="display:flex;align-items:center;gap:8px">
       <label for="galleryYear" style="font-weight:800;font-size:14px">전시 입학연도</label>
-      <select id="galleryYear" onchange="renderDreamGallery()" style="padding:9px 14px;border:1.5px solid #dcd0f2;border-radius:12px;background:#fff;font-weight:700">
+      <select id="galleryYear" onchange="renderDreamGallery()" style="padding:9px 14px;border:1.5px solid #d5ddf2;border-radius:12px;background:#fff;font-weight:700">
         <option value="2026">2026년 입학</option>
         <option value="2027">2027년 입학</option>
         <option value="2028">2028년 입학</option>
@@ -249,7 +272,6 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// Supabase 설정 (끝의 /rest/v1/ 제거된 정확한 프로젝트 URL)
 const SUPABASE_URL = 'https://susfxvtsampovqaqdaeh.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_SdKJ4L_jxXVNXxqdz9hZuA_ak7Phb_S';
 const CLOUD_MODE = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_') && !SUPABASE_ANON_KEY.includes('YOUR_');
@@ -299,7 +321,7 @@ function setGalleryStatus(v, isError = false) {
   const e = document.getElementById('galleryStatus');
   if (!e) return;
   e.textContent = v;
-  e.style.color = isError ? '#c93b6b' : '#6c55a8';
+  e.style.color = isError ? '#c93b6b' : '#3349b8';
 }
 
 function toggleSection(id, renderFn) {
@@ -426,7 +448,7 @@ function renderDreamGallery() {
   }
 
   if (!rows.length) {
-    root.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:36px 16px;color:#8c809d;font-size:15px">승인되어 전시 중인 꿈 카드가 아직 없어요. 🌱<br><small>전시 신청한 카드는 교사 승인 후 이곳에 멋지게 전시됩니다!</small></p>';
+    root.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:36px 16px;color:#787f96;font-size:15px">승인되어 전시 중인 꿈 카드가 아직 없어요. 🌱<br><small>전시 신청한 카드는 교사 승인 후 이곳에 멋지게 전시됩니다!</small></p>';
     return;
   }
 
@@ -560,7 +582,6 @@ async function submitDreamReport(cardId, commentId) {
 function reportDreamCard(id) { submitDreamReport(id, null); }
 function reportDreamComment(id, cid) { submitDreamReport(id, cid); }
 
-/* 교사 관리 탭 활성화 */
 function toggleTeacherLoginBox() {
   const box = document.getElementById('teacherLoginBox');
   box.classList.toggle('hidden');
@@ -794,7 +815,7 @@ function renderMyDreamArchive() {
       <img src="${x.image}" style="width:64px;height:80px;object-fit:cover;border-radius:10px">
       <div>
         <b>${escapeDreamText(x.job)}</b><br>
-        <span style="font-size:13px;color:#6c5c8f">${x.year || 2026}년 입학 · ${new Date(x.createdAt).toLocaleDateString('ko-KR')}</span><br>
+        <span style="font-size:13px;color:#6d7288">${x.year || 2026}년 입학 · ${new Date(x.createdAt).toLocaleDateString('ko-KR')}</span><br>
         <span class="admin-badge" style="margin:4px 0">${({ pending: '⏳ 승인 대기', approved: '✨ 전시 중', rejected: '❌ 반려', hidden: '🚨 신고로 임시 숨김' })[x.status] || '상태 확인 필요'}</span><br>
         <button class="admin-btn" onclick="addCareerChange('${x.id}')">진로 변화 기록</button>
         <button class="admin-btn reject" onclick="deleteDreamCard('${x.id}')">삭제</button>
@@ -816,7 +837,7 @@ function renderCohortStats() {
   });
   const html = Object.entries(years).sort((a, b) => a[0] - b[0]).map(([y, v]) => {
     const popular = Object.entries(v.jobs).sort((a, b) => b[1] - a[1]).slice(0, 3);
-    return `<div style="padding:10px 0;border-top:1px solid #e8e0f2"><b>${y}년 입학 기수 · ${v.count}개 카드</b><p style="margin:4px 0;font-size:13.5px">관심 직업: ${popular.map(([j, n]) => `${escapeDreamText(j)} ${n}건`).join(' · ')}</p><p style="margin:0;font-size:13px;color:#7a63a8">총 좋아요 ${v.likes}개</p></div>`;
+    return `<div style="padding:10px 0;border-top:1px solid #e8ecf8"><b>${y}년 입학 기수 · ${v.count}개 카드</b><p style="margin:4px 0;font-size:13.5px">관심 직업: ${popular.map(([j, n]) => `${escapeDreamText(j)} ${n}건`).join(' · ')}</p><p style="margin:0;font-size:13px;color:var(--blue-dark)">총 좋아요 ${v.likes}개</p></div>`;
   }).join('');
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -849,7 +870,7 @@ async function renderAlumniDreamArchive() {
     dreamCohorts = cohorts || [];
     const html = dreamCohorts.map(c => {
       const cs = (cards || []).filter(v => v.entry_year === c.entry_year), us = (updates || []).filter(v => v.entry_year === c.entry_year);
-      return `<section style="padding:12px 0;border-top:1px solid #e8e0f2"><h4>🎓 ${c.entry_year}년 입학 · ${c.graduation_year}년 졸업 기수</h4><p class="gallery-note">보존된 꿈 카드 ${cs.length}장 · 진로 변화 기록 ${us.length}건</p><div class="gallery-grid">${cs.map(v => `<article class="dream-card"><img src="${v.image_data}" alt="졸업생 꿈 카드"><div class="dream-card-body"><strong>${escapeDreamText(v.job)}</strong><div class="dream-meta">${escapeDreamText(v.nickname)} · ${new Date(v.created_at).toLocaleDateString('ko-KR')}</div></div></article>`).join('')}</div>${us.map(v => `<p>📝 ${escapeDreamText(v.nickname)} · ${escapeDreamText(v.career_goal)} — ${escapeDreamText(v.note || '')}</p>`).join('')}</section>`;
+      return `<section style="padding:12px 0;border-top:1px solid #e8ecf8"><h4>🎓 ${c.entry_year}년 입학 · ${c.graduation_year}년 졸업 기수</h4><p class="gallery-note">보존된 꿈 카드 ${cs.length}장 · 진로 변화 기록 ${us.length}건</p><div class="gallery-grid">${cs.map(v => `<article class="dream-card"><img src="${v.image_data}" alt="졸업생 꿈 카드"><div class="dream-card-body"><strong>${escapeDreamText(v.job)}</strong><div class="dream-meta">${escapeDreamText(v.nickname)} · ${new Date(v.created_at).toLocaleDateString('ko-KR')}</div></div></article>`).join('')}</div>${us.map(v => `<p>📝 ${escapeDreamText(v.nickname)} · ${escapeDreamText(v.career_goal)} — ${escapeDreamText(v.note || '')}</p>`).join('')}</section>`;
     }).join('');
     box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🎓 졸업생 꿈 기록관</h3><button type="button" class="admin-btn" onclick="document.getElementById('alumniArchive').classList.add('hidden')">닫기</button></div><p class="gallery-note">교사가 졸업 기수로 지정한 기수의 승인 작품과 공개 동의된 진로 변화 기록을 보존합니다.</p>` + (html || '<p class="gallery-note">아직 기록관에 등록된 졸업 기수가 없습니다.</p>');
     return;

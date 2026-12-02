@@ -6,18 +6,18 @@
 <title>두부쌤과 꿈 찾기 동사로 나의 적성과 직업을 찾아봐요</title>
 <style>
 :root{
-  --ink:#2d3142;
-  --muted:#6d7288;
-  --blue:#4f6bed;
-  --blue-dark:#3349b8;
-  --blue-soft:#eef2ff;
-  --pink:#ff7a9e;
-  --pink-soft:#fff0f5;
-  --gold:#f6b93b;
-  --mint:#4ecb8d;
-  --line:#e6eaf5;
-  --panel:rgba(255,255,255,0.96);
-  --shadow:0 12px 32px rgba(51,73,184,0.08);
+  --ink:#1f2740;
+  --muted:#64708d;
+  --blue:#3b66f5;
+  --blue-dark:#1e2d6b;
+  --blue-soft:#eef3ff;
+  --gold:#f5b727;
+  --gold-soft:#fff8e4;
+  --mint:#38b27a;
+  --mint-soft:#eaf9f1;
+  --line:#e2e8f6;
+  --panel:rgba(255,255,255,0.97);
+  --shadow:0 12px 30px rgba(30,45,107,0.08);
 }
 *{box-sizing:border-box}
 body{
@@ -25,70 +25,67 @@ body{
   font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;
   color:var(--ink);
   background:
-    radial-gradient(circle at 8% 8%, rgba(219,230,255,0.75) 0%, transparent 36%),
-    radial-gradient(circle at 92% 10%, rgba(255,224,235,0.72) 0%, transparent 38%),
-    radial-gradient(circle at 85% 92%, rgba(218,245,231,0.55) 0%, transparent 40%),
-    #f8faff;
+    radial-gradient(circle at 8% 8%, rgba(214,228,255,0.72) 0%, transparent 38%),
+    radial-gradient(circle at 92% 10%, rgba(220,245,232,0.55) 0%, transparent 38%),
+    radial-gradient(circle at 88% 90%, rgba(255,244,209,0.5) 0%, transparent 40%),
+    #f5f8ff;
   min-height:100vh;
 }
 button,input,select{font:inherit}
 button{cursor:pointer;border:0}
 .wrap{max-width:1020px;margin:auto;padding:24px 16px 76px}
 
-@keyframes floatGentle {
+@keyframes floatDubu {
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-4px)}
 }
 
-/* 헤더 & 캐릭터 듀오 */
+/* 헤더 */
 header{
   display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
   background:#ffffff;
-  border:1.5px solid var(--line);border-radius:28px;
+  border:1.5px solid var(--line);border-radius:26px;
   padding:22px 26px;box-shadow:var(--shadow);
 }
-.hero-characters{
-  display:flex;align-items:center;gap:12px;flex:none;
-}
-.char-card{
-  width:104px;height:104px;border-radius:24px;
-  background:linear-gradient(160deg,#f3f6ff 0%,#fff4f8 100%);
-  border:2px solid #e4e9fa;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;box-shadow:0 8px 18px rgba(79,107,237,0.12);
-  animation:floatGentle 3.6s ease-in-out infinite;
-}
-.char-card.delay{animation-delay:0.6s;background:linear-gradient(160deg,#fff3f7 0%,#f2f5ff 100%);border-color:#fadce7}
-.char-card img{width:92%;height:92%;object-fit:contain}
-
 .header-main{display:flex;align-items:center;gap:20px;flex:1;min-width:280px}
+.dubu-hero-box{
+  width:108px;height:108px;border-radius:24px;
+  background:linear-gradient(160deg,#eef3ff 0%,#e9f8f0 100%);
+  border:2px solid #d4dff9;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;flex:none;
+  box-shadow:0 8px 18px rgba(59,102,245,0.14);
+  animation:floatDubu 3.6s ease-in-out infinite;
+}
+.dubu-hero-box img{width:92%;height:92%;object-fit:contain}
+
 .tag{
   display:inline-flex;align-items:center;gap:6px;
   background:var(--blue-soft);
   color:var(--blue-dark);border-radius:999px;
   padding:6px 13px;font-size:12px;font-weight:800;margin-bottom:8px;
 }
-h1{font-size:clamp(21px,3.5vw,30px);line-height:1.28;margin:0 0 6px;letter-spacing:-0.8px;color:#1f2438}
+h1{font-size:clamp(21px,3.5vw,30px);line-height:1.28;margin:0 0 6px;letter-spacing:-0.8px;color:var(--blue-dark)}
 header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
 
 .hall-link-btn{
   display:inline-flex;align-items:center;gap:8px;
   padding:12px 20px;border-radius:999px;
-  background:var(--blue);
+  background:var(--blue-dark);
   color:#fff;font-weight:800;font-size:14px;text-decoration:none;
-  box-shadow:0 8px 18px rgba(79,107,237,0.24);transition:.2s;
+  box-shadow:0 8px 18px rgba(30,45,107,0.22);transition:.2s;
 }
-.hall-link-btn:hover{background:var(--blue-dark);transform:translateY(-2px)}
+.hall-link-btn:hover{background:var(--blue);transform:translateY(-2px)}
 
 /* 진행 바 */
 .progress-wrap{margin:20px 0 18px}
 .progress{
-  height:10px;background:#e8ecf8;
+  height:10px;background:#e3e9f7;
   border-radius:999px;overflow:hidden;
 }
 .bar{
   height:100%;width:16.6%;
-  background:linear-gradient(90deg,var(--blue),var(--pink));
+  background:linear-gradient(90deg,var(--blue-dark),var(--blue),var(--mint));
   border-radius:999px;transition:width .4s cubic-bezier(.34,1.35,.64,1);
 }
 .steps{
@@ -98,50 +95,50 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
 
 .panel{
   background:var(--panel);
-  border:1.5px solid var(--line);border-radius:28px;
+  border:1.5px solid var(--line);border-radius:26px;
   padding:clamp(20px,4vw,32px);box-shadow:var(--shadow);margin:16px 0;
 }
 .step-head{
   display:flex;align-items:center;gap:16px;
-  background:linear-gradient(120deg,#f5f8ff 0%,#fff5f8 100%);
-  border:1.5px solid #e6ebf8;border-radius:20px;
+  background:linear-gradient(125deg,#f2f6ff 0%,#f0faf4 100%);
+  border:1.5px solid #dde5f7;border-radius:20px;
   padding:16px 20px;margin-bottom:22px;
 }
 .step-avatar{
-  width:56px;height:56px;border-radius:16px;background:#fff;
-  border:1.5px solid #e1e7f8;flex:none;
+  width:58px;height:58px;border-radius:16px;background:#fff;
+  border:1.5px solid #d7e0f6;flex:none;
   display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
 .step-avatar img{width:88%;height:88%;object-fit:contain}
-.step-head h2{font-size:20px;margin:0 0 5px;letter-spacing:-.5px;color:#1f2438}
+.step-head h2{font-size:20px;margin:0 0 5px;letter-spacing:-.5px;color:var(--blue-dark)}
 .step-head p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
 
 /* INTRO 유튜브 일러스트 이동 버튼 */
 .yt-illust-btn{
-  display:block;text-decoration:none;border-radius:24px;overflow:hidden;
-  border:2px solid var(--line);box-shadow:0 10px 26px rgba(79,107,237,0.12);
+  display:block;text-decoration:none;border-radius:22px;overflow:hidden;
+  border:2px solid var(--line);box-shadow:0 10px 24px rgba(30,45,107,0.1);
   transition:transform .22s ease, box-shadow .22s ease;
   background:#fff;max-width:680px;margin:0 auto;
 }
 .yt-illust-btn:hover{
   transform:translateY(-4px);
-  box-shadow:0 16px 34px rgba(79,107,237,0.2);
+  box-shadow:0 16px 32px rgba(59,102,245,0.18);
 }
 .yt-illust-btn svg{display:block;width:100%;height:auto}
 .yt-illust-caption{
-  padding:14px 20px;background:#f8faff;
+  padding:14px 20px;background:#f5f8ff;
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   border-top:1.5px solid var(--line);
 }
 .yt-illust-caption strong{font-size:15px;color:var(--ink)}
 .yt-illust-caption span{
-  background:var(--pink);color:#fff;font-size:12.5px;font-weight:800;
+  background:var(--blue);color:#fff;font-size:12.5px;font-weight:800;
   padding:6px 14px;border-radius:999px;
 }
 
 .video-source{
   margin-top:16px;padding:13px 16px;
-  background:#f8faff;border:1.5px solid var(--line);border-radius:16px;
+  background:#f6f9ff;border:1.5px solid var(--line);border-radius:16px;
   font-size:13px;color:var(--muted);line-height:1.6;
 }
 .video-source a{color:var(--blue);font-weight:800;text-decoration:none}
@@ -150,33 +147,33 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
 .field{margin:20px 0}
 .field label,.field .q{display:block;font-weight:800;margin-bottom:10px;font-size:15px}
 input[type=text]{
-  width:100%;padding:13px 16px;border:1.5px solid #dce2f2;
+  width:100%;padding:13px 16px;border:1.5px solid #d5ddf0;
   border-radius:14px;background:#fff;color:var(--ink);outline:none;transition:.2s;
 }
-input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107,237,0.12)}
+input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(59,102,245,0.12)}
 
 /* 활동1 직업 입력 & 하트 선택 */
 .add-row{display:flex;gap:10px;margin-bottom:14px}
 .add-btn{
   flex:none;padding:0 20px;border-radius:14px;font-weight:800;
   background:var(--blue);color:#fff;
-  box-shadow:0 5px 14px rgba(79,107,237,0.22);
+  box-shadow:0 5px 14px rgba(59,102,245,0.22);
 }
 .add-btn:hover{background:var(--blue-dark)}
 .job-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
 .job-chip{
   display:inline-flex;align-items:center;gap:7px;
   padding:9px 14px;border-radius:999px;
-  background:#fff;border:1.5px solid #e1e6f5;
+  background:#fff;border:1.5px solid #dce3f3;
   font-size:13.5px;font-weight:700;cursor:pointer;transition:.18s;
 }
-.job-chip:hover{border-color:#b8c6f5;transform:translateY(-1px)}
+.job-chip:hover{border-color:#a8bef7;transform:translateY(-1px)}
 .job-chip.loved{
-  background:var(--pink-soft);
-  border-color:var(--pink);color:#c23862;
-  box-shadow:0 4px 12px rgba(255,122,158,0.18);
+  background:var(--blue-soft);
+  border-color:var(--blue);color:var(--blue-dark);
+  box-shadow:0 4px 12px rgba(59,102,245,0.16);
 }
-.job-chip .del{font-size:11.5px;color:#9ea4b8;margin-left:3px}
+.job-chip .del{font-size:11.5px;color:#939db5;margin-left:3px}
 
 /* 동사 필터 & 칩 */
 .counter-pill{
@@ -184,31 +181,31 @@ input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107
   background:var(--blue-soft);color:var(--blue-dark);border-radius:999px;
   padding:6px 14px;font-size:13px;font-weight:800;margin-bottom:12px;
 }
-.counter-pill.done{background:var(--pink-soft);color:#c23862}
+.counter-pill.done{background:var(--mint-soft);color:#177249}
 .filter-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
 .f-tab{
   padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;
-  background:#fff;color:var(--muted);border:1.5px solid #e1e6f5;transition:.18s;
+  background:#fff;color:var(--muted);border:1.5px solid #dce3f3;transition:.18s;
 }
 .f-tab.active{
-  background:var(--blue-soft);color:var(--blue-dark);border-color:#b7c5f7;font-weight:800;
+  background:var(--blue-soft);color:var(--blue-dark);border-color:#adc2f8;font-weight:800;
 }
 .verb-grid{display:flex;flex-wrap:wrap;gap:8px}
 .verb-btn{
   padding:9px 15px;border-radius:999px;
-  background:#fff;border:1.5px solid #e1e6f5;
+  background:#fff;border:1.5px solid #dce3f3;
   color:var(--ink);font-size:13.8px;font-weight:700;
   transition:.18s;
 }
-.verb-btn:hover{border-color:#b7c5f7;transform:translateY(-1px)}
+.verb-btn:hover{border-color:#adc2f8;transform:translateY(-1px)}
 .verb-btn.selected{
-  background:linear-gradient(120deg,var(--blue),#6f86ff);
+  background:linear-gradient(120deg,var(--blue-dark),var(--blue));
   color:#fff;border-color:transparent;
-  box-shadow:0 5px 14px rgba(79,107,237,0.26);
+  box-shadow:0 5px 14px rgba(59,102,245,0.24);
 }
 .selected-preview{
   margin-top:16px;padding:12px 15px;border-radius:14px;
-  background:#f8faff;border:1.5px dashed #cad5f7;
+  background:#f5f8ff;border:1.5px dashed #c4d3f8;
   font-size:13px;color:var(--blue-dark);line-height:1.6;
 }
 
@@ -219,154 +216,154 @@ input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107
   transition:.2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
 }
 .primary{
-  background:linear-gradient(120deg,var(--blue) 0%,#6c82f7 100%);
-  color:#fff;box-shadow:0 8px 18px rgba(79,107,237,0.26);
+  background:linear-gradient(120deg,var(--blue-dark) 0%,var(--blue) 100%);
+  color:#fff;box-shadow:0 8px 18px rgba(59,102,245,0.24);
 }
-.primary:hover{transform:translateY(-2px);filter:brightness(1.04)}
-.secondary{background:#fff;color:var(--ink);border:1.5px solid #dce2f2}
-.secondary:hover{background:#f8faff;border-color:#b9c6f2}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.secondary{background:#fff;color:var(--ink);border:1.5px solid #d5ddf0}
+.secondary:hover{background:#f5f8ff;border-color:#b2c4f2}
 .hidden{display:none!important}
 
 /* 활동4 공통점 & 추천 직업 일러스트 카드 */
 .common-box{
-  background:linear-gradient(125deg,#f3f6ff 0%,#fff3f7 100%);
-  border:1.5px solid #e3e8f8;border-radius:22px;
+  background:linear-gradient(125deg,#eef3ff 0%,#f0faf4 100%);
+  border:1.5px solid #dbe4f7;border-radius:20px;
   padding:20px 22px;margin-bottom:22px;
 }
 .verb-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .v-badge{
   background:#fff;color:var(--blue-dark);font-weight:800;font-size:13px;
-  padding:6px 13px;border-radius:999px;border:1px solid #dce3f8;
+  padding:6px 13px;border-radius:999px;border:1px solid #d5dff6;
 }
 .job-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
 .j-card{
-  background:#fff;border:1.5px solid var(--line);border-radius:22px;
+  background:#fff;border:1.5px solid var(--line);border-radius:20px;
   overflow:hidden;cursor:pointer;transition:.2s;
-  box-shadow:0 6px 18px rgba(51,73,184,0.06);
+  box-shadow:0 6px 18px rgba(30,45,107,0.06);
   display:flex;flex-direction:column;justify-content:space-between;
 }
-.j-card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 12px 26px rgba(79,107,237,0.16)}
+.j-card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 12px 24px rgba(59,102,245,0.14)}
 .j-illust{
-  height:108px;display:flex;align-items:center;justify-content:center;
+  height:106px;display:flex;align-items:center;justify-content:center;
   font-size:48px;position:relative;
 }
 .j-tag{
   position:absolute;top:12px;left:14px;
-  background:rgba(255,255,255,0.92);color:var(--blue-dark);
+  background:rgba(255,255,255,0.94);color:var(--blue-dark);
   font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;
 }
 .j-body{padding:16px 18px}
-.j-body strong{font-size:17.5px;display:block;margin-bottom:6px}
+.j-body strong{font-size:17.5px;display:block;margin-bottom:6px;color:var(--blue-dark)}
 .j-body p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.52}
 .j-foot{
-  padding:11px 18px;background:#f8faff;border-top:1px solid #edf0fa;
+  padding:11px 18px;background:#f5f8ff;border-top:1px solid #e7ecf8;
   font-size:13px;font-weight:800;color:var(--blue);text-align:center;
 }
 
 /* STEP 5 상세 인포그래픽 */
 .infographic{
-  border-radius:24px;overflow:hidden;background:#fff;
-  border:1.5px solid var(--line);box-shadow:0 10px 28px rgba(51,73,184,0.08);
+  border-radius:22px;overflow:hidden;background:#fff;
+  border:1.5px solid var(--line);box-shadow:0 10px 26px rgba(30,45,107,0.08);
 }
 .infohead{
   padding:22px 24px;display:flex;align-items:center;gap:18px;
-  background:linear-gradient(125deg,#eef3ff 0%,#fff2f6 100%);
-  border-bottom:1px solid #e8ecf8;
+  background:linear-gradient(125deg,#eef3ff 0%,#f0faf4 100%);
+  border-bottom:1px solid #e2e8f6;
 }
 .info-icon{
-  width:82px;height:82px;border-radius:22px;background:#fff;
+  width:80px;height:80px;border-radius:20px;background:#fff;
   display:flex;align-items:center;justify-content:center;
-  font-size:42px;box-shadow:0 8px 18px rgba(79,107,237,0.14);flex:none;
+  font-size:42px;box-shadow:0 8px 18px rgba(59,102,245,0.12);flex:none;
 }
 .infobody{padding:24px}
 .stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
-.stat-card{background:#f8faff;border:1.5px solid #e8ecf8;border-radius:16px;padding:13px 15px}
-.stat-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#4a5270;margin-bottom:8px}
-.stat-bar-bg{height:8px;background:#e3e8f6;border-radius:999px;overflow:hidden}
-.stat-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--pink))}
+.stat-card{background:#f6f9ff;border:1.5px solid #e2e8f6;border-radius:16px;padding:13px 15px}
+.stat-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#3d4a6b;margin-bottom:8px}
+.stat-bar-bg{height:8px;background:#dce4f5;border-radius:999px;overflow:hidden}
+.stat-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue-dark),var(--blue),var(--mint))}
 
 .roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 18px}
 .road-step{
-  background:#fbfcff;
-  border:1.5px solid #e6ebf8;border-radius:16px;padding:15px;
+  background:#fafcff;
+  border:1.5px solid #e2e8f6;border-radius:16px;padding:15px;
 }
 .road-step span{
-  display:inline-block;background:var(--blue);
+  display:inline-block;background:var(--blue-dark);
   color:#fff;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px;
 }
 .road-step strong{display:block;font-size:13.8px;line-height:1.55}
 
 .infogrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:18px}
-.infobox{padding:16px 18px;border-radius:18px;background:#fcfdff;border:1.5px solid #e8ecf8}
+.infobox{padding:16px 18px;border-radius:18px;background:#fcfdff;border:1.5px solid #e2e8f6}
 .infobox small{color:var(--blue-dark);font-weight:800;display:block;margin-bottom:7px;font-size:12.5px}
 .infobox strong{font-size:14px;line-height:1.6;font-weight:700;display:block}
 
 .advice-box{
-  background:linear-gradient(135deg,#f4f7ff 0%,#fff4f8 100%);
-  border:1.5px solid #e2e8f8;border-radius:20px;padding:18px 20px;margin-bottom:8px;
+  background:linear-gradient(135deg,#f2f6ff 0%,#f0faf4 100%);
+  border:1.5px solid #dce4f7;border-radius:20px;padding:18px 20px;margin-bottom:8px;
 }
 .advice-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.advice-head img{width:46px;height:46px;border-radius:14px;background:#fff;padding:3px;border:1.5px solid #dce3f8;object-fit:contain}
+.advice-head img{width:48px;height:48px;border-radius:14px;background:#fff;padding:3px;border:1.5px solid #d5dff6;object-fit:contain}
 .advice-box h3{margin:0;font-size:17px;color:var(--blue-dark)}
 .advice-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .advice-list li{
   display:flex;align-items:flex-start;gap:9px;
-  background:#ffffff;border:1px solid #eaeef9;border-radius:13px;
+  background:#ffffff;border:1px solid #e4eaf8;border-radius:13px;
   padding:11px 14px;font-size:13.8px;line-height:1.55;font-weight:600;
 }
 .advice-num{
   flex:none;width:22px;height:22px;border-radius:999px;
-  background:var(--pink);
+  background:var(--blue);
   color:#fff;font-size:12px;font-weight:800;
   display:inline-flex;align-items:center;justify-content:center;
 }
 
 /* 카드 제작 스튜디오 */
 .studio-box{
-  background:linear-gradient(135deg,#f5f8ff 0%,#fff4f8 100%);
-  border:1.5px solid #e2e8f8;border-radius:24px;
+  background:linear-gradient(135deg,#f2f6ff 0%,#f0faf4 100%);
+  border:1.5px solid #dce4f7;border-radius:22px;
   padding:24px;text-align:center;
 }
-.studio-header-duo{
+.studio-header-dubu{
   display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;
 }
-.studio-header-duo img{
-  width:52px;height:52px;border-radius:16px;background:#fff;
-  padding:3px;border:1.5px solid #dce3f8;object-fit:contain;
+.studio-header-dubu img{
+  width:54px;height:54px;border-radius:16px;background:#fff;
+  padding:3px;border:1.5px solid #d5dff6;object-fit:contain;
 }
-.studio-box h3{margin:0;font-size:18.5px}
+.studio-box h3{margin:0;font-size:18.5px;color:var(--blue-dark)}
 .studio-box p{margin:0 0 16px;font-size:13.8px;color:var(--muted)}
 .upload-label{
   display:inline-flex;align-items:center;gap:8px;
   padding:11px 22px;border-radius:999px;
-  background:#fff;border:2px dashed #aebdf2;
+  background:#fff;border:2px dashed #9fb6f0;
   color:var(--blue-dark);font-weight:800;font-size:14px;cursor:pointer;transition:.2s;
 }
-.upload-label:hover{background:#f6f8ff;border-color:var(--blue)}
+.upload-label:hover{background:#f5f8ff;border-color:var(--blue)}
 .canvas-wrap{margin:18px auto 12px;max-width:360px}
 #illustCanvas{
-  width:100%;height:auto;border-radius:22px;
-  box-shadow:0 12px 28px rgba(51,73,184,0.16);display:none;
+  width:100%;height:auto;border-radius:20px;
+  box-shadow:0 12px 26px rgba(30,45,107,0.14);display:none;
 }
 
 /* 서여 꿈 전시관 전시 신청 박스 */
 .publish-box{
   margin-top:24px;padding:24px;background:#fff;
-  border:1.5px solid #e2e8f8;border-radius:22px;text-align:center;
+  border:1.5px solid #dce4f7;border-radius:20px;text-align:center;
 }
-.publish-box h3{margin:0 0 8px;font-size:18.5px;color:var(--ink)}
+.publish-box h3{margin:0 0 8px;font-size:18.5px;color:var(--blue-dark)}
 .publish-box p{margin:0 0 16px;font-size:13.8px;color:var(--muted);line-height:1.6}
 .publish-form-row{
   display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center;
 }
 .publish-form-row select{
-  padding:11px 16px;border:1.5px solid #d5ddf2;border-radius:12px;
+  padding:11px 16px;border:1.5px solid #cfd9f0;border-radius:12px;
   background:#fff;color:var(--ink);font-weight:700;cursor:pointer;outline:none;
 }
-.publish-form-row select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,107,237,0.14)}
-.gallery-note{font-size:12.5px;color:#787f96;line-height:1.6;margin-top:12px}
+.publish-form-row select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,102,245,0.14)}
+.gallery-note{font-size:12.5px;color:#727d99;line-height:1.6;margin-top:12px}
 
-.footer{font-size:12px;color:#858ca3;text-align:center;line-height:1.7;margin-top:28px}
+.footer{font-size:12px;color:#7e88a3;text-align:center;line-height:1.7;margin-top:28px}
 @media(max-width:720px){
   header,.header-main,.infohead{flex-direction:column;align-items:flex-start}
   .job-cards,.stat-strip,.roadmap,.infogrid{grid-template-columns:1fr}
@@ -377,18 +374,13 @@ input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107
 <div class="wrap">
 <header>
   <div class="header-main">
-    <div class="hero-characters">
-      <div class="char-card" title="두부쌤">
-        <img src="dubu_hero.png" alt="두부쌤 캐릭터" onerror="this.parentElement.style.display='none'">
-      </div>
-      <div class="char-card delay" title="서여진">
-        <img src="서여진_2.png" alt="서여진 캐릭터" onerror="this.src='서여진.png';this.onerror=function(){this.parentElement.style.display='none'}">
-      </div>
+    <div class="dubu-hero-box" title="두부쌤">
+      <img src="dubu_hero.png" alt="두부쌤 캐릭터" onerror="this.parentElement.style.display='none'">
     </div>
     <div>
       <span class="tag">✨ 천안서여중 진로정보 탐색활동 · 꿈 찾기 동사</span>
       <h1>두부쌤과 꿈 찾기 동사로<br>나의 적성과 직업을 찾아봐요</h1>
-      <p>서여진과 함께 가슴을 뛰게 하는 동사를 골라 나만의 미래 직업을 발견해 봐요! 💙</p>
+      <p>두부쌤과 함께 가슴을 뛰게 하는 동사를 골라 나만의 미래 직업을 발견해 봐요!</p>
     </div>
   </div>
   <a href="seoyeo_dream_gallery.html" class="hall-link-btn">🏛️ 서여 꿈 전시관 구경하기 →</a>
@@ -413,37 +405,37 @@ input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107
     <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="ytBg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#e8efff"/>
-          <stop offset="52%" stop-color="#f7f9ff"/>
-          <stop offset="100%" stop-color="#ffeaf1"/>
+          <stop offset="0%" stop-color="#e5eeff"/>
+          <stop offset="55%" stop-color="#f5f8ff"/>
+          <stop offset="100%" stop-color="#e6f7ef"/>
         </linearGradient>
         <linearGradient id="playGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ff6b93"/>
-          <stop offset="100%" stop-color="#ff4d7d"/>
+          <stop offset="0%" stop-color="#1e2d6b"/>
+          <stop offset="100%" stop-color="#3b66f5"/>
         </linearGradient>
       </defs>
       <rect width="680" height="330" fill="url(#ytBg)"/>
-      <g fill="#ffffff" opacity="0.85">
+      <g fill="#ffffff" opacity="0.88">
         <circle cx="95" cy="85" r="34"/><circle cx="130" cy="79" r="26"/><circle cx="155" cy="91" r="20"/>
         <circle cx="565" cy="78" r="30"/><circle cx="600" cy="74" r="24"/><circle cx="538" cy="86" r="20"/>
         <circle cx="80" cy="278" r="38"/><circle cx="122" cy="285" r="28"/>
         <circle cx="595" cy="270" r="40"/><circle cx="552" cy="282" r="26"/>
       </g>
-      <g fill="#f6b93b">
+      <g fill="#f5b727">
         <path d="M190 66 L194 78 L206 82 L194 86 L190 98 L186 86 L174 82 L186 78 Z"/>
         <path d="M495 228 L499 238 L509 242 L499 246 L495 256 L491 246 L481 242 L491 238 Z"/>
       </g>
-      <g fill="#6c82f7">
+      <g fill="#38b27a">
         <path d="M485 64 L488 72 L496 75 L488 78 L485 86 L482 78 L474 75 L482 72 Z"/>
         <path d="M175 224 L178 232 L186 235 L178 238 L175 246 L172 238 L164 235 L172 232 Z"/>
       </g>
-      <rect x="130" y="50" width="420" height="230" rx="26" fill="#ffffff" stroke="#d5dff8" stroke-width="4"/>
-      <rect x="148" y="68" width="384" height="160" rx="18" fill="#f5f8ff"/>
+      <rect x="130" y="50" width="420" height="230" rx="24" fill="#ffffff" stroke="#d0daf2" stroke-width="4"/>
+      <rect x="148" y="68" width="384" height="160" rx="18" fill="#f3f6ff"/>
       <rect x="284" y="110" width="112" height="76" rx="22" fill="url(#playGrad)"/>
       <polygon points="328,130 328,166 364,148" fill="#ffffff"/>
-      <rect x="164" y="246" width="352" height="10" rx="5" fill="#e6ebf8"/>
-      <rect x="164" y="246" width="150" height="10" rx="5" fill="#4f6bed"/>
-      <circle cx="314" cy="251" r="8" fill="#ff7a9e" stroke="#ffffff" stroke-width="3"/>
+      <rect x="164" y="246" width="352" height="10" rx="5" fill="#e2e8f6"/>
+      <rect x="164" y="246" width="150" height="10" rx="5" fill="#3b66f5"/>
+      <circle cx="314" cy="251" r="8" fill="#f5b727" stroke="#ffffff" stroke-width="3"/>
     </svg>
     <div class="yt-illust-caption">
       <strong>🎬 「잘하는 게 없다구? +꿈찾기 동사지」 영상 보러 가기</strong>
@@ -465,10 +457,10 @@ input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107
 <!-- 활동 1 -->
 <section class="panel hidden" id="step1">
   <div class="step-head">
-    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="this.src='서여진.png'"></div>
+    <div class="step-avatar"><img src="dubu_hero.png" alt="두부쌤"></div>
     <div>
-      <h2>🌷 활동 1 · 돈과 관계없이 계속하고 싶은 직업 찾기</h2>
-      <p>내가 되고 싶거나 '저런 거 해보면 어떨까?' 생각했던 직업들을 골라 보고, 그중 <b>돈이 아주 많아도 계속하고 싶은 직업 3개 이상</b>을 클릭해 💗 하트를 눌러 주세요!</p>
+      <h2>📘 활동 1 · 돈과 관계없이 계속하고 싶은 직업 찾기</h2>
+      <p>내가 되고 싶거나 '저런 거 해보면 어떨까?' 생각했던 직업들을 골라 보고, 그중 <b>돈이 아주 많아도 계속하고 싶은 직업 3개 이상</b>을 클릭해 선택해 주세요!</p>
     </div>
   </div>
 
@@ -483,7 +475,7 @@ input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107
       <input id="jobInput" type="text" placeholder="목록에 없는 직업 직접 입력 (예: 성우, 게임 기획자, 천문학자...)" onkeydown="if(event.key==='Enter') addJob()">
       <button type="button" class="add-btn" onclick="addJob()">+ 추가</button>
     </div>
-    <div id="loveCounter" class="counter-pill">💗 하트 선택한 직업: 0개 (3개 이상 골라주세요)</div>
+    <div id="loveCounter" class="counter-pill">💙 선택한 직업: 0개 (3개 이상 골라주세요)</div>
     <div class="job-chips" id="jobChips"></div>
   </div>
 
@@ -498,7 +490,7 @@ input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107
   <div class="step-head">
     <div class="step-avatar"><img src="dubu_hero.png" alt="두부쌤"></div>
     <div>
-      <h2>💓 활동 2 · 내 가슴을 뛰게 하는 '꿈 찾기 동사' 10개 고르기</h2>
+      <h2>⚡ 활동 2 · 내 가슴을 뛰게 하는 '꿈 찾기 동사' 10개 고르기</h2>
       <p>그럴듯해 보이는 단어가 아니라, <b>정말 내 마음이 두근거리는 동사 10개</b>를 골라 주세요! (총 75개 동사)</p>
     </div>
   </div>
@@ -508,7 +500,7 @@ input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107
   <div class="filter-tabs" id="verbFilterTabs">
     <button type="button" class="f-tab active" onclick="setVerbFilter('all', this)">전체 (75)</button>
     <button type="button" class="f-tab" onclick="setVerbFilter('art', this)">🎨 예술·창작</button>
-    <button type="button" class="f-tab" onclick="setVerbFilter('care', this)">🧸 소통·치유·교육</button>
+    <button type="button" class="f-tab" onclick="setVerbFilter('care', this)">🤝 소통·치유·교육</button>
     <button type="button" class="f-tab" onclick="setVerbFilter('tech', this)">🔬 탐구·과학·IT</button>
     <button type="button" class="f-tab" onclick="setVerbFilter('plan', this)">📣 기획·표현·리더</button>
     <button type="button" class="f-tab" onclick="setVerbFilter('life', this)">🌿 활동·자연·라이프</button>
@@ -526,14 +518,14 @@ input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107
 <!-- 활동 3 -->
 <section class="panel hidden" id="step3">
   <div class="step-head">
-    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="this.src='서여진.png'"></div>
+    <div class="step-avatar"><img src="dubu_hero.png" alt="두부쌤"></div>
     <div>
-      <h2>✨ 활동 3 · 나의 눈을 반짝이게 하는 핵심 동사 3개 고르기</h2>
+      <h2>🌟 활동 3 · 나의 눈을 반짝이게 하는 핵심 동사 3개 고르기</h2>
       <p>활동 2에서 고른 10개의 동사 중, <b>유독 시선이 오래 머물고 눈이 반짝이는 최종 동사 3개</b>를 남겨 보세요!</p>
     </div>
   </div>
 
-  <div id="verb3Counter" class="counter-pill">🌟 핵심 동사: 0 / 3개</div>
+  <div id="verb3Counter" class="counter-pill">⭐ 핵심 동사: 0 / 3개</div>
   <div class="verb-grid" id="verbGrid3"></div>
 
   <div class="btnrow">
@@ -547,7 +539,7 @@ input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107
   <div class="step-head">
     <div class="step-avatar"><img src="dubu_hero.png" alt="두부쌤"></div>
     <div>
-      <h2>🎀 활동 4 · 동사 3개의 공통점 & 구체적인 추천 직업</h2>
+      <h2>🧭 활동 4 · 동사 3개의 공통점 & 구체적인 추천 직업</h2>
       <p>내가 고른 3개 동사의 공통점을 분석해 꼭 어울리는 직업을 찾았어요. <b>가장 끌리는 직업 1개</b>를 클릭해 자세히 알아보세요!</p>
     </div>
   </div>
@@ -566,12 +558,11 @@ input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107
   <div class="infographic" id="jobDetailView"></div>
 
   <div class="studio-box" style="margin-top:22px">
-    <div class="studio-header-duo">
+    <div class="studio-header-dubu">
       <img src="dubu_hero.png" alt="두부쌤">
-      <img src="서여진_2.png" alt="서여진" onerror="this.src='서여진.png'">
+      <h3>🎨 나만의 직업 일러스트 카드 만들기</h3>
     </div>
-    <h3>🎨 나만의 직업 일러스트 카드 만들기</h3>
-    <p>내 사진을 올리면 내 사진으로, 사진이 없으면 서여진 캐릭터로 맞춤 직업 일러스트 카드를 완성해요.</p>
+    <p>내 사진을 올리면 내 사진으로, 사진이 없으면 두부쌤 캐릭터로 맞춤 직업 일러스트 카드를 완성해요.</p>
     <label class="upload-label">
       📸 내 사진 업로드하기
       <input type="file" id="photoUpload" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
@@ -584,7 +575,7 @@ input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,107
       <button class="btn secondary" onclick="downloadCardPdf()">📄 PDF 다운로드</button>
     </div>
 
-    <!-- 서여 꿈 전시관 출품 신청 영역 -->
+    <!-- 서여 꿈 전시관 전시 신청 박스 -->
     <div class="publish-box">
       <h3>🏛️ 서여 꿈 전시관에 전시하기</h3>
       <p>전시 신청 후 교사가 승인하면 <b>서여 꿈 전시관</b>에 공개돼요.<br>별명과 카드 이미지만 공개되며, 실명·연락처 등 개인정보는 입력하지 마세요.</p>
@@ -710,7 +701,7 @@ const DOMAIN_META = {
 };
 
 const JOBS_DB = [
-  { id:"art1", domain:"art", tags:["draw","write"], name:"웹툰·캐릭터 이모티콘 작가", emoji:"🎨", bg:"linear-gradient(135deg,#ffe5f1,#eef2ff)",
+  { id:"art1", domain:"art", tags:["draw","write"], name:"웹툰·캐릭터 이모티콘 작가", emoji:"🎨", bg:"linear-gradient(135deg,#e9f0ff,#e8f9f0)",
     shortDesc:"매력적인 캐릭터와 이야기로 웹툰·이모티콘·굿즈를 창작해요.",
     stats:{ a:98, b:78, c:85 },
     detail:"독자의 공감을 부르는 캐릭터를 디자인하고 콘티·채색·연출을 거쳐 웹툰, 메신저 이모티콘, 브랜드 캐릭터를 제작하는 직업이에요.",
@@ -718,7 +709,7 @@ const JOBS_DB = [
     prep:"매일 10분 크로키 연습하기, 좋아하는 웹툰의 컷 연출과 대사 필사해 보기",
     advice:["완벽한 그림보다 '끝까지 완성한 한 편의 이야기'가 훨씬 큰 실력이 돼요!", "일상에서 친구들과 나눈 웃긴 대화를 메모해 두면 멋진 스토리의 보물창고가 된답니다.", "클립스튜디오·프로크리에이트 같은 디지털 드로잉 툴을 가볍게 익혀 보세요."]
   },
-  { id:"art2", domain:"art", tags:["stage"], name:"뮤지컬 배우·보컬 퍼포머", emoji:"🎭", bg:"linear-gradient(135deg,#ffebd6,#ffe3f0)",
+  { id:"art2", domain:"art", tags:["stage"], name:"뮤지컬 배우·보컬 퍼포머", emoji:"🎭", bg:"linear-gradient(135deg,#fff6de,#e9f0ff)",
     shortDesc:"노래·연기·안무로 무대 위에서 관객의 마음을 울리는 종합 예술가예요.",
     stats:{ a:96, b:92, c:82 },
     detail:"음악과 대사, 춤을 하나로 어우러지게 표현하며 무대 위에서 관객과 실시간으로 호흡하고 감동을 전하는 직업이에요.",
@@ -726,7 +717,7 @@ const JOBS_DB = [
     prep:"복식호흡·발성 기초 연습, 뮤지컬·공연 관람하며 인물 감정선 분석해 보기",
     advice:["무대에 서는 두근거림을 즐기는 용기가 가장 멋진 재능이에요!", "노래와 연기 모두 '이야기를 진심으로 전달하는 힘'에서 시작된답니다.", "꾸준한 스트레칭과 체력 관리도 프로 무대인의 기본 습관이에요."]
   },
-  { id:"art3", domain:"art", tags:["design","dev"], name:"모바일 앱 UI/UX 디자이너", emoji:"📱", bg:"linear-gradient(135deg,#e7f1ff,#f3eaff)",
+  { id:"art3", domain:"art", tags:["design","dev"], name:"모바일 앱 UI/UX 디자이너", emoji:"📱", bg:"linear-gradient(135deg,#e7f1ff,#e8f9f1)",
     shortDesc:"예쁘고 쓰기 편한 스마트폰 앱 화면과 사용자 경험을 설계해요.",
     stats:{ a:94, b:86, c:90 },
     detail:"사람들이 매일 쓰는 앱과 웹사이트의 버튼 위치, 색감, 아이콘, 화면 흐름을 직관적이고 아름답게 디자인하는 IT 감각 전문가예요.",
@@ -734,7 +725,7 @@ const JOBS_DB = [
     prep:"자주 쓰는 앱의 편리한 점·불편한 점 찾아서 개선안 그려 보기",
     advice:["디자인은 예쁘게 꾸미는 것을 넘어 '사용자를 배려하는 마음'이에요!", "피그마(Figma)나 미리캔버스 같은 무료 툴로 작은 포스터부터 만들어 보세요.", "감각적인 색감과 함께 논리적으로 설명하는 힘도 같이 키우면 최고예요."]
   },
-  { id:"art4", domain:"art", tags:["scent","style","bio"], name:"조향사(퍼퓨머)·화장품 기획자", emoji:"🧴", bg:"linear-gradient(135deg,#ffe9f4,#fff3dd)",
+  { id:"art4", domain:"art", tags:["scent","style","bio"], name:"조향사(퍼퓨머)·화장품 기획자", emoji:"🧴", bg:"linear-gradient(135deg,#e9f8f0,#eef3ff)",
     shortDesc:"기억에 남는 향기를 조합하고 트렌디한 뷰티 제품을 기획해요.",
     stats:{ a:95, b:82, c:92 },
     detail:"천연·합성 향료를 섬세하게 조합해 향수·디퓨저·화장품의 향을 만들고, 콘셉트와 패키지까지 기획하는 감각적인 전문가예요.",
@@ -742,7 +733,7 @@ const JOBS_DB = [
     prep:"일상 속 꽃·과일·비 온 뒤 흙냄새 등 향기를 단어로 표현해 보는 연습",
     advice:["향기를 다루는 일은 예술적 감성과 화학적 정교함이 만나는 멋진 분야예요!", "중학교 과학 시간의 물질의 성질 단원과 친해져 두면 나중에 큰 도움이 됩니다.", "나만의 향수 콘셉트와 라벨 디자인을 스케치북에 그려 보세요."]
   },
-  { id:"art5", domain:"art", tags:["write"], name:"드라마·웹소설 시나리오 작가", emoji:"✍️", bg:"linear-gradient(135deg,#eef2ff,#ffeef6)",
+  { id:"art5", domain:"art", tags:["write"], name:"드라마·웹소설 시나리오 작가", emoji:"✍️", bg:"linear-gradient(135deg,#eef2ff,#f7f9ff)",
     shortDesc:"사람들이 밤새워 읽고 보는 매력적인 드라마·웹소설을 집필해요.",
     stats:{ a:97, b:88, c:84 },
     detail:"독특한 세계관과 입체적인 등장인물을 만들어 드라마 대본, 웹소설, 영화 시나리오를 쓰는 스토리텔링 전문가예요.",
@@ -750,7 +741,7 @@ const JOBS_DB = [
     prep:"장르 가리지 않고 다양한 책·드라마 보기, 매일 짧은 관찰 일기 쓰기",
     advice:["거창한 작품이 아니어도 오늘 본 인상 깊은 장면 5줄 쓰기부터 시작해 보세요!", "사람들의 말투와 표정을 세심하게 관찰하는 습관이 생생한 대사를 만든답니다.", "내 글을 친구나 선생님께 보여주고 피드백을 나누는 용기도 큰 자산이에요."]
   },
-  { id:"art6", domain:"art", tags:["style","design"], name:"공간·인테리어 스타일리스트", emoji:"🛋️", bg:"linear-gradient(135deg,#fff5e6,#eaf4ff)",
+  { id:"art6", domain:"art", tags:["style","design"], name:"공간·인테리어 스타일리스트", emoji:"🛋️", bg:"linear-gradient(135deg,#fff7e3,#eaf4ff)",
     shortDesc:"카페·방·전시 공간을 감성적이고 편안하게 꾸미고 연출해요.",
     stats:{ a:95, b:85, c:86 },
     detail:"조명, 가구, 색감, 소품을 조화롭게 배치해 머물고 싶은 카페, 주거 공간, 팝업스토어를 디자인하는 공간 예술가예요.",
@@ -758,7 +749,7 @@ const JOBS_DB = [
     prep:"예쁜 카페나 전시회에 가면 조명과 가구 배치를 사진으로 기록해 보기",
     advice:["공간을 꾸미는 일은 그곳에 머무는 사람의 기분까지 디자인하는 멋진 일이에요!", "예쁜 색 조합을 모으는 무드보드를 만들며 나만의 안목을 키워 보세요.", "도형과 비례 감각이 중요하니 수학의 도형 단원도 즐겁게 챙겨 두세요."]
   },
-  { id:"care1", domain:"care", tags:["counsel"], name:"청소년 전문상담교사·심리상담사", emoji:"🧸", bg:"linear-gradient(135deg,#ffeef5,#e9f2ff)",
+  { id:"care1", domain:"care", tags:["counsel"], name:"청소년 전문상담교사·심리상담사", emoji:"🤝", bg:"linear-gradient(135deg,#eef4ff,#eaf9f1)",
     shortDesc:"학교 Wee클래스나 상담센터에서 청소년의 마음을 따뜻하게 보듬어요.",
     stats:{ a:82, b:98, c:90 },
     detail:"진로·교우관계·감정 고민으로 힘든 학생들의 이야기를 깊이 경청하고, 심리검사와 대화를 통해 마음을 회복하도록 돕는 전문가예요.",
@@ -766,7 +757,7 @@ const JOBS_DB = [
     prep:"친구의 말을 판단하지 않고 끝까지 들어주는 연습, 마음 관련 책 읽기",
     advice:["누군가의 이야기에 진심으로 귀 기울이는 능력은 AI도 대신할 수 없는 보물이에요!", "먼저 나 자신의 감정을 알아차리고 다독이는 연습이 최고의 상담 공부가 됩니다.", "글쓰기와 독서로 감정을 섬세하게 표현하는 어휘력을 넓혀 보세요."]
   },
-  { id:"care2", domain:"care", tags:["medical"], name:"임상 간호사·학교 보건교사", emoji:"🩺", bg:"linear-gradient(135deg,#e8f4ff,#f3eeff)",
+  { id:"care2", domain:"care", tags:["medical"], name:"임상 간호사·학교 보건교사", emoji:"🩺", bg:"linear-gradient(135deg,#e8f4ff,#eaf9f1)",
     shortDesc:"전문 의학 지식과 따뜻한 손길로 사람들의 건강과 생명을 지켜요.",
     stats:{ a:78, b:95, c:94 },
     detail:"대학병원에서 환자를 세심하게 간호하거나, 학교 보건실에서 학생들의 건강을 관리하고 보건 교육을 이끄는 의료 전문가예요.",
@@ -774,7 +765,7 @@ const JOBS_DB = [
     prep:"생명과학 기초 탄탄히 다지기, 규칙적인 생활과 체력 관리하기",
     advice:["환자에게 건네는 따뜻한 미소와 꼼꼼한 관찰력이 가장 큰 힘이에요!", "생명과학과 영어 공부를 꾸준히 해 두면 해외 진출까지 길이 활짝 열려요.", "봉사활동으로 누군가를 돕는 보람을 직접 느껴 보세요."]
   },
-  { id:"care3", domain:"care", tags:["teach"], name:"중·고등 교과 교사·교육 기획자", emoji:"📚", bg:"linear-gradient(135deg,#fff5e4,#eef2ff)",
+  { id:"care3", domain:"care", tags:["teach"], name:"중·고등 교과 교사·교육 기획자", emoji:"📚", bg:"linear-gradient(135deg,#fff6e0,#eef3ff)",
     shortDesc:"배움의 즐거움을 전하고 학생들의 꿈이 자라도록 곁에서 이끌어요.",
     stats:{ a:88, b:96, c:88 },
     detail:"학교에서 전공 교과를 쉽고 재미있게 가르치며 학생들의 진로와 성장을 함께 고민하고 응원하는 교육 전문가예요.",
@@ -782,7 +773,7 @@ const JOBS_DB = [
     prep:"친구에게 어려운 문제를 쉽게 풀어서 설명해 주는 연습, 다양한 독서",
     advice:["두부쌤처럼 학생들의 반짝이는 눈빛을 볼 때 가장 행복한 직업이에요!", "내가 좋아하는 과목 하나를 깊게 파고들며 '어떻게 하면 재밌을까?' 고민해 봐요.", "따뜻한 공감 능력과 차분한 말투가 이미 멋진 선생님의 자질이랍니다."]
   },
-  { id:"care4", domain:"care", tags:["pet","medical"], name:"반려동물 수의사·행동교정 전문가", emoji:"🐾", bg:"linear-gradient(135deg,#fff0f5,#e8faee)",
+  { id:"care4", domain:"care", tags:["pet","medical"], name:"반려동물 수의사·행동교정 전문가", emoji:"🐾", bg:"linear-gradient(135deg,#e8faee,#eef3ff)",
     shortDesc:"말 못 하는 동물 친구들의 아픔을 치료하고 행복한 공존을 도와요.",
     stats:{ a:80, b:90, c:96 },
     detail:"반려동물의 질병을 진단·치료하거나, 동물의 행동 언어를 분석해 보호자와 행복하게 살아가도록 돕는 생명 전문가예요.",
@@ -790,7 +781,7 @@ const JOBS_DB = [
     prep:"생명 존중 마음가짐, 과학·수학 기초 실력 꾸준히 다지기",
     advice:["동물을 사랑하는 따뜻한 마음과 차분하게 관찰하는 과학적 태도가 모두 필요해요!", "생명과학 교과와 영어 단어에 친숙해지면 나중에 전공 공부에 큰 힘이 된답니다.", "동물 보호 캠페인이나 수의사 진로 다큐멘터리를 찾아보며 꿈을 키워 보세요."]
   },
-  { id:"care5", domain:"care", tags:["medical","counsel"], name:"언어재활사·아동발달 치료사", emoji:"💬", bg:"linear-gradient(135deg,#e9f5ff,#fff0f6)",
+  { id:"care5", domain:"care", tags:["medical","counsel"], name:"언어재활사·아동발달 치료사", emoji:"💬", bg:"linear-gradient(135deg,#e9f5ff,#e8faef)",
     shortDesc:"말하기와 소통이 어려운 아이들이 세상과 연결되도록 도와줘요.",
     stats:{ a:85, b:97, c:91 },
     detail:"놀이, 그림책, 발음 훈련 등을 활용해 언어 발달이 느리거나 의사소통에 어려움을 겪는 아이와 어른의 회복을 돕는 전문가예요.",
@@ -806,7 +797,7 @@ const JOBS_DB = [
     prep:"화학 원리와 생명 현상 노트 정리하기, 꼼꼼하게 확인하는 습관 기르기",
     advice:["정확한 과학 지식에 환자를 배려하는 따뜻한 설명이 더해지는 멋진 직업이에요!", "중학교 때부터 화학·생명과학 개념을 이해 위주로 공부해 두면 큰 자산이 됩니다.", "건강·의학 관련 흥미로운 기사를 스크랩하며 호기심을 키워 보세요."]
   },
-  { id:"tech1", domain:"tech", tags:["dev"], name:"AI 서비스·모바일 앱 개발자", emoji:"💻", bg:"linear-gradient(135deg,#e6f1ff,#eef2ff)",
+  { id:"tech1", domain:"tech", tags:["dev"], name:"AI 서비스·모바일 앱 개발자", emoji:"💻", bg:"linear-gradient(135deg,#e6f1ff,#eef3ff)",
     shortDesc:"상상했던 아이디어를 코딩과 인공지능으로 멋진 앱으로 구현해요.",
     stats:{ a:90, b:80, c:98 },
     detail:"스마트폰 앱, 웹서비스, 인공지능 챗봇을 직접 설계하고 코딩해 사람들의 일상을 더 편리하고 즐겁게 바꾸는 크리에이터형 공학자예요.",
@@ -822,7 +813,7 @@ const JOBS_DB = [
     prep:"실험 과정과 결과를 정확히 기록하는 습관, 과학 잡지·뉴스 읽기",
     advice:["'왜 이런 결과가 나왔을까?' 질문을 멈추지 않는 호기심이 최고의 재능이에요!", "실험 노트를 깔끔하게 정리하는 습관이 중학교 때부터 큰 무기가 됩니다.", "생명과학과 화학의 기초 개념을 그림으로 그려가며 이해해 보세요."]
   },
-  { id:"tech3", domain:"tech", tags:["profile","data","counsel"], name:"범죄심리 분석관(프로파일러)", emoji:"🔍", bg:"linear-gradient(135deg,#eef2ff,#ffeef5)",
+  { id:"tech3", domain:"tech", tags:["profile","data","counsel"], name:"범죄심리 분석관(프로파일러)", emoji:"🔍", bg:"linear-gradient(135deg,#eef2ff,#e9f5ff)",
     shortDesc:"사건 현장의 단서와 심리를 과학적으로 분석해 진실을 밝혀내요.",
     stats:{ a:84, b:88, c:97 },
     detail:"사건 자료와 행동 패턴, 통계 데이터를 논리적으로 분석해 용의자의 심리와 동선을 추리하며 수사 기관을 돕는 전문가예요.",
@@ -830,7 +821,7 @@ const JOBS_DB = [
     prep:"근거를 바탕으로 논리적으로 추론하기, 인간 심리와 사회 현상에 관심 갖기",
     advice:["날카로운 관찰력과 차분한 논리력, 그리고 정의로운 마음이 빛나는 직업이에요!", "추리소설을 읽거나 뉴스를 볼 때 '왜 이런 행동을 했을까?' 근거를 찾아보는 연습이 좋아요.", "심리학과 통계(데이터) 공부를 함께 해 두면 엄청난 강점이 됩니다."]
   },
-  { id:"tech4", domain:"tech", tags:["data"], name:"빅데이터·트렌드 데이터 분석가", emoji:"📊", bg:"linear-gradient(135deg,#eef3ff,#fff2e8)",
+  { id:"tech4", domain:"tech", tags:["data"], name:"빅데이터·트렌드 데이터 분석가", emoji:"📊", bg:"linear-gradient(135deg,#eef3ff,#fff6e2)",
     shortDesc:"수많은 데이터 속에서 K-POP·패션·소비 트렌드의 힌트를 찾아요.",
     stats:{ a:85, b:86, c:96 },
     detail:"유튜브 조회수, 음악 차트, 쇼핑 패턴 같은 방대한 데이터를 분석해 다음 유행을 예측하고 똑똑한 전략을 제안하는 현대의 탐정이에요.",
@@ -838,7 +829,7 @@ const JOBS_DB = [
     prep:"숫자와 그래프를 보고 숨은 이야기를 찾아내는 연습, 엑셀·파이썬 맛보기",
     advice:["데이터는 차가운 숫자가 아니라 '사람들의 취향이 담긴 보물지도'예요!", "좋아하는 K-POP이나 브랜드의 인기 요인을 숫자와 그래프로 정리해 보면 정말 재밌어요.", "수학의 통계 단원과 논리적 발표 능력을 함께 키워 보세요."]
   },
-  { id:"tech5", domain:"tech", tags:["robot","science"], name:"로봇·우주항공 엔지니어", emoji:"🚀", bg:"linear-gradient(135deg,#e8f0ff,#ffeaf5)",
+  { id:"tech5", domain:"tech", tags:["robot","science"], name:"로봇·우주항공 엔지니어", emoji:"🚀", bg:"linear-gradient(135deg,#e8f0ff,#e9f8f0)",
     shortDesc:"사람을 돕는 스마트 로봇과 드론, 우주 비행체를 직접 설계해요.",
     stats:{ a:92, b:78, c:97 },
     detail:"기계·전자·소프트웨어를 융합해 의료 보조 로봇, 자율주행 드론, 인공위성을 만들고 제어하는 미래 첨단 공학자예요.",
@@ -854,7 +845,7 @@ const JOBS_DB = [
     prep:"다양한 게임과 영화의 배경·빛 표현 관찰하기, 꾸준한 드로잉 연습",
     advice:["예술적 감각과 디지털 기술이 만나 나만의 세계를 창조하는 멋진 직업이에요!", "인체 비례와 빛·그림자 표현을 천천히 익히면 그림이 훨씬 입체적으로 변한답니다.", "무료 3D 프로그램(블렌더) 튜토리얼로 작은 소품부터 만들어 보면 재밌어요."]
   },
-  { id:"plan1", domain:"plan", tags:["pd","media"], name:"예능·OTT 영상 콘텐츠 PD", emoji:"🎬", bg:"linear-gradient(135deg,#ffebf2,#eef2ff)",
+  { id:"plan1", domain:"plan", tags:["pd","media"], name:"예능·OTT 영상 콘텐츠 PD", emoji:"🎬", bg:"linear-gradient(135deg,#eaf2ff,#e8f9f1)",
     shortDesc:"사람들이 열광하는 예능·다큐·유튜브 콘텐츠를 기획하고 연출해요.",
     stats:{ a:95, b:94, c:84 },
     detail:"새로운 주제를 발굴하고 대본 구성, 촬영 연출, 편집 방향까지 총괄하며 시청자에게 웃음과 감동을 전하는 미디어 리더예요.",
@@ -862,7 +853,7 @@ const JOBS_DB = [
     prep:"재밌게 본 영상의 자막·음악·편집 리듬 분석해 보기, 친구들과 팀 프로젝트",
     advice:["사람들이 무엇에 웃고 공감하는지 관찰하는 따뜻한 시선이 최고의 기획력이에요!", "스마트폰 무료 편집 앱으로 학교생활 1분 영상부터 직접 만들어 보세요.", "여러 친구와 협업하며 아이디어를 하나로 모으는 경험이 정말 큰 힘이 됩니다."]
   },
-  { id:"plan2", domain:"plan", tags:["ent","stage"], name:"K-POP A&R·엔터테인먼트 기획자", emoji:"🎤", bg:"linear-gradient(135deg,#ffe6f5,#e8f2ff)",
+  { id:"plan2", domain:"plan", tags:["ent","stage"], name:"K-POP A&R·엔터테인먼트 기획자", emoji:"🎤", bg:"linear-gradient(135deg,#e9f2ff,#fff7e2)",
     shortDesc:"아티스트의 앨범 콘셉트, 곡 선정, 팬덤 무대를 총괄 기획해요.",
     stats:{ a:94, b:96, c:84 },
     detail:"아티스트의 매력을 가장 잘 살리는 음악과 비주얼 콘셉트를 기획하고, 뮤직비디오·콘서트·글로벌 프로모션을 이끄는 전문가예요.",
@@ -870,7 +861,7 @@ const JOBS_DB = [
     prep:"좋아하는 앨범의 콘셉트와 스토리텔링 분석하기, 영어 회화 실력 키우기",
     advice:["화려한 무대 뒤에서 모든 퍼즐을 완성하는 든든한 지휘자 같은 직업이에요!", "학교 축제나 학급 행사를 직접 기획해 보면 아주 생생한 실전 경험이 됩니다.", "전 세계 팬들과 소통하는 분야이니 외국어 공부도 즐겁게 챙겨 두세요."]
   },
-  { id:"plan3", domain:"plan", tags:["speak","media"], name:"아나운서·성우·오디오 크리에이터", emoji:"🎙️", bg:"linear-gradient(135deg,#e8f2ff,#fff0f6)",
+  { id:"plan3", domain:"plan", tags:["speak","media"], name:"아나운서·성우·오디오 크리에이터", emoji:"🎙️", bg:"linear-gradient(135deg,#e8f2ff,#eef4ff)",
     shortDesc:"신뢰감 있고 매력적인 목소리로 뉴스·애니메이션·이야기를 전해요.",
     stats:{ a:91, b:97, c:85 },
     detail:"정확한 발음과 풍부한 감정 표현으로 방송 진행, 애니메이션 더빙, 오디오북 낭독, 라이브 방송을 이끄는 목소리 전문가예요.",
@@ -878,7 +869,7 @@ const JOBS_DB = [
     prep:"매일 5분 신문 기사나 동화책 소리 내어 읽기, 바른 호흡과 발음 연습",
     advice:["내 목소리를 녹음해서 들어보는 연습만으로도 전달력이 깜짝 놀랄 만큼 좋아져요!", "말을 잘하는 비결은 화려한 어휘보다 '상대방이 듣기 편하게 전하려는 진심'이랍니다.", "다양한 감정을 담아 대사를 읽어 보며 목소리의 매력을 발견해 보세요."]
   },
-  { id:"plan4", domain:"plan", tags:["market","style"], name:"뷰티·패션 브랜드 마케터(MD)", emoji:"🛍️", bg:"linear-gradient(135deg,#fff0e6,#eef2ff)",
+  { id:"plan4", domain:"plan", tags:["market","style"], name:"뷰티·패션 브랜드 마케터(MD)", emoji:"🛍️", bg:"linear-gradient(135deg,#eef3ff,#e8f9f1)",
     shortDesc:"유행할 상품을 기획하고 마음을 사로잡는 SNS·광고 캠페인을 만들어요.",
     stats:{ a:94, b:95, c:86 },
     detail:"소비자의 취향과 트렌드를 빠르게 읽어 신상품 콘셉트를 정하고, 매력적인 광고 카피와 SNS 팝업스토어를 기획하는 센스 전문가예요.",
@@ -886,7 +877,7 @@ const JOBS_DB = [
     prep:"마음에 쏙 드는 광고 문구 모아 보기, 설득력 있게 발표하는 연습",
     advice:["'어떻게 하면 친구들이 이 이야기를 좋아할까?' 고민하는 센스가 바로 마케팅이에요!", "트렌드에 민감한 중학생의 감각 자체가 엄청난 경쟁력이랍니다.", "짧고 기억에 남는 한 줄 카피(문구)를 써 보며 말의 매력을 키워 보세요."]
   },
-  { id:"plan5", domain:"plan", tags:["global","leader"], name:"외교관·국제기구(UN) 프로젝트 담당관", emoji:"🌍", bg:"linear-gradient(135deg,#e6f3ff,#f4ebff)",
+  { id:"plan5", domain:"plan", tags:["global","leader"], name:"외교관·국제기구(UN) 프로젝트 담당관", emoji:"🌍", bg:"linear-gradient(135deg,#e6f3ff,#e9f9f1)",
     shortDesc:"세계 여러 나라와 소통하며 평화·인권·기후 문제를 함께 해결해요.",
     stats:{ a:84, b:97, c:93 },
     detail:"UN·유니세프 같은 국제기구나 외교 무대에서 각국 대표와 협상하고 지구촌의 더 나은 내일을 위한 협력 프로젝트를 이끌어요.",
@@ -894,7 +885,7 @@ const JOBS_DB = [
     prep:"영어 말하기·글쓰기 습관, 세계 뉴스와 다양한 문화에 열린 마음 갖기",
     advice:["다른 나라와 문화를 존중하며 대화하는 열린 마음이 가장 멋진 리더십이에요!", "외국어를 시험 과목이 아니라 '세상과 소통하는 열쇠'로 즐겁게 공부해 보세요.", "내 생각을 근거와 함께 논리적으로 발표하는 연습을 꾸준히 해 봐요."]
   },
-  { id:"plan6", domain:"plan", tags:["leader","market"], name:"소셜 벤처 창업가·프로젝트 매니저", emoji:"💡", bg:"linear-gradient(135deg,#fff6df,#eef2ff)",
+  { id:"plan6", domain:"plan", tags:["leader","market"], name:"소셜 벤처 창업가·프로젝트 매니저", emoji:"💡", bg:"linear-gradient(135deg,#fff6df,#eef3ff)",
     shortDesc:"세상의 불편함을 해결하는 새로운 브랜드와 서비스를 직접 창업해요.",
     stats:{ a:92, b:94, c:90 },
     detail:"친환경 제품, 편리한 앱, 지역 문화 프로젝트 등 사회에 좋은 가치를 주는 아이디어를 사업으로 키워 팀을 이끄는 리더예요.",
@@ -902,7 +893,7 @@ const JOBS_DB = [
     prep:"일상 속 작은 불편함 메모하고 해결 아이디어 적어 보기, 팀장 경험 쌓기",
     advice:["작은 문제라도 '내가 바꿔 볼 수 있지 않을까?' 생각하는 태도가 창업가의 시작이에요!", "실패를 두려워하지 않고 작은 실험을 해 보는 용기가 큰 성장을 만든답니다.", "다양한 분야 친구들과 어울리며 서로의 강점을 연결해 보세요."]
   },
-  { id:"life1", domain:"life", tags:["food"], name:"호텔 파티시에·디저트 푸드스타일리스트", emoji:"🧁", bg:"linear-gradient(135deg,#fff0f4,#fff7df)",
+  { id:"life1", domain:"life", tags:["food"], name:"호텔 파티시에·디저트 푸드스타일리스트", emoji:"🧁", bg:"linear-gradient(135deg,#fff7e2,#e9f8f0)",
     shortDesc:"달콤한 디저트와 예술 같은 플레이팅으로 일상에 행복을 선물해요.",
     stats:{ a:95, b:84, c:84 },
     detail:"재료의 비율과 온도를 연구해 맛과 비주얼이 모두 완벽한 케이크·마카롱을 만들고, 화보나 카페 메뉴를 아름답게 연출해요.",
@@ -910,7 +901,7 @@ const JOBS_DB = [
     prep:"제과·제빵 기초 원리 익히기, 깔끔한 위생과 정리정돈 습관 기르기",
     advice:["정성껏 만든 디저트를 먹고 활짝 웃는 사람을 볼 때 가장 행복한 직업이에요!", "맛뿐만 아니라 색감과 사진 촬영 감각도 함께 키우면 나만의 브랜드가 된답니다.", "작은 레시피 노트를 만들어 나만의 꿀조합을 기록해 보세요."]
   },
-  { id:"life2", domain:"life", tags:["travel","service"], name:"항공사 승무원·글로벌 호텔리어", emoji:"✈️", bg:"linear-gradient(135deg,#eaf3ff,#f3eeff)",
+  { id:"life2", domain:"life", tags:["travel","service"], name:"항공사 승무원·글로벌 호텔리어", emoji:"✈️", bg:"linear-gradient(135deg,#eaf3ff,#eef3ff)",
     shortDesc:"전 세계 여행객의 안전과 품격 있는 휴식을 책임지는 글로벌 서비스 리더예요.",
     stats:{ a:86, b:98, c:82 },
     detail:"기내 안전을 지키고 세심한 서비스를 제공하거나, 특급 호텔에서 세계 각국 손님에게 잊지 못할 여행의 추억을 선물해요.",
@@ -918,7 +909,7 @@ const JOBS_DB = [
     prep:"외국어 인사말·회화 연습, 다양한 나라의 예절과 문화 알아보기",
     advice:["따뜻한 배려심과 위기 상황에서도 침착하게 대처하는 프로 의식이 빛나는 직업이에요!", "영어 회화와 함께 다른 사람의 마음을 먼저 헤아리는 센스를 키워 보세요.", "가족 여행 코스를 직접 계획해 보며 서비스 감각을 익혀 봐요."]
   },
-  { id:"life3", domain:"life", tags:["flower","style"], name:"플로리스트·보태니컬 공간 디자이너", emoji:"💐", bg:"linear-gradient(135deg,#fff0f6,#eafae9)",
+  { id:"life3", domain:"life", tags:["flower","style"], name:"플로리스트·보태니컬 공간 디자이너", emoji:"💐", bg:"linear-gradient(135deg,#e8faee,#eef3ff)",
     shortDesc:"계절의 꽃과 식물로 공간과 특별한 날을 향기롭게 디자인해요.",
     stats:{ a:96, b:86, c:80 },
     detail:"꽃다발·웨딩·전시 공간의 플라워 데코레이션을 기획하고, 식물의 특성을 이해해 건강한 반려식물 공간을 연출하는 직업이에요.",
@@ -934,7 +925,7 @@ const JOBS_DB = [
     prep:"자연 관찰 기록하기, 과학 교과 기초 다지기, 일상 속 환경 이슈 관심 갖기",
     advice:["지구를 아끼는 작은 실천이 미래에는 가장 주목받는 전문 분야가 되고 있어요!", "자연 속에서 직접 관찰하고 기록하는 즐거움을 쭉 간직해 보세요.", "과학 지식에 소통 능력을 더하면 세상을 바꾸는 멋진 환경 리더가 될 거예요."]
   },
-  { id:"life5", domain:"life", tags:["sport","medical"], name:"스포츠 재활·필라테스 건강 전문가", emoji:"🏃‍♀️", bg:"linear-gradient(135deg,#e8f2ff,#fff0f6)",
+  { id:"life5", domain:"life", tags:["sport","medical"], name:"스포츠 재활·필라테스 건강 전문가", emoji:"🏃", bg:"linear-gradient(135deg,#e8f2ff,#e8f9f1)",
     shortDesc:"건강한 움직임을 설계하고 다친 몸이 활력을 되찾도록 도와요.",
     stats:{ a:82, b:94, c:89 },
     detail:"운동 생리학과 해부학을 바탕으로 바른 체형을 교정하고, 운동선수나 일반인의 부상 회복과 건강한 체력 관리를 지도해요.",
@@ -942,7 +933,7 @@ const JOBS_DB = [
     prep:"인체 근육과 뼈의 움직임에 관심 갖기, 밝은 에너지와 꾸준한 체력 관리",
     advice:["건강한 움직임으로 사람들에게 활력을 선물하는 에너지 넘치는 직업이에요!", "운동 실력뿐만 아니라 생명과학(인체) 공부를 함께하면 더욱 전문가가 된답니다.", "상대방을 응원하고 격려하는 따뜻한 소통 능력을 키워 보세요."]
   },
-  { id:"life6", domain:"life", tags:["travel","media"], name:"여행 콘텐츠 작가·테마 여행 기획자", emoji:"🗺️", bg:"linear-gradient(135deg,#e7f3ff,#fff3e8)",
+  { id:"life6", domain:"life", tags:["travel","media"], name:"여행 콘텐츠 작가·테마 여행 기획자", emoji:"🗺️", bg:"linear-gradient(135deg,#e7f3ff,#e8f9f1)",
     shortDesc:"숨겨진 명소를 탐험하고 나만의 시선으로 테마 여행과 여행기를 만들어요.",
     stats:{ a:92, b:90, c:84 },
     detail:"전 세계와 국내의 매력적인 도시·맛집·문화를 직접 탐험해 여행 에세이, 영상 콘텐츠, 특별한 테마 여행 상품을 기획해요.",
@@ -958,8 +949,8 @@ let currentVerbFilter = 'all';
 let currentRecommendedJobs = [];
 let selectedJob = null;
 let uploadedPhotoImg = null;
-const DEFAULT_PHOTO_CANDIDATES = ["서여진_2.png", "서여진.png"];
-const FALLBACK_SVG_SRC = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef2ff"/><stop offset="100%" stop-color="#ffeef5"/></linearGradient></defs><rect width="360" height="360" fill="url(#g)"/><circle cx="180" cy="145" r="68" fill="#fff"/><text x="180" y="168" font-size="84" text-anchor="middle">👩‍🎓</text><text x="180" y="260" font-size="24" font-weight="bold" fill="#3349b8" text-anchor="middle">서여진 캐릭터</text></svg>`);
+const DEFAULT_PHOTO_CANDIDATES = ["dubu_hero.png"];
+const FALLBACK_SVG_SRC = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef3ff"/><stop offset="100%" stop-color="#e8f9f1"/></linearGradient></defs><rect width="360" height="360" fill="url(#g)"/><circle cx="180" cy="148" r="68" fill="#fff"/><text x="180" y="170" font-size="82" text-anchor="middle">🎓</text><text x="180" y="260" font-size="24" font-weight="bold" fill="#1e2d6b" text-anchor="middle">두부쌤 캐릭터</text></svg>`);
 
 // Supabase 설정
 const SUPABASE_URL = 'https://susfxvtsampovqaqdaeh.supabase.co';
@@ -999,7 +990,7 @@ function setPublishStatus(msg, isError = false) {
   const el = document.getElementById('publishStatus');
   if (!el) return;
   el.textContent = msg;
-  el.style.color = isError ? '#c93b6b' : '#3349b8';
+  el.style.color = isError ? '#b82948' : '#1e2d6b';
 }
 
 async function initDreamCloud() {
@@ -1087,12 +1078,12 @@ function renderMyJobs() {
   const wrap = document.getElementById('jobChips');
   const lovedCount = myJobs.filter(j => j.loved).length;
   const pill = document.getElementById('loveCounter');
-  pill.textContent = `💗 하트 선택한 직업: ${lovedCount}개 (3개 이상 골라주세요)`;
+  pill.textContent = `💙 선택한 직업: ${lovedCount}개 (3개 이상 골라주세요)`;
   pill.classList.toggle('done', lovedCount >= 3);
 
   wrap.innerHTML = myJobs.map((j, idx) => `
     <div class="job-chip ${j.loved ? 'loved' : ''}" onclick="toggleLove(${idx})">
-      <span>${j.loved ? '💗' : '🤍'}</span>
+      <span>${j.loved ? '💙' : '🤍'}</span>
       <span>${j.name}</span>
       <span class="del" onclick="event.stopPropagation(); removeJob(${idx})" title="삭제">✕</span>
     </div>
@@ -1159,7 +1150,7 @@ function toggleVerb10(text) {
 function renderVerbs3() {
   const wrap = document.getElementById('verbGrid3');
   const pill = document.getElementById('verb3Counter');
-  pill.textContent = `🌟 핵심 동사: ${selected3.length} / 3개`;
+  pill.textContent = `⭐ 핵심 동사: ${selected3.length} / 3개`;
   pill.classList.toggle('done', selected3.length === 3);
 
   wrap.innerHTML = selected10.map(text => {
@@ -1200,7 +1191,7 @@ function showStep(n) {
 function goStep2() {
   const lovedCount = myJobs.filter(j => j.loved).length;
   if (lovedCount < 3) {
-    alert("돈과 관계없이 계속하고 싶은 직업을 3개 이상 하트(💗)로 선택해 주세요!");
+    alert("돈과 관계없이 계속하고 싶은 직업을 3개 이상 선택해 주세요!");
     return;
   }
   renderVerbs10();
@@ -1293,7 +1284,7 @@ function selectJob(jobId) {
       <div class="info-icon">${selectedJob.emoji}</div>
       <div>
         <span class="tag" style="margin-bottom:6px">✨ ${DOMAIN_META[selectedJob.domain].label} 추천 직업</span>
-        <h2 style="margin:0 0 6px;font-size:24px">${selectedJob.name}</h2>
+        <h2 style="margin:0 0 6px;font-size:24px;color:var(--blue-dark)">${selectedJob.name}</h2>
         <p style="margin:0;color:var(--muted);font-size:14px"><b>${name}</b>님의 핵심 동사 [${selected3.join(' · ')}]와 꼭 어울려요!</p>
       </div>
     </div>
@@ -1316,16 +1307,16 @@ function selectJob(jobId) {
 
       <div class="infogrid">
         <div class="infobox">
-          <small>🌸 어떤 일을 하나요?</small>
+          <small>📘 어떤 일을 하나요?</small>
           <strong>${selectedJob.detail}</strong>
         </div>
         <div class="infobox">
           <small>📌 지금부터 준비해 볼 것</small>
-          <strong>${selectedJob.prep}<br><span style="color:#6d7288;font-size:12.5px">활동 1 관심 직업: ${lovedJobs}</span></strong>
+          <strong>${selectedJob.prep}<br><span style="color:#64708d;font-size:12.5px">활동 1 관심 직업: ${lovedJobs}</span></strong>
         </div>
       </div>
 
-      <h3 style="margin:6px 0 8px;font-size:16px">🗺️ 한눈에 보는 진로·진학 경로</h3>
+      <h3 style="margin:6px 0 8px;font-size:16px;color:var(--blue-dark)">🗺️ 한눈에 보는 진로·진학 경로</h3>
       <div class="roadmap">
         <div class="road-step"><span>STEP 1 · 중학교</span><strong>${selectedJob.road[0].replace('중학교: ','')}</strong></div>
         <div class="road-step"><span>STEP 2 · 고등학교</span><strong>${selectedJob.road[1].replace('고등학교: ','')}</strong></div>
@@ -1348,10 +1339,10 @@ function selectJob(jobId) {
 
   showStep(5);
   if (uploadedPhotoImg) drawIllustCard(uploadedPhotoImg);
-  else loadDefaultSeoyeojin(0);
+  else loadDefaultDubu(0);
 }
 
-function loadDefaultSeoyeojin(idx = 0) {
+function loadDefaultDubu(idx = 0) {
   if (idx >= DEFAULT_PHOTO_CANDIDATES.length) {
     const fb = new Image();
     fb.onload = () => { uploadedPhotoImg = fb; drawIllustCard(fb); };
@@ -1363,7 +1354,7 @@ function loadDefaultSeoyeojin(idx = 0) {
     uploadedPhotoImg = img;
     drawIllustCard(img);
   };
-  img.onerror = () => loadDefaultSeoyeojin(idx + 1);
+  img.onerror = () => loadDefaultDubu(idx + 1);
   img.src = DEFAULT_PHOTO_CANDIDATES[idx];
 }
 
@@ -1388,39 +1379,39 @@ function drawIllustCard(photo) {
   const W = canvas.width, H = canvas.height;
   const name = document.getElementById('studentName').value.trim() || "멋진 탐험가";
 
-  // 두부쌤 블루 + 서여진 코랄 파스텔 배경
+  // dubu_hero 로열 블루 + 그린 + 골드 파스텔 배경
   const grad = ctx.createLinearGradient(0, 0, W, H);
-  grad.addColorStop(0, '#e8efff');
-  grad.addColorStop(0.55, '#f8f9ff');
-  grad.addColorStop(1, '#ffeaf2');
+  grad.addColorStop(0, '#e5eeff');
+  grad.addColorStop(0.55, '#f6f9ff');
+  grad.addColorStop(1, '#e8f9f1');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
 
-  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.fillStyle = 'rgba(255,255,255,0.8)';
   [[105,115,52],[155,120,38],[605,145,56],[650,150,40],[90,765,48],[630,785,52]].forEach(([x,y,r])=>{
     ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
   });
 
   // 메인 카드 프레임
   ctx.save();
-  ctx.fillStyle = 'rgba(255,255,255,0.96)';
-  roundRect(ctx, 42, 42, W-84, H-84, 36);
+  ctx.fillStyle = 'rgba(255,255,255,0.97)';
+  roundRect(ctx, 42, 42, W-84, H-84, 34);
   ctx.fill();
   ctx.lineWidth = 4;
-  ctx.strokeStyle = '#dce3f8';
+  ctx.strokeStyle = '#d5dff6';
   ctx.stroke();
   ctx.restore();
 
   // 상단 뱃지
-  ctx.fillStyle = '#eef2ff';
+  ctx.fillStyle = '#eef3ff';
   roundRect(ctx, 175, 76, 370, 44, 22);
   ctx.fill();
-  ctx.fillStyle = '#3349b8';
+  ctx.fillStyle = '#1e2d6b';
   ctx.font = '800 19px "Pretendard","Noto Sans KR",sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('✨ MY DREAM ILLUSTRATION CARD ✨', W/2, 105);
+  ctx.fillText('✨ DUBU DREAM ILLUSTRATION CARD ✨', W/2, 105);
 
-  // 원형 캐릭터/사진 영역 (상단 여백 확보하여 서여진 캐릭터 얼굴과 엄지손가락이 잘 보이도록)
+  // 원형 캐릭터/사진 영역
   const cx = W/2, cy = 345, radius = 175;
   ctx.save();
   ctx.beginPath();
@@ -1428,14 +1419,14 @@ function drawIllustCard(photo) {
   ctx.closePath();
   ctx.clip();
 
-  ctx.fillStyle = '#f6f8ff';
+  ctx.fillStyle = '#f5f8ff';
   ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
   const scale = Math.max((radius * 2) / photo.width, (radius * 2) / photo.height);
   const drawW = photo.width * scale;
   const drawH = photo.height * scale;
   const dx = cx - drawW / 2;
-  const dy = cy - drawH * 0.45;
+  const dy = cy - drawH * 0.48;
 
   ctx.drawImage(photo, dx, dy, drawW, drawH);
   ctx.restore();
@@ -1447,16 +1438,16 @@ function drawIllustCard(photo) {
   ctx.strokeStyle = '#ffffff';
   ctx.stroke();
   ctx.lineWidth = 3;
-  ctx.strokeStyle = '#c5d2f7';
+  ctx.strokeStyle = '#b9ccf8';
   ctx.stroke();
 
   // 우측 하단 직업 이모지 뱃지
   ctx.beginPath();
   ctx.arc(cx + 126, cy + 126, 50, 0, Math.PI * 2);
-  ctx.fillStyle = '#fff5f8';
+  ctx.fillStyle = '#f2f6ff';
   ctx.fill();
   ctx.lineWidth = 4;
-  ctx.strokeStyle = '#ff7a9e';
+  ctx.strokeStyle = '#3b66f5';
   ctx.stroke();
   ctx.font = '50px serif';
   ctx.textAlign = 'center';
@@ -1465,18 +1456,18 @@ function drawIllustCard(photo) {
   ctx.textBaseline = 'alphabetic';
 
   // 분야 및 별명
-  ctx.fillStyle = '#6d7288';
+  ctx.fillStyle = '#64708d';
   ctx.font = '700 21px "Pretendard","Noto Sans KR",sans-serif';
   ctx.fillText(`미래의 멋진 ${DOMAIN_META[selectedJob.domain].label} 인재`, W/2, 582);
 
-  ctx.fillStyle = '#1f2438';
+  ctx.fillStyle = '#1e2d6b';
   ctx.font = '900 40px "Pretendard","Noto Sans KR",sans-serif';
   ctx.fillText(`${name}`, W/2, 640);
 
   // 직업명 필 버튼
   const pillGrad = ctx.createLinearGradient(100, 670, 620, 670);
-  pillGrad.addColorStop(0, '#4f6bed');
-  pillGrad.addColorStop(1, '#ff7a9e');
+  pillGrad.addColorStop(0, '#1e2d6b');
+  pillGrad.addColorStop(1, '#3b66f5');
   ctx.fillStyle = pillGrad;
   roundRect(ctx, 100, 672, 520, 64, 32);
   ctx.fill();
@@ -1486,11 +1477,11 @@ function drawIllustCard(photo) {
   ctx.fillText(`${selectedJob.emoji}  ${selectedJob.name}`, W/2, 712);
 
   // 핵심 동사 3개
-  ctx.fillStyle = '#3349b8';
+  ctx.fillStyle = '#1e2d6b';
   ctx.font = '800 20px "Pretendard","Noto Sans KR",sans-serif';
   ctx.fillText(selected3.map(v => `#${v}`).join('   '), W/2, 785);
 
-  ctx.fillStyle = '#8b92a8';
+  ctx.fillStyle = '#7e88a3';
   ctx.font = '600 15px "Pretendard","Noto Sans KR",sans-serif';
   ctx.fillText('두부쌤과 함께하는 꿈 찾기 동사 진로 탐험대', W/2, 830);
 

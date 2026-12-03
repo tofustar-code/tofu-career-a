@@ -132,6 +132,12 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
 .admin-btn.approve{background:var(--plum-soft);color:var(--plum)}
 .admin-btn.reject{background:#ffe8ef;color:#b82948}
 
+.teacher-invite-tools{margin:18px 0;padding:16px;border:1.5px solid #d7e2f5;border-radius:16px;background:linear-gradient(135deg,#f7faff,#fbf9ff)}
+.teacher-appreciation{margin:12px 0;padding:11px;border:1.5px solid #cbdaf7;border-radius:13px;background:linear-gradient(120deg,#f1f6ff,#f8f3ff)}
+.teacher-stamp{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:999px;background:#e1ebff;color:#31568d;font-size:11px;font-weight:900;letter-spacing:.2px}
+.dream-actions button.teacher-liked{background:#294c83;color:white;border:1px solid #294c83}
+.dream-actions button.teacher-comment-btn{background:#e7efff;color:#294c83;border:1px solid #cbdaf7}
+.teacher-comment-tag{display:inline-block;margin-right:5px;padding:2px 6px;border-radius:5px;background:#e7efff;color:#294c83;font-size:10px;font-weight:900}
 /* 전시 카드 그리드 */
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:18px}
 .dream-card{
@@ -165,25 +171,47 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
   .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dream-card-body{padding:10px}
 }
+
+/* 미니멀 갤러리 스타일 */
+body{background:#f5f6f8!important;color:#252a34}
+.wrap{max-width:1240px;padding-top:30px}
+header{border:1px solid #e7e9ee;border-radius:18px;box-shadow:0 5px 22px rgba(25,35,50,.045);padding:28px 32px}
+.header-main{gap:0!important;min-width:0}
+.seoyeo-hero-box{display:none!important}
+header .tag{background:#f0f2f6;color:#596273}
+header p{color:#697386}
+.panel{border:1px solid #e7e9ee;border-radius:18px;box-shadow:0 5px 22px rgba(25,35,50,.04);background:#fff}
+.dream-card{border:1px solid #e6e9ef;border-radius:14px;box-shadow:0 3px 12px rgba(25,35,50,.045)}
+.dream-card:hover{transform:translateY(-2px);border-color:#c8ced8;box-shadow:0 8px 20px rgba(25,35,50,.08)}
+.dream-card img{aspect-ratio:4/4.7;object-fit:contain;background:#f8f9fb}
+.gallery-tab{background:#f1f3f6;color:#596273}
+.gallery-tab.active{background:#303b4d;box-shadow:none}
+.btn.primary{background:#303b4d;box-shadow:none}
+.btn.secondary{border-color:#dfe3e9;color:#455064}
+.archive-panel{background:#fafbfc;border:1px solid #e7e9ee;border-radius:14px}
+.archive-filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.archive-filter select{padding:9px 12px;border:1px solid #dfe3e9;border-radius:9px;background:#fff;color:#303b4d}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div class="header-main">
-    <div class="seoyeo-hero-box" title="서여진">
-      <img src="서여진_2.png" alt="서여진 캐릭터" onerror="this.src='서여진.png';this.onerror=function(){this.parentElement.style.display='none'}">
-    </div>
     <div>
       <span class="tag">🏛️ 천안서여중 진로정보 탐색활동 아카이브</span>
       <h1>서여 꿈 전시관</h1>
-      <p>서여진과 함께 만든 친구들의 반짝이는 미래 직업 카드를 감상하고 따뜻한 좋아요와 응원 댓글을 남겨 보세요!</p>
+      <p>학생들이 만든 미래 직업 카드를 감상하고, 좋아요와 응원 댓글을 남겨 보세요!</p>
     </div>
   </div>
   <a href="index.html" class="btn primary">🎨 나도 꿈 카드 만들러 가기</a>
 </header>
 
 <section class="panel">
+  <div id="teacherInviteBanner" class="notice-banner hidden" style="background:linear-gradient(120deg,#eef5ff,#f4f0ff);border-color:#cbdaf7;color:#294c83">
+    <span>🎓 선생님 초대 링크로 입장하셨습니다. 꿈 카드에 특별 응원과 교사 전용 댓글을 남길 수 있어요.</span>
+    <span class="admin-badge" style="background:#e7efff;color:#294c83">초대 교사</span>
+  </div>
   <div id="submittedBanner" class="notice-banner hidden">
     <span>🎉 꿈 카드 전시 신청이 접수되었습니다! 교사 승인 후 아래 전시관에 공개되며, [나의 꿈 카드 보관함]에서 내 카드를 바로 확인할 수 있어요.</span>
     <button type="button" class="secondary" style="padding:6px 12px;font-size:12px" onclick="document.getElementById('submittedBanner').classList.add('hidden')">닫기</button>
@@ -192,7 +220,7 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
   <!-- 상단 주요 탭 및 교사/전시회 버튼 -->
   <div class="toolbar-row">
     <div class="gallery-controls">
-      <button class="gallery-tab active" data-tab="year" onclick="setGalleryTab('year')">🎓 기수별 꿈 아카이브</button>
+      <button class="gallery-tab active" data-tab="year" onclick="setGalleryTab('year')">🗂️ 연도별 꿈 아카이브</button>
       <button class="gallery-tab" data-tab="likes" onclick="setGalleryTab('likes')">💗 인기있는 꿈 카드</button>
       <button class="gallery-tab" data-tab="comments" onclick="setGalleryTab('comments')">💬 응원많은 꿈 카드</button>
     </div>
@@ -223,27 +251,36 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
   <!-- 연도 필터 및 아카이브 버튼 -->
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
     <div id="yearFilter" style="display:flex;align-items:center;gap:8px">
-      <label for="galleryYear" style="font-weight:800;font-size:14px">전시 입학연도</label>
+      <label for="galleryYear" style="font-weight:800;font-size:14px">전시 연도</label>
       <select id="galleryYear" onchange="renderDreamGallery()" style="padding:9px 14px;border:1.5px solid #edd6e0;border-radius:12px;background:#fff;font-weight:700">
-        <option value="2026">2026년 입학</option>
-        <option value="2027">2027년 입학</option>
-        <option value="2028">2028년 입학</option>
-        <option value="2029">2029년 입학</option>
-        <option value="2030">2030년 입학</option>
-        <option value="2031">2031년 입학</option>
-        <option value="2032">2032년 입학</option>
-        <option value="2033">2033년 입학</option>
-        <option value="2034">2034년 입학</option>
-        <option value="2035">2035년 입학</option>
-        <option value="2036">2036년 입학</option>
+        <option value="2026">2026년</option>
+        <option value="2027">2027년</option>
+        <option value="2028">2028년</option>
+        <option value="2029">2029년</option>
+        <option value="2030">2030년</option>
+        <option value="2031">2031년</option>
+        <option value="2032">2032년</option>
+        <option value="2033">2033년</option>
+        <option value="2034">2034년</option>
+        <option value="2035">2035년</option>
+        <option value="2036">2036년</option>
+      </select>
+      <label for="galleryClass" style="font-weight:800;font-size:14px">보기</label>
+      <select id="galleryClass" onchange="renderDreamGallery()" style="padding:9px 14px;border:1.5px solid #dfe3e9;border-radius:9px;background:#fff;font-weight:700">
+        <option value="all">전체</option>
+        <option value="class">학급별</option>
+      </select>
+      <select id="galleryGrade" onchange="renderDreamGallery()" class="hidden" style="padding:9px 14px;border:1.5px solid #dfe3e9;border-radius:9px;background:#fff;font-weight:700">
+        <option value="all">전체 학년</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option>
+      </select>
+      <select id="galleryClassNumber" onchange="renderDreamGallery()" class="hidden" style="padding:9px 14px;border:1.5px solid #dfe3e9;border-radius:9px;background:#fff;font-weight:700">
+        <option value="all">전체 반</option><option value="1">1반</option><option value="2">2반</option><option value="3">3반</option><option value="4">4반</option><option value="5">5반</option><option value="6">6반</option><option value="7">7반</option><option value="8">8반</option><option value="9">9반</option><option value="10">10반</option><option value="11">11반</option><option value="12">12반</option>
       </select>
     </div>
 
     <div class="sub-tools">
       <button type="button" class="btn secondary" onclick="toggleSection('myDreamArchive', renderMyDreamArchive)">📁 나의 꿈 카드 보관함</button>
-      <button type="button" class="btn secondary" onclick="toggleSection('cohortStats', renderCohortStats)">📊 졸업 기수별 진로 통계</button>
       <button type="button" class="btn secondary" onclick="toggleSection('alumniArchive', renderAlumniDreamArchive)">🎓 졸업생 꿈 기록관</button>
-      <button type="button" class="btn secondary" onclick="openCareerReport()">📑 진로교육 통계 보고서</button>
     </div>
   </div>
 
@@ -259,7 +296,7 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
 </section>
 
 <div class="footer">
-  서여 꿈 전시관 · 서여진과 꿈 찾기 동사로 나의 적성과 직업을 찾아봐요<br>
+  서여 꿈 전시관 · 우리의 꿈과 미래를 함께 전시하는 공간<br>
   교사 승인 후 공개되며, 개인정보 보호를 위해 별명과 꿈 카드만 전시됩니다.
 </div>
 </div>
@@ -279,6 +316,9 @@ let dreamGallery = [];
 let activeExhibition = null;
 let dreamCareerUpdates = [];
 let dreamCohorts = [];
+let teacherInviteToken = '';
+let teacherInviteValid = false;
+let teacherInviteUrl = '';
 
 const DREAM_GALLERY_KEY = 'dubu_dream_gallery_v4';
 const DREAM_USER_KEY = 'dubu_dream_user_v4';
@@ -353,6 +393,13 @@ async function initDreamCloud() {
     }
     cloudUser = user;
     dreamUserId = cloudUser.id;
+    teacherInviteToken = params.get('teacher_invite') || '';
+    if (teacherInviteToken) {
+      const { data: inviteOk, error: inviteError } = await supabaseClient.rpc('validate_dream_teacher_invite', { invite_token: teacherInviteToken });
+      teacherInviteValid = !inviteError && inviteOk === true;
+      if (teacherInviteValid) document.getElementById('teacherInviteBanner')?.classList.remove('hidden');
+      else setGalleryStatus('교사 초대 링크가 만료되었거나 유효하지 않습니다. 일반 전시관으로 표시합니다.', true);
+    }
     try { localStorage.setItem(DREAM_USER_KEY, dreamUserId); } catch (e) {}
     await loadCloudGallery();
     await loadActiveExhibition();
@@ -395,20 +442,30 @@ async function loadCloudGallery() {
     setGalleryStatus('갤러리 자료를 불러오지 못했습니다: ' + error.message, true);
     return;
   }
+  const { data: teacherLikesData, error: teacherLikesError } = await supabaseClient.from('dream_teacher_likes').select('card_id,user_id');
+  if (teacherLikesError) console.warn('교사 좋아요를 불러오지 못했습니다:', teacherLikesError.message);
+  const teacherLikesByCard = {};
+  (teacherLikesData || []).forEach(v => { (teacherLikesByCard[v.card_id] ||= []).push(v.user_id); });
   dreamGallery = (data || []).map(x => ({
     id: x.id,
-    year: x.entry_year,
+    year: x.exhibition_year ?? x.entry_year,
+    entryYear: x.entry_year,
+    grade: x.grade ?? null,
+    classNumber: x.class_number ?? null,
     nickname: x.nickname,
     job: x.job,
     image: x.image_data,
     owner: x.owner_id,
     likes: (x.dream_likes || []).map(v => v.user_id),
+    teacherLikes: teacherLikesByCard[x.id] || [],
     comments: (x.dream_comments || [])
       .filter(c => !c.is_hidden)
       .map(c => ({
         id: c.id,
         owner: c.user_id,
         author: c.nickname,
+        isTeacher: !!c.is_teacher,
+        authorRole: c.author_role || '',
         text: c.body,
         createdAt: new Date(c.created_at).getTime()
       })),
@@ -434,7 +491,19 @@ function renderDreamGallery() {
   let rows = dreamGallery.filter(x => x.status === 'approved');
   if (galleryTab === 'year') {
     const targetYear = Number(document.getElementById('galleryYear').value);
-    rows = rows.filter(x => x.year === targetYear).sort((a, b) => b.createdAt - a.createdAt);
+    const classMode = document.getElementById('galleryClass')?.value || 'all';
+    const targetGrade = document.getElementById('galleryGrade')?.value || 'all';
+    const targetClass = document.getElementById('galleryClassNumber')?.value || 'all';
+    rows = rows.filter(x => Number(x.year) === targetYear);
+    if (classMode === 'class') {
+      if (targetGrade !== 'all') rows = rows.filter(x => String(x.grade || '') === targetGrade);
+      if (targetClass !== 'all') rows = rows.filter(x => String(x.classNumber || '') === targetClass);
+    }
+    rows.sort((a, b) => b.createdAt - a.createdAt);
+    const gradeFilter = document.getElementById('galleryGrade');
+    const classFilter = document.getElementById('galleryClassNumber');
+    gradeFilter?.classList.toggle('hidden', classMode !== 'class');
+    classFilter?.classList.toggle('hidden', classMode !== 'class');
   } else if (galleryTab === 'likes') {
     rows.sort((a, b) => (b.likes?.length || 0) - (a.likes?.length || 0));
   } else if (galleryTab === 'comments') {
@@ -448,12 +517,14 @@ function renderDreamGallery() {
 
   root.innerHTML = rows.map(x => {
     const liked = (x.likes || []).includes(dreamUserId);
+    const teacherLiked = (x.teacherLikes || []).includes(dreamUserId);
     return `
     <article class="dream-card">
       <img src="${x.image}" alt="꿈 카드">
       <div class="dream-card-body">
         <strong>${escapeDreamText(x.job)}</strong>
-        <div class="dream-meta">${x.year}년 입학 · ${escapeDreamText(x.nickname)}</div>
+        <div class="dream-meta">${x.year}년 전시${x.grade ? ` · ${x.grade}학년 ${x.classNumber || ''}반` : ''} · ${escapeDreamText(x.nickname)}</div>
+        ${teacherInviteValid ? `<div class="teacher-appreciation"><span class="teacher-stamp">✦ 초대 교사 전용 응원</span><div class="dream-actions"><button class="${teacherLiked ? 'teacher-liked' : ''}" onclick="toggleTeacherDreamLike('${x.id}')">${teacherLiked ? '★' : '☆'} 선생님 응원 (${x.teacherLikes?.length || 0})</button><button class="teacher-comment-btn" onclick="focusDreamComment('${x.id}')">✎ 선생님 댓글 남기기</button></div></div>` : ''}
         <div class="dream-actions">
           <button class="${liked ? 'liked' : ''}" onclick="toggleDreamLike('${x.id}')">${liked ? '♥' : '♡'} 좋아요 (${x.likes?.length || 0})</button>
           <button onclick="focusDreamComment('${x.id}')">💬 응원 (${x.comments?.length || 0})</button>
@@ -462,13 +533,13 @@ function renderDreamGallery() {
         <div class="comment-list">
           ${(x.comments || []).map(c => `
             <div class="comment-item">
-              <b>${escapeDreamText(c.author)}</b> ${escapeDreamText(c.text)}
+              ${c.isTeacher ? `<span class="teacher-comment-tag">✦ 선생님</span>` : ''}<b>${escapeDreamText(c.author)}</b> ${escapeDreamText(c.text)}
               <button onclick="reportDreamComment('${x.id}','${c.id}')">🚩</button>
               ${c.owner === dreamUserId ? `<button onclick="editDreamComment('${x.id}','${c.id}')">수정</button><button onclick="deleteDreamComment('${x.id}','${c.id}')">삭제</button>` : ''}
             </div>
           `).join('')}
           <div class="comment-row">
-            <input id="comment_${x.id}" maxlength="120" placeholder="응원 한마디 남기기" onkeydown="if(event.key==='Enter') addDreamComment('${x.id}')">
+            <input id="comment_${x.id}" maxlength="120" placeholder="${teacherInviteValid ? '초대 교사로서 따뜻한 응원 남기기' : '응원 한마디 남기기'}" onkeydown="if(event.key==='Enter') addDreamComment('${x.id}')">
             <button onclick="addDreamComment('${x.id}')">등록</button>
           </div>
         </div>
@@ -507,16 +578,30 @@ async function toggleDreamLike(id) {
   renderDreamGallery();
 }
 
+async function toggleTeacherDreamLike(cardId) {
+  if (!teacherInviteValid || !cloudReady()) return alert('유효한 교사 초대 링크로 접속해 주세요.');
+  const { error } = await supabaseClient.rpc('toggle_dream_teacher_like', { invite_token: teacherInviteToken, target_card_id: cardId });
+  if (error) return alert('교사 응원 처리에 실패했습니다: ' + error.message);
+  await loadCloudGallery();
+}
+
 function focusDreamComment(id) { document.getElementById('comment_' + id)?.focus(); }
 
 async function addDreamComment(id) {
   const input = document.getElementById('comment_' + id);
   const x = findDream(id);
   if (!input || !x || !input.value.trim()) return;
-  const nickname = (prompt('응원 댓글에 표시할 별명을 입력해 주세요.', '꿈꾸는 친구') || '꿈꾸는 친구').trim().slice(0, 15);
+  const nickname = teacherInviteValid ? '초대 교사' : (prompt('응원 댓글에 표시할 별명을 입력해 주세요.', '꿈꾸는 친구') || '꿈꾸는 친구').trim().slice(0, 15);
   const body = input.value.trim().slice(0, 120);
   if (cloudReady()) {
-    const { error } = await supabaseClient.from('dream_comments').insert({ card_id: id, user_id: dreamUserId, nickname, body });
+    let error;
+    if (teacherInviteValid) {
+      const result = await supabaseClient.rpc('add_dream_teacher_comment', { invite_token: teacherInviteToken, target_card_id: id, comment_body: body });
+      error = result.error;
+    } else {
+      const result = await supabaseClient.from('dream_comments').insert({ card_id: id, user_id: dreamUserId, nickname, body });
+      error = result.error;
+    }
     if (error) alert(error.message);
     else await loadCloudGallery();
     return;
@@ -644,7 +729,7 @@ async function renderTeacherPanel() {
   });
 
   const statsHtml = Object.entries(byYear).sort((a, b) => a[0] - b[0]).map(([y, v]) => `
-    <p><b>${y}년 입학 · ${v.count}장</b> — ${Object.entries(v.jobs).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([j, n]) => `${escapeDreamText(j)}(${n})`).join(', ')}</p>
+    <p><b>${y}년 전시 · ${v.count}장</b> — ${Object.entries(v.jobs).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([j, n]) => `${escapeDreamText(j)}(${n})`).join(', ')}</p>
   `).join('') || '<p class="gallery-note">승인된 카드 통계가 없습니다.</p>';
 
   const { data: exs } = await teacherClient.from('dream_exhibitions').select('*').order('created_at', { ascending: false }).limit(5);
@@ -658,7 +743,7 @@ async function renderTeacherPanel() {
   const { data: cohorts } = await teacherClient.from('dream_cohorts').select('*').order('entry_year');
   const cohortAdminHtml = Array.from({ length: 11 }, (_, i) => 2026 + i).map(y => {
     const c = (cohorts || []).find(v => v.entry_year === y);
-    return `<label style="display:inline-flex;gap:5px;align-items:center;margin:5px 12px 5px 0;font-size:13px"><input type="checkbox" ${c?.is_archived ? 'checked' : ''} onchange="setCohortArchived(${y},this.checked)"> ${y}년 입학 기수</label>`;
+    return `<label style="display:inline-flex;gap:5px;align-items:center;margin:5px 12px 5px 0;font-size:13px"><input type="checkbox" ${c?.is_archived ? 'checked' : ''} onchange="setCohortArchived(${y},this.checked)"> ${y}년 전시 연도</label>`;
   }).join('');
 
   panel.innerHTML = `
@@ -669,12 +754,23 @@ async function renderTeacherPanel() {
       <span class="admin-badge">🙈 숨김 댓글 ${(comments || []).length}건</span>
     </div>
 
+    <section class="teacher-invite-tools">
+      <h4 style="margin:0 0 6px">🔗 담임·일반 교사 초대 링크 만들기</h4>
+      <p class="gallery-note">초대 링크를 받은 교사는 별도 학생 계정 없이 전시관에 입장해 ‘선생님 응원’과 교사 전용 댓글을 남길 수 있습니다. 링크는 30일간 유효합니다.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="admin-btn approve" onclick="createTeacherInviteLink()">🔗 교사 초대 링크 자동 생성</button>
+        <button type="button" class="admin-btn" onclick="copyTeacherInvitation()" id="copyTeacherInviteBtn" disabled>📨 초대글 + 링크 복사</button>
+      </div>
+      <textarea id="teacherInviteMessage" readonly rows="5" style="width:100%;margin-top:10px;padding:12px;border:1px solid #d7e2f5;border-radius:12px;background:#fff;font:inherit;line-height:1.6" placeholder="초대 링크를 생성하면 선생님 초대글이 여기에 표시됩니다."></textarea>
+      <p class="gallery-note">※ 초대 링크는 전달받은 사람이 교사로 참여할 수 있는 권한 링크입니다. 학교 구성원에게만 전달해 주세요.</p>
+    </section>
+
     <h4>⏳ 승인 대기 카드</h4>
     ${pending.map(x => `
       <div class="admin-card-item">
         <img src="${x.image_data}" alt="대기 카드">
         <div>
-          <b>${escapeDreamText(x.nickname)} · ${x.entry_year}년 입학 · ${escapeDreamText(x.job)}</b><br>
+          <b>${escapeDreamText(x.nickname)} · ${x.exhibition_year || x.entry_year}년 전시 · ${x.grade ? `${x.grade}학년 ${x.class_number || ''}반 · ` : ''}${escapeDreamText(x.job)}</b><br>
           <small style="color:#888">${new Date(x.created_at).toLocaleString('ko-KR')}</small><br><br>
           <button class="admin-btn approve" onclick="moderateDreamCard('${x.id}','approved')">✅ 승인하기</button>
           <button class="admin-btn reject" onclick="moderateDreamCard('${x.id}','rejected')">❌ 반려하기</button>
@@ -690,12 +786,14 @@ async function renderTeacherPanel() {
 
     <h4>🚩 신고 내역</h4>${reportHtml}
     <h4>🙈 숨김 처리된 댓글</h4>${hiddenCommentsHtml}
-    <h4>📊 기수별 승인 통계</h4>${statsHtml}
+    <h4>📊 연도별 승인 통계</h4>${statsHtml}
 
     <h4>🎓 졸업생 꿈 기록관 관리</h4>
     <p class="gallery-note">졸업한 기수에 체크하면 해당 기수의 승인 꿈 카드와 진로 변화 기록을 기록관에 보존합니다.</p>
     <div>${cohortAdminHtml}</div>
 
+    <h4>📊 졸업 기수별 진로 통계</h4>
+    <button class="admin-btn" onclick="document.getElementById('cohortStats').classList.remove('hidden');renderCohortStats()">졸업 기수별 진로 통계 보기</button>
     <h4>📑 학교 진로교육 통계 보고서</h4>
     <button class="admin-btn" onclick="openCareerReport(true)">기간·기수별 보고서 열기</button>
 
@@ -709,6 +807,36 @@ async function renderTeacherPanel() {
     </div>
     <p class="gallery-note">${(exs || []).map(e => `${escapeDreamText(e.title)} · ${new Date(e.starts_at).toLocaleString('ko-KR')} ~ ${new Date(e.ends_at).toLocaleString('ko-KR')} · 투표마감 ${new Date(e.vote_ends_at).toLocaleString('ko-KR')} ${e.is_active ? '(진행중)' : ''}`).join('<br>')}</p>
   `;
+}
+
+async function createTeacherInviteLink() {
+  if (!teacherClient) return alert('먼저 교사 관리 모드에 로그인해 주세요.');
+  const { data, error } = await teacherClient.rpc('create_dream_teacher_invite');
+  if (error) return alert('초대 링크 생성 실패: ' + error.message + '\nSQL 마이그레이션을 실행했는지 확인해 주세요.');
+  teacherInviteToken = String(data || '');
+  if (!teacherInviteToken) return alert('초대 토큰을 받지 못했습니다.');
+  const url = new URL(window.location.href); url.search = ''; url.hash = '';
+  url.searchParams.set('teacher_invite', teacherInviteToken);
+  teacherInviteUrl = url.toString();
+  const message = `🌷 서여 꿈 전시회에 선생님을 초대합니다!\n\n우리 학생들이 마음을 담아 만든 소중한 꿈 카드를 함께 감상해 주세요.\n초대 링크로 입장하시면 일반 방문자와 구별되는 ‘초대 교사’ 표시가 나타나며, 학생들의 꿈 카드에 특별 선생님 응원(★)과 교사 전용 댓글을 남기실 수 있습니다.\n\n🔗 꿈 전시관 입장하기\n${teacherInviteUrl}\n\n학생들의 꿈에 따뜻한 격려를 더해 주세요. 감사합니다!`;
+  const box = document.getElementById('teacherInviteMessage'); if (box) box.value = message;
+  const copyBtn = document.getElementById('copyTeacherInviteBtn'); if (copyBtn) copyBtn.disabled = false;
+  const copied = await copyTextToClipboard(teacherInviteUrl);
+  alert(copied ? '교사 초대 링크를 생성하고 링크를 복사했습니다. 아래 버튼으로 초대글 전체도 복사할 수 있습니다.' : '초대 링크가 생성되었습니다. 아래 초대글에서 링크를 복사해 주세요.');
+}
+
+async function copyTeacherInvitation() {
+  const message = document.getElementById('teacherInviteMessage')?.value || '';
+  if (!message) return alert('먼저 교사 초대 링크를 생성해 주세요.');
+  const ok = await copyTextToClipboard(message);
+  alert(ok ? '초대글과 링크를 모두 복사했습니다. 메신저나 이메일에 붙여넣어 전달하세요.' : '복사하지 못했습니다. 초대글을 선택해 직접 복사해 주세요.');
+}
+
+async function copyTextToClipboard(value) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(value); return true; } } catch (e) {}
+  const area = document.createElement('textarea'); area.value = value; area.style.position = 'fixed'; area.style.opacity = '0';
+  document.body.appendChild(area); area.select(); let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {} area.remove(); return ok;
 }
 
 async function moderateDreamCard(id, status) {
@@ -809,7 +937,7 @@ function renderMyDreamArchive() {
       <img src="${x.image}" style="width:64px;height:80px;object-fit:cover;border-radius:10px">
       <div>
         <b>${escapeDreamText(x.job)}</b><br>
-        <span style="font-size:13px;color:#696d85">${x.year || 2026}년 입학 · ${new Date(x.createdAt).toLocaleDateString('ko-KR')}</span><br>
+        <span style="font-size:13px;color:#696d85">${x.year || 2026}년 전시 · ${new Date(x.createdAt).toLocaleDateString('ko-KR')}</span><br>
         <span class="admin-badge" style="margin:4px 0">${({ pending: '⏳ 승인 대기', approved: '✨ 전시 중', rejected: '❌ 반려', hidden: '🚨 신고로 임시 숨김' })[x.status] || '상태 확인 필요'}</span><br>
         <button class="admin-btn" onclick="addCareerChange('${x.id}')">진로 변화 기록</button>
         <button class="admin-btn reject" onclick="deleteDreamCard('${x.id}')">삭제</button>
@@ -824,14 +952,15 @@ function renderCohortStats() {
   if (!box) return;
   const rows = dreamGallery.filter(x => x.status === 'approved'), years = {};
   rows.forEach(x => {
-    years[x.year] ??= { count: 0, jobs: {}, likes: 0 };
-    years[x.year].count++;
-    years[x.year].jobs[x.job] = (years[x.year].jobs[x.job] || 0) + 1;
-    years[x.year].likes += x.likes?.length || 0;
+    const cohortYear = x.entryYear || x.year;
+    years[cohortYear] ??= { count: 0, jobs: {}, likes: 0 };
+    years[cohortYear].count++;
+    years[cohortYear].jobs[x.job] = (years[cohortYear].jobs[x.job] || 0) + 1;
+    years[cohortYear].likes += x.likes?.length || 0;
   });
   const html = Object.entries(years).sort((a, b) => a[0] - b[0]).map(([y, v]) => {
     const popular = Object.entries(v.jobs).sort((a, b) => b[1] - a[1]).slice(0, 3);
-    return `<div style="padding:10px 0;border-top:1px solid #f3e0e8"><b>${y}년 입학 기수 · ${v.count}개 카드</b><p style="margin:4px 0;font-size:13.5px">관심 직업: ${popular.map(([j, n]) => `${escapeDreamText(j)} ${n}건`).join(' · ')}</p><p style="margin:0;font-size:13px;color:var(--rose-dark)">총 좋아요 ${v.likes}개</p></div>`;
+    return `<div style="padding:10px 0;border-top:1px solid #f3e0e8"><b>${y}년 전시 연도 · ${v.count}개 카드</b><p style="margin:4px 0;font-size:13.5px">관심 직업: ${popular.map(([j, n]) => `${escapeDreamText(j)} ${n}건`).join(' · ')}</p><p style="margin:0;font-size:13px;color:var(--rose-dark)">총 좋아요 ${v.likes}개</p></div>`;
   }).join('');
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -864,13 +993,13 @@ async function renderAlumniDreamArchive() {
     dreamCohorts = cohorts || [];
     const html = dreamCohorts.map(c => {
       const cs = (cards || []).filter(v => v.entry_year === c.entry_year), us = (updates || []).filter(v => v.entry_year === c.entry_year);
-      return `<section style="padding:12px 0;border-top:1px solid #f3e0e8"><h4>🎓 ${c.entry_year}년 입학 · ${c.graduation_year}년 졸업 기수</h4><p class="gallery-note">보존된 꿈 카드 ${cs.length}장 · 진로 변화 기록 ${us.length}건</p><div class="gallery-grid">${cs.map(v => `<article class="dream-card"><img src="${v.image_data}" alt="졸업생 꿈 카드"><div class="dream-card-body"><strong>${escapeDreamText(v.job)}</strong><div class="dream-meta">${escapeDreamText(v.nickname)} · ${new Date(v.created_at).toLocaleDateString('ko-KR')}</div></div></article>`).join('')}</div>${us.map(v => `<p>📝 ${escapeDreamText(v.nickname)} · ${escapeDreamText(v.career_goal)} — ${escapeDreamText(v.note || '')}</p>`).join('')}</section>`;
+      return `<section style="padding:12px 0;border-top:1px solid #f3e0e8"><h4>🎓 ${c.entry_year}년 전시 · ${c.graduation_year}년 졸업 기수</h4><p class="gallery-note">보존된 꿈 카드 ${cs.length}장 · 진로 변화 기록 ${us.length}건</p><div class="gallery-grid">${cs.map(v => `<article class="dream-card"><img src="${v.image_data}" alt="졸업생 꿈 카드"><div class="dream-card-body"><strong>${escapeDreamText(v.job)}</strong><div class="dream-meta">${escapeDreamText(v.nickname)} · ${new Date(v.created_at).toLocaleDateString('ko-KR')}</div></div></article>`).join('')}</div>${us.map(v => `<p>📝 ${escapeDreamText(v.nickname)} · ${escapeDreamText(v.career_goal)} — ${escapeDreamText(v.note || '')}</p>`).join('')}</section>`;
     }).join('');
     box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🎓 졸업생 꿈 기록관</h3><button type="button" class="admin-btn" onclick="document.getElementById('alumniArchive').classList.add('hidden')">닫기</button></div><p class="gallery-note">교사가 졸업 기수로 지정한 기수의 승인 작품과 공개 동의된 진로 변화 기록을 보존합니다.</p>` + (html || '<p class="gallery-note">아직 기록관에 등록된 졸업 기수가 없습니다.</p>');
     return;
   }
   const localYears = [...new Set(dreamGallery.filter(v => v.status === 'approved').map(v => v.year))].sort();
-  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🎓 졸업생 꿈 기록관</h3><button type="button" class="admin-btn" onclick="document.getElementById('alumniArchive').classList.add('hidden')">닫기</button></div>` + (localYears.length ? localYears.map(y => `<h4>${y}년 입학 기수</h4><div class="gallery-grid">${dreamGallery.filter(v => v.year === y && v.status === 'approved').map(v => `<article class="dream-card"><img src="${v.image}"><div class="dream-card-body"><b>${escapeDreamText(v.job)}</b><div class="dream-meta">${escapeDreamText(v.nickname)}</div></div></article>`).join('')}</div>`).join('') : '<p class="gallery-note">보존된 기록이 없습니다.</p>');
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🎓 졸업생 꿈 기록관</h3><button type="button" class="admin-btn" onclick="document.getElementById('alumniArchive').classList.add('hidden')">닫기</button></div>` + (localYears.length ? localYears.map(y => `<h4>${y}년 전시 연도</h4><div class="gallery-grid">${dreamGallery.filter(v => v.year === y && v.status === 'approved').map(v => `<article class="dream-card"><img src="${v.image}"><div class="dream-card-body"><b>${escapeDreamText(v.job)}</b><div class="dream-meta">${escapeDreamText(v.nickname)}</div></div></article>`).join('')}</div>`).join('') : '<p class="gallery-note">보존된 기록이 없습니다.</p>');
 }
 
 async function addCareerChange(cardId) {
@@ -906,12 +1035,12 @@ function openCareerReport(fromTeacher = false) {
       <h3 style="margin:0">📑 학교 진로교육 통계 보고서</h3>
       <button type="button" class="admin-btn" onclick="document.getElementById('careerReport').classList.add('hidden')">닫기</button>
     </div>
-    <p class="gallery-note">집계 기간과 입학 기수를 선택한 뒤 보고서를 미리 보거나 CSV 파일로 내려받을 수 있습니다.</p>
+    <p class="gallery-note">집계 기간과 전시 연도를 선택한 뒤 보고서를 미리 보거나 CSV 파일로 내려받을 수 있습니다.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px">
       <label>시작일 <input type="date" id="reportStart" value="2026-03-01"></label>
       <label>종료일 <input type="date" id="reportEnd" value="${new Date().toISOString().slice(0, 10)}"></label>
       <label>학기 <select id="reportSemester"><option value="all">전체 학기</option><option value="1">1학기</option><option value="2">2학기</option></select></label>
-      <label>입학 기수 <select id="reportYear"><option value="all">전체 기수</option>${Array.from({ length: 11 }, (_, i) => `<option value="${2026 + i}">${2026 + i}년</option>`).join('')}</select></label>
+      <label>전시 연도 <select id="reportYear"><option value="all">전체 기수</option>${Array.from({ length: 11 }, (_, i) => `<option value="${2026 + i}">${2026 + i}년</option>`).join('')}</select></label>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
       <button class="admin-btn approve" onclick="generateCareerReport()">보고서 미리보기</button>
@@ -955,7 +1084,7 @@ function buildCareerReportHtml(rows) {
   });
   return `<h4>집계 결과 · 승인된 꿈 카드 ${rows.length}장</h4>` + (Object.entries(cohort).sort((a, b) => a[0] - b[0]).map(([y, v]) => `
     <section style="padding:10px 0;border-top:1px solid #ddd">
-      <b>${y}년 입학 기수</b>
+      <b>${y}년 전시 연도</b>
       <p>참여 학생 ${v.participantsSet?.size || 0}명 · 승인 카드 ${v.cards}장 · 좋아요 ${v.likes}개 · 응원 댓글 ${v.comments}개</p>
       <p>관심 직업 TOP 5: ${Object.entries(v.jobs).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([j, n]) => `${escapeDreamText(j)}(${n})`).join(', ')}</p>
     </section>`).join('') || '<p>선택한 조건에 해당하는 승인 카드가 없습니다.</p>');

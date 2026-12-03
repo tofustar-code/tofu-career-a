@@ -165,6 +165,19 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
   .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dream-card-body{padding:10px}
 }
+
+.gallery-explore{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:4px 0 18px}
+.gallery-main-tabs{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.gallery-main-tabs .gallery-tab{background:transparent;color:#657080;border-radius:0;padding:10px 2px;border-bottom:3px solid transparent;box-shadow:none;font-size:15px}
+.gallery-main-tabs .gallery-tab.active{background:transparent;color:#183b52;border-color:#183b52;box-shadow:none}
+.gallery-search{width:min(320px,100%);padding:13px 16px;border:1px solid #dce1e6;border-radius:12px;background:#f9fafb;color:#344054;outline:none}
+.gallery-search:focus{border-color:#3286c8;box-shadow:0 0 0 3px rgba(50,134,200,.14)}
+.explore-filter{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0 16px}
+.explore-filter-label{font-size:13px;color:#737d89;margin-right:2px}
+.filter-chip{min-width:64px;padding:11px 17px;border:1px solid #dfe3e7;border-radius:10px;background:#fff;color:#5d6875;font-weight:700;font-size:13px}
+.filter-chip.active{background:#1d4057;color:#fff;border-color:#1d4057}
+@media(max-width:640px){.gallery-explore{align-items:stretch}.gallery-search{width:100%}.gallery-main-tabs{gap:16px}.filter-chip{min-width:52px;padding:10px 13px}}
+
 </style>
 </head>
 <body>
@@ -191,17 +204,43 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
     <button type="button" class="secondary" style="padding:6px 12px;font-size:12px" onclick="document.getElementById('submittedBanner').classList.add('hidden')">닫기</button>
   </div>
 
-  <!-- 상단 주요 탭 및 교사/전시회 버튼 -->
-  <div class="toolbar-row">
-    <div class="gallery-controls">
-      <button class="gallery-tab active" data-tab="year" onclick="setGalleryTab('year')">🎓 기수별 꿈 아카이브</button>
+  <div class="gallery-explore">
+    <div class="gallery-main-tabs">
+      <button class="gallery-tab active" data-tab="year" onclick="setGalleryTab('year')">반별 작품관</button>
+      <button class="gallery-tab" data-tab="career" onclick="setGalleryTab('career')">진로 테마관</button>
       <button class="gallery-tab" data-tab="likes" onclick="setGalleryTab('likes')">💗 인기있는 꿈 카드</button>
-      <button class="gallery-tab" data-tab="comments" onclick="setGalleryTab('comments')">💬 응원많은 꿈 카드</button>
+      <button class="gallery-tab" data-tab="comments" onclick="setGalleryTab('comments')">💬 응원 많은 꿈 카드</button>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn secondary" style="padding:10px 16px;font-size:13px" onclick="showDreamExhibition()">🏆 학기 말 꿈 카드 전시회</button>
-      <button type="button" class="btn secondary" style="padding:10px 16px;font-size:13px" onclick="toggleTeacherLoginBox()">🔐 교사 관리</button>
-    </div>
+    <input id="gallerySearch" class="gallery-search" type="search" placeholder="⌕  학생 별명 또는 꿈 검색" oninput="renderDreamGallery()">
+  </div>
+  <div id="classFilter" class="explore-filter">
+    <span class="explore-filter-label">반별 작품관</span>
+    <button class="filter-chip active" data-class="all" onclick="setClassFilter('all')">전체</button>
+    <button class="filter-chip" data-class="1" onclick="setClassFilter(1)">1반</button>
+    <button class="filter-chip" data-class="2" onclick="setClassFilter(2)">2반</button>
+    <button class="filter-chip" data-class="3" onclick="setClassFilter(3)">3반</button>
+    <button class="filter-chip" data-class="4" onclick="setClassFilter(4)">4반</button>
+    <button class="filter-chip" data-class="5" onclick="setClassFilter(5)">5반</button>
+    <button class="filter-chip" data-class="6" onclick="setClassFilter(6)">6반</button>
+  </div>
+  <div id="careerFilter" class="explore-filter hidden">
+    <span class="explore-filter-label">진로 분야</span>
+    <button class="filter-chip active" data-career="all" onclick="setCareerFilter('all')">모든 진로분야</button>
+    <button class="filter-chip" data-career="인문·사회" onclick="setCareerFilter('인문·사회')">인문·사회</button>
+    <button class="filter-chip" data-career="경영·경제" onclick="setCareerFilter('경영·경제')">경영·경제</button>
+    <button class="filter-chip" data-career="교육·연구" onclick="setCareerFilter('교육·연구')">교육·연구</button>
+    <button class="filter-chip" data-career="보건·의료" onclick="setCareerFilter('보건·의료')">보건·의료</button>
+    <button class="filter-chip" data-career="공학·기술" onclick="setCareerFilter('공학·기술')">공학·기술</button>
+    <button class="filter-chip" data-career="IT·정보" onclick="setCareerFilter('IT·정보')">IT·정보</button>
+    <button class="filter-chip" data-career="예술·디자인" onclick="setCareerFilter('예술·디자인')">예술·디자인</button>
+    <button class="filter-chip" data-career="문화·미디어" onclick="setCareerFilter('문화·미디어')">문화·미디어</button>
+    <button class="filter-chip" data-career="자연·환경" onclick="setCareerFilter('자연·환경')">자연·환경</button>
+    <button class="filter-chip" data-career="서비스·스포츠" onclick="setCareerFilter('서비스·스포츠')">서비스·스포츠</button>
+    <button class="filter-chip" data-career="기타" onclick="setCareerFilter('기타')">기타</button>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+    <button type="button" class="btn secondary" style="padding:9px 14px;font-size:12px" onclick="showDreamExhibition()">🏆 학기 말 꿈 카드 전시회</button>
+    <button type="button" class="btn secondary" style="padding:9px 14px;font-size:12px" onclick="toggleTeacherLoginBox()">🔐 교사 관리</button>
   </div>
 
   <!-- 교사 로그인 및 관리 패널 -->
@@ -222,31 +261,11 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
   <!-- 학기 말 전시회 패널 -->
   <div id="exhibitionPanel" class="archive-panel hidden"></div>
 
-  <!-- 연도 필터 및 아카이브 버튼 -->
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-    <div id="yearFilter" style="display:flex;align-items:center;gap:8px">
-      <label for="galleryYear" style="font-weight:800;font-size:14px">전시 입학연도</label>
-      <select id="galleryYear" onchange="renderDreamGallery()" style="padding:9px 14px;border:1.5px solid #edd6e0;border-radius:12px;background:#fff;font-weight:700">
-        <option value="2026">2026년 입학</option>
-        <option value="2027">2027년 입학</option>
-        <option value="2028">2028년 입학</option>
-        <option value="2029">2029년 입학</option>
-        <option value="2030">2030년 입학</option>
-        <option value="2031">2031년 입학</option>
-        <option value="2032">2032년 입학</option>
-        <option value="2033">2033년 입학</option>
-        <option value="2034">2034년 입학</option>
-        <option value="2035">2035년 입학</option>
-        <option value="2036">2036년 입학</option>
-      </select>
-    </div>
-
-    <div class="sub-tools">
-      <button type="button" class="btn secondary" onclick="toggleSection('myDreamArchive', renderMyDreamArchive)">📁 나의 꿈 카드 보관함</button>
-      <button type="button" class="btn secondary" onclick="toggleSection('cohortStats', renderCohortStats)">📊 졸업 기수별 진로 통계</button>
-      <button type="button" class="btn secondary" onclick="toggleSection('alumniArchive', renderAlumniDreamArchive)">🎓 졸업생 꿈 기록관</button>
-      <button type="button" class="btn secondary" onclick="openCareerReport()">📑 진로교육 통계 보고서</button>
-    </div>
+  <div class="sub-tools">
+    <button type="button" class="btn secondary" onclick="toggleSection('myDreamArchive', renderMyDreamArchive)">📁 나의 꿈 카드 보관함</button>
+    <button type="button" class="btn secondary" onclick="toggleSection('cohortStats', renderCohortStats)">📊 졸업 기수별 진로 통계</button>
+    <button type="button" class="btn secondary" onclick="toggleSection('alumniArchive', renderAlumniDreamArchive)">🎓 졸업생 꿈 기록관</button>
+    <button type="button" class="btn secondary" onclick="openCareerReport()">📑 진로교육 통계 보고서</button>
   </div>
 
   <div id="galleryStatus" class="status-bar" role="status">전시관 데이터를 불러오는 중입니다...</div>
@@ -277,6 +296,9 @@ let supabaseClient = null;
 let teacherClient = null;
 let cloudUser = null;
 let galleryTab = 'year';
+let selectedClass = 'all';
+let selectedCareer = 'all';
+let publicClassMap = {};
 let dreamGallery = [];
 let activeExhibition = null;
 let dreamCareerUpdates = [];
@@ -441,9 +463,37 @@ async function initDreamCloud() {
 
 function setGalleryTab(tab) {
   galleryTab = tab;
-  document.querySelectorAll('.gallery-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  document.getElementById('yearFilter').style.display = tab === 'year' ? 'flex' : 'none';
+  document.querySelectorAll('.gallery-main-tabs .gallery-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('classFilter')?.classList.toggle('hidden', tab !== 'year');
+  document.getElementById('careerFilter')?.classList.toggle('hidden', tab !== 'career');
   renderDreamGallery();
+}
+function setClassFilter(value) {
+  selectedClass = String(value);
+  document.querySelectorAll('[data-class]').forEach(b => b.classList.toggle('active', b.dataset.class === selectedClass));
+  renderDreamGallery();
+}
+function setCareerFilter(value) {
+  selectedCareer = value;
+  document.querySelectorAll('[data-career]').forEach(b => b.classList.toggle('active', b.dataset.career === value));
+  renderDreamGallery();
+}
+function classifyDreamJob(job) {
+  const v = String(job || '').toLowerCase();
+  const groups = [
+    ['보건·의료', /의사|간호|약사|치과|한의|물리치료|임상병리|수의|응급구조|의료|재활|영양사/],
+    ['교육·연구', /교사|선생님|교수|강사|교육|연구원|과학자|학자|교직/],
+    ['IT·정보', /개발자|프로그래머|코딩|소프트웨어|ai|인공지능|정보보안|데이터|게임기획|게임개발|앱개발|컴퓨터/],
+    ['공학·기술', /엔지니어|기계|자동차|로봇|건축|토목|항공|우주|반도체|전기|전자|화학|설계|기술자/],
+    ['예술·디자인', /디자이너|화가|일러스트|웹툰|만화가|패션|공예|조각|미술|사진작가/],
+    ['문화·미디어', /유튜버|방송|pd|기자|아나운서|배우|가수|작곡|연주|성우|영화|영상|콘텐츠|연예/],
+    ['경영·경제', /경영|회계|세무|금융|은행|투자|경제|마케팅|사업가|창업|기업|컨설턴트/],
+    ['인문·사회', /변호사|판사|검사|경찰|외교관|공무원|사회복지|상담사|심리|번역|통역|역사|법률|정치/],
+    ['자연·환경', /환경|생태|동물|식물|수목|농업|원예|해양|기상|천문|산림|조경|생명|바이오/],
+    ['서비스·스포츠', /요리|셰프|조리|제빵|바리스타|승무원|호텔|관광|여행|운동|선수|스포츠|체육|미용|뷰티|소방/]
+  ];
+  const found = groups.find(([name, re]) => re.test(v));
+  return found ? found[0] : '기타';
 }
 
 async function loadActiveExhibition() {
@@ -489,6 +539,12 @@ async function loadCloudGallery() {
     status: x.status
   }));
 
+  try {
+    const { data: classRows, error: classError } = await supabaseClient.rpc('get_public_dream_card_class_map');
+    if (!classError) publicClassMap = Object.fromEntries((classRows || []).map(r => [r.card_id, Number(r.class_number)]));
+    else console.warn('반별 공개 분류 정보를 불러오지 못했습니다.', classError.message);
+  } catch (e) { console.warn('반별 분류 정보 조회 실패', e); }
+
   const [{ data: updates }, { data: cohorts }] = await Promise.all([
     supabaseClient.from('dream_career_updates').select('*').order('created_at', { ascending: false }),
     supabaseClient.from('dream_cohorts').select('*').order('entry_year')
@@ -505,9 +561,14 @@ function renderDreamGallery() {
   const root = document.getElementById('dreamGallery');
   if (!root) return;
   let rows = dreamGallery.filter(x => x.status === 'approved');
+  const searchTerm = (document.getElementById('gallerySearch')?.value || '').trim().toLowerCase();
+  if (searchTerm) rows = rows.filter(x => String(x.job || '').toLowerCase().includes(searchTerm) || String(x.nickname || '').toLowerCase().includes(searchTerm));
   if (galleryTab === 'year') {
-    const targetYear = Number(document.getElementById('galleryYear').value);
-    rows = rows.filter(x => x.year === targetYear).sort((a, b) => b.createdAt - a.createdAt);
+    if (selectedClass !== 'all') rows = rows.filter(x => Number(publicClassMap[x.id] ?? x.class_number) === Number(selectedClass));
+    rows.sort((a, b) => b.createdAt - a.createdAt);
+  } else if (galleryTab === 'career') {
+    if (selectedCareer !== 'all') rows = rows.filter(x => classifyDreamJob(x.job) === selectedCareer);
+    rows.sort((a, b) => b.createdAt - a.createdAt);
   } else if (galleryTab === 'likes') {
     rows.sort((a, b) => (b.likes?.length || 0) - (a.likes?.length || 0));
   } else if (galleryTab === 'comments') {

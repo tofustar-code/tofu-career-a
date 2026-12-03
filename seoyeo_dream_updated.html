@@ -339,7 +339,7 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
   color:var(--rose-dark);font-weight:800;font-size:14px;cursor:pointer;transition:.2s;
 }
 .upload-label:hover{background:#fff7f9;border-color:var(--rose)}
-.portrait-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center}
+.portrait-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center;width:100%;margin:0 auto;text-align:center}.portrait-actions>*{margin:0 auto}
 .canvas-wrap{margin:18px auto 12px;max-width:360px}
 #illustCanvas{
   width:100%;height:auto;border-radius:20px;
@@ -364,9 +364,33 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
 .gallery-note{font-size:12.5px;color:#7e829c;line-height:1.6;margin-top:12px}
 
 .footer{font-size:12px;color:#8a8ea8;text-align:center;line-height:1.7;margin-top:28px}
+@media(max-width:900px){
+  .wrap{width:100%;padding:18px 14px 52px}
+  .panel{padding:clamp(16px,3vw,24px)}
+  .job-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:720px){
-  header,.header-main,.infohead{flex-direction:column;align-items:flex-start}
+  header,.header-main,.infohead{flex-direction:column;align-items:center;text-align:center}
+  .header-main>div:last-child{text-align:center}
   .job-cards,.stat-strip,.roadmap,.infogrid{grid-template-columns:1fr}
+  .studio-box,.publish-box{padding:16px}
+  .publish-form-row{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .publish-form-row label{align-self:end;text-align:left}
+  .publish-form-row input,.publish-form-row select,.publish-form-row button{width:100%!important;min-width:0}
+  .publish-form-row #exhibitionYearLabel{grid-column:span 2}
+  .btnrow{gap:8px}
+  .btnrow .btn{flex:1 1 100%}
+  .canvas-wrap{width:min(100%,360px)}
+}
+@media(max-width:420px){
+  .wrap{padding:12px 9px 38px}
+  .panel{padding:13px;border-radius:17px}
+  .studio-box,.publish-box{padding:12px;border-radius:16px}
+  .studio-header-seoyeo{flex-direction:column}
+  .portrait-actions{flex-direction:column;gap:9px}
+  .portrait-actions .upload-label,.portrait-actions button{width:min(100%,280px);justify-content:center}
+  .publish-form-row{grid-template-columns:1fr}
+  .publish-form-row #exhibitionYearLabel{grid-column:auto}
 }
 </style>
 </head>
@@ -465,7 +489,7 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
   </div>
 
   <div class="field">
-    <label for="studentName">나의 별명 (실명 대신 공개해도 괜찮은 두 글자를 입력해요)</label>
+    <label for="studentName">전시 이름 (두 글자 · 실명 대신 사용할 이름)</label>
     <div class="add-row" style="align-items:stretch">
       <input id="studentName" type="text" maxlength="2" placeholder="예: 별이, 두부 (실명은 입력하지 않아요)" autocomplete="off" oninput="updateDisplayName()">
     </div>
@@ -474,8 +498,8 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
       <input id="studentAdjective" type="text" maxlength="12" placeholder="긍정적인 형용사" autocomplete="off" oninput="updateDisplayName()">
       <button type="button" class="add-btn" onclick="generateAdjective()">🎲 형용사 바꾸기</button>
     </div>
-    <div id="nicknameStatus" class="gallery-note" role="status">실명 대신 별명을 사용해 주세요. 긍정적인 형용사는 자동으로 붙으며 직접 바꿀 수 있어요.</div>
-    <div class="gallery-note">두 글자라도 실제 이름이면 개인을 알아볼 단서가 될 수 있어요. 카드에 표시할 별명은 실명과 무관한 별칭으로 입력해 주세요. 이름이나 사진을 공개하고 싶지 않다면 전시관에 신청하지 않고 카드 이미지만 내려받을 수 있어요.</div>
+    <div id="nicknameStatus" class="gallery-note" role="status">실명 대신 공개할 두 글자 이름을 사용해 주세요. 긍정적인 형용사는 자동으로 붙으며 직접 바꿀 수 있어요.</div>
+    <div class="gallery-note">두 글자라도 실제 이름이면 개인을 알아볼 단서가 될 수 있어요. 카드에 표시할 공개 이름은 실명과 무관한 별칭으로 입력해 주세요. 이름이나 사진을 공개하고 싶지 않다면 전시관에 신청하지 않고 카드 이미지만 내려받을 수 있어요.</div>
   </div>
 
   <div class="field">
@@ -571,15 +595,14 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
       <img src="서여진_2.png" alt="서여진" onerror="this.src='서여진.png'">
       <h3>🎨 나만의 직업 일러스트 카드 만들기</h3>
     </div>
-    <p>내 사진 또는 서여진 캐릭터를 선택할 수 있어요. 아무것도 선택하지 않으면 얼굴 영역은 비워 둡니다.</p>
+    <p>내 사진 또는 서여진 캐릭터를 선택해 나만의 직업 일러스트 카드를 꾸며 보세요.</p>
     <div class="portrait-actions">
       <label class="upload-label">📸 내 사진 업로드하기
         <input type="file" id="photoUpload" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
       </label>
       <button type="button" class="btn secondary" onclick="chooseSeoyeojinCharacter()">🌷 서여진 캐릭터</button>
-      <button type="button" class="btn secondary" onclick="clearPortraitSelection()">얼굴 비우기</button>
     </div>
-    <div id="portraitStatus" class="gallery-note">사진이나 캐릭터를 선택하지 않았어요. 카드에는 빈 얼굴 영역이 표시됩니다.</div>
+    <div id="portraitStatus" class="gallery-note">사진 또는 서여진 캐릭터를 선택해 주세요.</div>
     <div class="canvas-wrap">
       <canvas id="illustCanvas" width="720" height="900"></canvas>
     </div>
@@ -591,7 +614,7 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
     <!-- 서여 꿈 전시관 전시 신청 박스 -->
     <div class="publish-box">
       <h3>🏛️ 서여 꿈 전시관에 전시하기</h3>
-      <p>전시 신청 후 교사가 승인하면 <b>서여 꿈 전시관</b>에 공개돼요.<br>연락처 등 민감한 개인정보는 입력하지 마세요. 이름 공개를 원하지 않으면 이름 대신 별명으로 입력하세요.</p>
+      <p>전시 신청 후 교사가 승인하면 <b>서여 꿈 전시관</b>에 공개돼요.<br>이름 두 글자와 카드 이미지가 공개되며, 연락처 등 민감한 개인정보는 입력하지 마세요.</p>
       <div class="publish-form-row">
         <label style="font-weight:800">전시 연도</label>
         <strong id="exhibitionYearLabel" style="padding:11px 16px;border-radius:12px;background:#fff7f9;color:var(--rose-dark)"></strong>
@@ -605,10 +628,10 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
         <input id="studentRealName" type="text" maxlength="10" autocomplete="off" placeholder="실제 이름" style="width:125px;padding:11px 12px;border:1.5px solid #edd6e0;border-radius:12px">
         <button id="publishBtn" type="button" class="btn primary" style="padding:11px 22px" onclick="publishDreamCard()">✨ 갤러리에 전시하기</button>
       </div>
-      <div class="gallery-note">학년·반·번호·실제 이름은 진로교사가 신청 내용을 확인하고, 해당 학급 담임교사가 별도 초대 링크로 학생을 확인하기 위한 정보입니다. 이 정보는 공개 전시관에 표시되지 않으며, 공개 카드 데이터와 분리해 보호합니다. 전시관 공개를 원하지 않으면 신청하지 않고 이미지(PNG) 또는 PDF만 내려받으세요.</div>
+      <div class="gallery-note">이름과 카드 이미지가 전시됩니다. 공개를 원하지 않을 경우 꿈 카드만 다운로드하세요. 꿈 전시관에 공개할 경우 아래 사항에 동의해 주세요. 학년·반·번호·실제 이름은 진로교사와 해당 학급 담임교사만 확인할 수 있으며, 공개 전시관에는 입력한 두 글자 이름만 표시됩니다.</div>
       <label style="display:flex;gap:8px;align-items:flex-start;justify-content:center;margin:14px auto 4px;max-width:680px;font-size:13px;line-height:1.6;text-align:left;cursor:pointer">
         <input type="checkbox" id="privacyConsent" style="margin-top:4px">
-        <span>전시 카드 공개에 동의합니다. 학년·반·번호·실제 이름은 진로교사와 해당 학급 담임교사만 확인할 수 있고, 공개 전시관에는 별명과 꿈 카드만 표시되는 것을 확인했습니다.</span>
+        <span>안내를 읽었습니다. 연락처 등 민감한 개인정보를 입력하지 않았으며, 이름 두 글자와 카드 이미지가 공개되는 것에 동의합니다. 학년·반·번호·실제 이름은 진로교사와 해당 학급 담임교사만 확인할 수 있음을 확인했습니다.</span>
       </label>
       <div id="photoConsentWrap" class="hidden" style="margin:10px auto 4px;max-width:680px;padding:12px;border:1.5px solid #f0c5d4;border-radius:12px;background:#fff7fa">
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.6;cursor:pointer">
@@ -1041,7 +1064,7 @@ async function publishDreamCard() {
   }
   if (!consent?.checked) return alert('전시 카드 공개 동의를 선택해 주세요.');
   const studentName = document.getElementById('studentName').value.trim();
-  if (studentName.length !== 2) return alert('활동 1에서 실명 대신 사용할 별명 두 글자를 입력해 주세요.');
+  if (studentName.length !== 2) return alert('활동 1에서 실명 대신 공개할 두 글자 이름을 입력해 주세요.');
   const nickname = getDisplayName().slice(0, 30);
   const grade = Number(document.getElementById('studentGrade').value);
   const classNumber = Number(document.getElementById('studentClass').value);
@@ -1215,7 +1238,7 @@ function updateDisplayName() {
   const name = nameInput.value.trim();
   const adjectiveInput = document.getElementById('studentAdjective');
   if (name && !adjectiveInput.value.trim()) adjectiveInput.value = POSITIVE_ADJECTIVES[Math.floor(Math.random() * POSITIVE_ADJECTIVES.length)];
-  if (status) status.textContent = name ? `꿈 카드에는 “${getDisplayName()}”으로 표시됩니다.` : '실명 대신 사용할 별명 두 글자를 입력해 주세요.';
+  if (status) status.textContent = name ? `꿈 카드에는 “${getDisplayName()}”으로 표시됩니다.` : '실명 대신 공개할 두 글자 이름을 입력해 주세요.';
   if (selectedJob && document.getElementById('illustCanvas')?.style.display !== 'none') drawIllustCard(selectedPortrait());
 }
 function selectedPortrait() { return portraitMode === 'photo' || portraitMode === 'character' ? uploadedPhotoImg : null; }
@@ -1223,7 +1246,7 @@ function selectedPortrait() { return portraitMode === 'photo' || portraitMode ==
 function goStep2() {
   const nickname = document.getElementById('studentName').value.trim();
   if (nickname.length !== 2) {
-    alert('실명 대신 사용할 별명 두 글자를 입력해 주세요.');
+    alert('실명 대신 공개할 두 글자 이름을 입력해 주세요.');
     document.getElementById('studentName').focus();
     return;
   }

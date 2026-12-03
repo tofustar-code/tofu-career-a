@@ -200,7 +200,7 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
 
 <section class="panel" id="publicGalleryPanel">
   <div id="submittedBanner" class="notice-banner hidden">
-    <span>🎉 꿈 카드 전시 신청이 접수되었습니다! 교사 승인 후 아래 전시관에 공개되며, [나의 꿈 카드 보관함]에서 내 카드를 바로 확인할 수 있어요.</span>
+    <span>🎉 꿈 카드 전시 신청이 접수되었습니다! 교사 승인 후 아래 전시관에 공개되며, 교사 승인 후 전시관에서 내 작품을 확인할 수 있어요.</span>
     <button type="button" class="secondary" style="padding:6px 12px;font-size:12px" onclick="document.getElementById('submittedBanner').classList.add('hidden')">닫기</button>
   </div>
 
@@ -211,7 +211,6 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
       <button class="gallery-tab" data-tab="likes" onclick="setGalleryTab('likes')">💗 인기있는 꿈 카드</button>
       <button class="gallery-tab" data-tab="comments" onclick="setGalleryTab('comments')">💬 응원 많은 꿈 카드</button>
     </div>
-    <input id="gallerySearch" class="gallery-search" type="search" placeholder="⌕  학생 별명 또는 꿈 검색" oninput="renderDreamGallery()">
   </div>
   <div id="classFilter" class="explore-filter">
     <span class="explore-filter-label">반별 작품관</span>
@@ -249,7 +248,7 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
       <strong>🔐 교사 승인 및 전시관 관리</strong>
       <button type="button" class="admin-btn" onclick="document.getElementById('teacherLoginBox').classList.add('hidden')">닫기</button>
     </div>
-    <p class="gallery-note" style="margin:6px 0">교사 계정(이메일·비밀번호)으로 로그인하면 전시 신청 승인/반려, 신고 관리, 기수 보존, 통계 보고서를 이용할 수 있습니다.</p>
+    <p class="gallery-note" style="margin:6px 0">교사 계정(이메일·비밀번호)으로 로그인하면 전시 신청 승인/반려, 신고 관리, 학급별 초대 링크 및 통계 메뉴를 이용할 수 있습니다.</p>
     <div id="teacherAuthForm" class="teacher-login-form">
       <input type="email" id="teacherEmail" placeholder="교사 계정 이메일">
       <input type="password" id="teacherPassword" placeholder="비밀번호" onkeydown="if(event.key==='Enter') submitTeacherLogin()">
@@ -261,19 +260,8 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
   <!-- 학기 말 전시회 패널 -->
   <div id="exhibitionPanel" class="archive-panel hidden"></div>
 
-  <div class="sub-tools">
-    <button type="button" class="btn secondary" onclick="toggleSection('myDreamArchive', renderMyDreamArchive)">📁 나의 꿈 카드 보관함</button>
-    <button type="button" class="btn secondary" onclick="toggleSection('cohortStats', renderCohortStats)">📊 졸업 기수별 진로 통계</button>
-    <button type="button" class="btn secondary" onclick="toggleSection('alumniArchive', renderAlumniDreamArchive)">🎓 졸업생 꿈 기록관</button>
-    <button type="button" class="btn secondary" onclick="openCareerReport()">📑 진로교육 통계 보고서</button>
-  </div>
-
   <div id="galleryStatus" class="status-bar" role="status">전시관 데이터를 불러오는 중입니다...</div>
 
-  <div id="myDreamArchive" class="archive-panel hidden"></div>
-  <div id="cohortStats" class="archive-panel hidden"></div>
-  <div id="alumniArchive" class="archive-panel hidden"></div>
-  <div id="careerReport" class="archive-panel hidden"></div>
 
   <!-- 전시 카드 그리드 -->
   <div id="dreamGallery" class="gallery-grid"></div>
@@ -433,7 +421,6 @@ async function initDreamCloud() {
   if (!CLOUD_MODE || !window.supabase) {
     setGalleryStatus('시범 모드: 데이터는 현재 브라우저에만 저장됩니다.');
     renderDreamGallery();
-    renderMyDreamArchive();
     return;
   }
   try {
@@ -451,10 +438,6 @@ async function initDreamCloud() {
     await loadCloudGallery();
     await loadActiveExhibition();
     setGalleryStatus('공동 갤러리 연결됨 · 교사 승인 카드만 공개됩니다.');
-    if (params.get('submitted') === '1') {
-      document.getElementById('myDreamArchive').classList.remove('hidden');
-      renderMyDreamArchive();
-    }
   } catch (e) {
     setGalleryStatus('공동 갤러리 연결 오류: ' + e.message + ' · 설정과 SQL 실행 여부를 확인해 주세요.', true);
     renderDreamGallery();
@@ -553,16 +536,12 @@ async function loadCloudGallery() {
   dreamCohorts = cohorts || [];
 
   renderDreamGallery();
-  if (!document.getElementById('myDreamArchive').classList.contains('hidden')) renderMyDreamArchive();
-  if (!document.getElementById('cohortStats').classList.contains('hidden')) renderCohortStats();
 }
 
 function renderDreamGallery() {
   const root = document.getElementById('dreamGallery');
   if (!root) return;
   let rows = dreamGallery.filter(x => x.status === 'approved');
-  const searchTerm = (document.getElementById('gallerySearch')?.value || '').trim().toLowerCase();
-  if (searchTerm) rows = rows.filter(x => String(x.job || '').toLowerCase().includes(searchTerm) || String(x.nickname || '').toLowerCase().includes(searchTerm));
   if (galleryTab === 'year') {
     if (selectedClass !== 'all') rows = rows.filter(x => Number(publicClassMap[x.id] ?? x.class_number) === Number(selectedClass));
     rows.sort((a, b) => b.createdAt - a.createdAt);
@@ -738,6 +717,20 @@ async function submitTeacherLogin() {
   await renderTeacherPanel();
 }
 
+function toggleTeacherStatsSection(id, renderFn) {
+  if (!teacherClient) return alert('진로교사 로그인이 필요합니다.');
+  const box = document.getElementById(id);
+  if (!box) return;
+  const willOpen = box.classList.contains('hidden');
+  ['cohortStats','alumniArchive','careerReport'].forEach(otherId => {
+    const other = document.getElementById(otherId);
+    if (other && otherId !== id) other.classList.add('hidden');
+  });
+  box.classList.toggle('hidden', !willOpen);
+  if (willOpen && typeof renderFn === 'function') renderFn();
+  if (willOpen) box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
 async function renderTeacherPanel() {
   const panel = document.getElementById('teacherPanel');
   panel.classList.remove('hidden');
@@ -840,14 +833,9 @@ async function renderTeacherPanel() {
 
     <h4>🚩 신고 내역</h4>${reportHtml}
     <h4>🙈 숨김 처리된 댓글</h4>${hiddenCommentsHtml}
-    <h4>📊 기수별 승인 통계</h4>${statsHtml}
-
     <h4>🎓 졸업생 꿈 기록관 관리</h4>
     <p class="gallery-note">졸업한 기수에 체크하면 해당 기수의 승인 꿈 카드와 진로 변화 기록을 기록관에 보존합니다.</p>
     <div>${cohortAdminHtml}</div>
-
-    <h4>📑 학교 진로교육 통계 보고서</h4>
-    <button class="admin-btn" onclick="openCareerReport(true)">기간·기수별 보고서 열기</button>
 
     <h4>🗓️ 학기별 전시회 설정</h4>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
@@ -858,6 +846,18 @@ async function renderTeacherPanel() {
       <button class="admin-btn approve" onclick="saveDreamExhibition()">저장·활성화</button>
     </div>
     <p class="gallery-note">${(exs || []).map(e => `${escapeDreamText(e.title)} · ${new Date(e.starts_at).toLocaleString('ko-KR')} ~ ${new Date(e.ends_at).toLocaleString('ko-KR')} · 투표마감 ${new Date(e.vote_ends_at).toLocaleString('ko-KR')} ${e.is_active ? '(진행중)' : ''}`).join('<br>')}</p>
+
+    <hr style="border:0;border-top:1px solid #eadde3;margin:22px 0">
+    <h3 style="margin:0 0 10px">📊 통계 메뉴</h3>
+    <p class="gallery-note">아래 통계와 기록관은 진로교사 로그인 후 이 관리 화면에서만 확인할 수 있습니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px">
+      <button class="admin-btn" onclick="toggleTeacherStatsSection('cohortStats',renderCohortStats)">📊 졸업 기수별 진로 통계</button>
+      <button class="admin-btn" onclick="toggleTeacherStatsSection('alumniArchive',renderAlumniDreamArchive)">🎓 졸업생 꿈 기록관</button>
+      <button class="admin-btn" onclick="openCareerReport(true)">📑 진로교육 통계보고서</button>
+    </div>
+    <div id="cohortStats" class="archive-panel hidden"></div>
+    <div id="alumniArchive" class="archive-panel hidden"></div>
+    <div id="careerReport" class="archive-panel hidden"></div>
   `;
 }
 
@@ -945,30 +945,6 @@ async function showDreamExhibition() {
   `;
 }
 
-function renderMyDreamArchive() {
-  const box = document.getElementById('myDreamArchive');
-  if (!box) return;
-  const mine = dreamGallery.filter(x => x.owner === dreamUserId).sort((a, b) => b.createdAt - a.createdAt);
-  box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h3 style="margin:0">📁 나의 꿈 카드 보관함</h3>
-      <button type="button" class="admin-btn" onclick="document.getElementById('myDreamArchive').classList.add('hidden')">닫기</button>
-    </div>
-  ` + (mine.length ? mine.map(x => `
-    <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #eee">
-      <img src="${x.image}" style="width:64px;height:80px;object-fit:cover;border-radius:10px">
-      <div>
-        <b>${escapeDreamText(x.job)}</b><br>
-        <span style="font-size:13px;color:#696d85">${x.year || 2026}년 입학 · ${new Date(x.createdAt).toLocaleDateString('ko-KR')}</span><br>
-        <span class="admin-badge" style="margin:4px 0">${({ pending: '⏳ 승인 대기', approved: '✨ 전시 중', rejected: '❌ 반려', hidden: '🚨 신고로 임시 숨김' })[x.status] || '상태 확인 필요'}</span><br>
-        <button class="admin-btn" onclick="addCareerChange('${x.id}')">진로 변화 기록</button>
-        <button class="admin-btn reject" onclick="deleteDreamCard('${x.id}')">삭제</button>
-      </div>
-    </div>`).join('') : '<p class="gallery-note">아직 등록한 꿈 카드가 없습니다.</p>')
-  + '<h4 style="margin-bottom:6px">📝 나의 진로 변화 기록</h4>'
-  + (dreamCareerUpdates.filter(v => v.owner_id === dreamUserId).map(v => `<p style="font-size:13px">${new Date(v.created_at).toLocaleDateString('ko-KR')} · <b>${escapeDreamText(v.career_goal)}</b> — ${escapeDreamText(v.note || '')}</p>`).join('') || '<p class="gallery-note">아직 진로 변화 기록이 없습니다.</p>');
-}
-
 function renderCohortStats() {
   const box = document.getElementById('cohortStats');
   if (!box) return;
@@ -1050,6 +1026,8 @@ function openCareerReport(fromTeacher = false) {
     return alert('학교 진로교육 통계 보고서는 먼저 [교사 관리]에서 로그인한 후 이용할 수 있습니다.');
   }
   const box = document.getElementById('careerReport');
+  if (!box) return;
+  ['cohortStats','alumniArchive'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
   box.classList.remove('hidden');
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -1137,20 +1115,6 @@ async function printCareerReport() {
   w.document.close();
 }
 
-async function deleteDreamCard(id) {
-  const x = findDream(id);
-  if (!x || x.owner !== dreamUserId || !confirm('내 꿈 카드를 삭제할까요?')) return;
-  if (cloudReady()) {
-    const { error } = await supabaseClient.from('dream_cards').delete().eq('id', id).eq('owner_id', dreamUserId);
-    if (error) alert(error.message);
-    else { await loadCloudGallery(); renderMyDreamArchive(); }
-    return;
-  }
-  dreamGallery = dreamGallery.filter(v => v.id !== id);
-  persistDreamGallery();
-  renderDreamGallery();
-  renderMyDreamArchive();
-}
 
 initDreamCloud();
 </script>

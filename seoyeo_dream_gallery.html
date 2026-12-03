@@ -345,6 +345,7 @@ let publicClassMap = {};
 let dreamGallery = [];
 let teacherInviteValid = false;
 let teacherInviteToken = null;
+let teacherInviteNickname = '';
 let teacherSpecialCounts = {};
 let activeExhibition = null;
 let dreamCareerUpdates = [];
@@ -529,12 +530,20 @@ async function initTeacherInvitePortal(token) {
     const { data, error } = await supabaseClient.rpc('validate_dream_teacher_gallery_invite', { invite_token: token });
     if (error) throw error;
     if (!data) throw new Error('초대 링크가 만료되었거나 폐기되었습니다.');
+    let enteredNickname = '';
+    while (!enteredNickname) {
+      const answer = prompt('선생님, 전시관에 표시할 교사 닉네임을 입력해 주세요.\n예: 서여쌤, 꿈지기');
+      if (answer === null) throw new Error('교사 닉네임 입력이 취소되었습니다. 초대 링크를 다시 열어 입장해 주세요.');
+      enteredNickname = answer.trim().replace(/\s+/g, ' ').slice(0, 20);
+      if (!enteredNickname) alert('닉네임을 입력해야 특별 좋아요와 응원 댓글을 사용할 수 있습니다.');
+    }
+    teacherInviteNickname = enteredNickname;
     teacherInviteValid = true;
     teacherInviteToken = token;
     const { data: likes, error: likesError } = await supabaseClient.rpc('get_dream_teacher_gallery_special_like_counts', { invite_token: token });
     if (likesError) throw likesError;
     teacherSpecialCounts = Object.fromEntries((likes || []).map(x => [x.card_id, x]));
-    setGalleryStatus('🎓 교사 초대 링크로 입장했습니다. 학생들의 꿈 카드에 특별 좋아요와 응원 댓글을 남겨 주세요.');
+    setGalleryStatus(`🎓 ${teacherInviteNickname} 선생님으로 입장했습니다. 특별 좋아요와 응원 댓글로 학생들의 꿈을 격려해 주세요.`);
     await loadCloudGallery();
   } catch (e) {
     teacherInviteValid = false;
@@ -647,7 +656,7 @@ async function loadCloudGallery() {
       .map(c => ({
         id: c.id,
         owner: c.user_id,
-        author: c.author_role || c.nickname,
+        author: c.is_teacher ? c.nickname : (c.author_role || c.nickname),
         isTeacher: !!c.is_teacher,
         text: c.body,
         createdAt: new Date(c.created_at).getTime()
@@ -704,7 +713,7 @@ function renderDreamGallery() {
         <div class="comment-list">
           ${(x.comments || []).map(c => `
             <div class="comment-item">
-              <b>${escapeDreamText(c.author)}</b>${c.isTeacher ? ' <span style="font-size:10px;color:#5c3d6e;font-weight:800">담임교사</span>' : ''} ${escapeDreamText(c.text)}
+              <b>${escapeDreamText(c.author)}</b> ${escapeDreamText(c.text)}
               <button onclick="reportDreamComment('${x.id}','${c.id}')">🚩</button>
               ${c.owner === dreamUserId ? `<button onclick="editDreamComment('${x.id}','${c.id}')">수정</button><button onclick="deleteDreamComment('${x.id}','${c.id}')">삭제</button>` : ''}
             </div>
@@ -767,11 +776,11 @@ async function addDreamComment(id) {
   const input = document.getElementById('comment_' + id);
   const x = findDream(id);
   if (!input || !x || !input.value.trim()) return;
-  const nickname = teacherInviteValid ? '초대 교사' : (prompt('응원 댓글에 표시할 별명을 입력해 주세요.', '꿈꾸는 친구') || '꿈꾸는 친구').trim().slice(0, 15);
+  const nickname = teacherInviteValid ? teacherInviteNickname : (prompt('응원 댓글에 표시할 별명을 입력해 주세요.', '꿈꾸는 친구') || '꿈꾸는 친구').trim().slice(0, 15);
   const body = input.value.trim().slice(0, 120);
   if (cloudReady()) {
     const result = teacherInviteValid
-      ? await supabaseClient.rpc('add_dream_teacher_gallery_comment', { invite_token: teacherInviteToken, target_card_id: id, comment_body: body })
+      ? await supabaseClient.rpc('add_dream_teacher_gallery_comment', { p_invite_token: teacherInviteToken, p_target_card_id: id, p_nickname: teacherInviteNickname, p_comment_body: body })
       : await supabaseClient.from('dream_comments').insert({ card_id: id, user_id: dreamUserId, nickname, body });
     const { error } = result;
     if (error) alert(error.message);

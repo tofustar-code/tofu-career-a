@@ -464,12 +464,16 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
   </div>
 
   <div class="field">
-    <label for="studentName">나의 별명 (실명은 쓰지 않아요)</label>
+    <label for="studentName">나의 이름 (성을 제외한 이름 두 글자만 입력해요)</label>
     <div class="add-row" style="align-items:stretch">
-      <input id="studentName" type="text" maxlength="15" placeholder="예: 반짝이는 민지" autocomplete="off" oninput="validateNicknameField()">
-      <button type="button" class="add-btn" onclick="generateNickname()">🎲 별명 추천</button>
+      <input id="studentName" type="text" maxlength="2" placeholder="예: 민지" autocomplete="off" oninput="updateDisplayName()">
     </div>
-    <div id="nicknameStatus" class="gallery-note" role="status">랜덤 별명을 추천받거나 직접 입력할 수 있어요. 욕설·비속어는 사용할 수 없습니다.</div>
+    <div class="add-row" style="align-items:stretch;margin-top:8px">
+      <label for="studentAdjective" style="align-self:center;font-weight:800;white-space:nowrap">나를 꾸며주는 말</label>
+      <input id="studentAdjective" type="text" maxlength="12" placeholder="긍정적인 형용사" autocomplete="off" oninput="updateDisplayName()">
+      <button type="button" class="add-btn" onclick="generateAdjective()">🎲 형용사 바꾸기</button>
+    </div>
+    <div id="nicknameStatus" class="gallery-note" role="status">긍정적인 형용사가 자동으로 붙어요. 형용사는 직접 바꿀 수 있어요.</div>
   </div>
 
   <div class="field">
@@ -565,11 +569,15 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
       <img src="서여진_2.png" alt="서여진" onerror="this.src='서여진.png'">
       <h3>🎨 나만의 직업 일러스트 카드 만들기</h3>
     </div>
-    <p>내 사진을 올리면 내 사진으로, 사진이 없으면 서여진 캐릭터로 맞춤 직업 일러스트 카드를 완성해요.</p>
-    <label class="upload-label">
-      📸 내 사진 업로드하기
-      <input type="file" id="photoUpload" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
-    </label>
+    <p>내 사진 또는 서여진 캐릭터를 선택할 수 있어요. 아무것도 선택하지 않으면 얼굴 영역은 비워 둡니다.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <label class="upload-label">📸 내 사진 업로드하기
+        <input type="file" id="photoUpload" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
+      </label>
+      <button type="button" class="btn secondary" onclick="chooseSeoyeojinCharacter()">🌷 서여진 캐릭터</button>
+      <button type="button" class="btn secondary" onclick="clearPortraitSelection()">얼굴 비우기</button>
+    </div>
+    <div id="portraitStatus" class="gallery-note">사진이나 캐릭터를 선택하지 않았어요. 카드에는 빈 얼굴 영역이 표시됩니다.</div>
     <div class="canvas-wrap">
       <canvas id="illustCanvas" width="720" height="900"></canvas>
     </div>
@@ -944,6 +952,7 @@ let currentVerbFilter = 'all';
 let currentRecommendedJobs = [];
 let selectedJob = null;
 let uploadedPhotoImg = null;
+let portraitMode = 'blank';
 const DEFAULT_PHOTO_CANDIDATES = ["서여진_2.png", "서여진.png"];
 const FALLBACK_SVG_SRC = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff2f6"/><stop offset="100%" stop-color="#f8f0fc"/></linearGradient></defs><rect width="360" height="360" fill="url(#g)"/><circle cx="180" cy="145" r="68" fill="#fff"/><text x="180" y="168" font-size="82" text-anchor="middle">🌸</text><text x="180" y="260" font-size="24" font-weight="bold" fill="#b83d65" text-anchor="middle">서여진 캐릭터</text></svg>`);
 
@@ -1020,9 +1029,9 @@ async function publishDreamCard() {
   if (!consent?.checked) {
     return alert('개인정보 및 사진 공개 안내를 읽고 동의 체크박스를 선택해 주세요.');
   }
-  const nickname = document.getElementById('studentName').value.trim().slice(0, 15);
-  if (!nickname) return alert('활동 1에서 별명을 입력하거나 랜덤 추천을 받아 주세요.');
-  if (!isNicknameAllowed(nickname)) return alert('욕설·비속어 또는 부적절한 표현은 별명으로 사용할 수 없습니다.');
+  const studentName = document.getElementById('studentName').value.trim();
+  if (studentName.length !== 2) return alert('활동 1에서 성을 제외한 이름 두 글자를 입력해 주세요.');
+  const nickname = getDisplayName().slice(0, 30);
   const grade = Number(document.getElementById('studentGrade').value);
   const classNumber = Number(document.getElementById('studentClass').value);
   if (![1,2,3].includes(grade) || !Number.isInteger(classNumber) || classNumber < 1 || classNumber > 12) {
@@ -1194,42 +1203,34 @@ function showStep(n) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// 별명 생성 및 부적절한 표현 차단(브라우저 입력 검증)
-const NICK_ADJECTIVES = ['반짝이는','용감한','호기심 많은','상상력 가득한','다정한','씩씩한','빛나는','꿈꾸는','재치 있는','푸른'];
-const NICK_NOUNS = ['고래','민들레','별사탕','탐험가','수달','토끼','펭귄','혜성','구름','나비','두부','햇살'];
-const NICK_BLOCKLIST = ['시발','씨발','ㅅㅂ','병신','븅신','개새끼','새끼','좆','ㅈㄹ','지랄','염병','미친놈','미친년','닥쳐','꺼져','느금마','애미','창녀','걸레','섹스','보지','자지','강간','자살','죽어','한남충','한녀충'];
-function normalizeNickname(value) {
-  // 한글 완성형뿐 아니라 자음·모음 단독 입력도 보존해야 ㅅㅂ·ㅈㄹ 금칙어가 빈 문자열로 바뀌지 않습니다.
-  return String(value || '').toLowerCase().replace(/[^가-힣ㄱ-ㅎㅏ-ㅣa-z0-9]/g, '');
+// 이름 + 긍정 형용사 표시
+const POSITIVE_ADJECTIVES = ['반짝이는','씩씩한','다정한','빛나는','호기심 많은','창의적인','따뜻한','용감한','지혜로운','즐거운','멋진','상상력 가득한'];
+function generateAdjective() {
+  const input = document.getElementById('studentAdjective');
+  input.value = POSITIVE_ADJECTIVES[Math.floor(Math.random() * POSITIVE_ADJECTIVES.length)];
+  updateDisplayName();
 }
-function isNicknameAllowed(value) {
-  const normalized = normalizeNickname(value);
-  return normalized.length > 0 && !NICK_BLOCKLIST.some(word => normalized.includes(normalizeNickname(word)));
+function getDisplayName() {
+  const name = (document.getElementById('studentName')?.value || '').trim().slice(0, 2);
+  const adjective = (document.getElementById('studentAdjective')?.value || '').trim();
+  return name ? `${adjective || '멋진'} ${name}` : '';
 }
-function validateNicknameField() {
-  const input = document.getElementById('studentName');
+function updateDisplayName() {
+  const nameInput = document.getElementById('studentName');
+  nameInput.value = nameInput.value.replace(/\s/g, '').slice(0, 2);
   const status = document.getElementById('nicknameStatus');
-  const value = input.value.trim();
-  if (!value) { status.textContent = '랜덤 별명을 추천받거나 직접 입력할 수 있어요. 욕설·비속어는 사용할 수 없습니다.'; status.style.color = ''; return; }
-  const ok = isNicknameAllowed(value);
-  status.textContent = ok ? '좋아요! 사용할 수 있는 별명입니다.' : '사용할 수 없는 표현이 포함되어 있어요. 다른 별명을 입력해 주세요.';
-  status.style.color = ok ? '#25845b' : '#b82948';
+  const name = nameInput.value.trim();
+  const adjectiveInput = document.getElementById('studentAdjective');
+  if (name && !adjectiveInput.value.trim()) adjectiveInput.value = POSITIVE_ADJECTIVES[Math.floor(Math.random() * POSITIVE_ADJECTIVES.length)];
+  if (status) status.textContent = name ? `꿈 카드에는 “${getDisplayName()}”으로 표시됩니다.` : '성을 제외한 이름 두 글자를 입력해 주세요.';
+  if (selectedJob && document.getElementById('illustCanvas')?.style.display !== 'none') drawIllustCard(selectedPortrait());
 }
-function generateNickname() {
-  const pick = a => a[Math.floor(Math.random() * a.length)];
-  const input = document.getElementById('studentName');
-  input.value = pick(NICK_ADJECTIVES) + ' ' + pick(NICK_NOUNS);
-  validateNicknameField();
-}
+function selectedPortrait() { return portraitMode === 'photo' || portraitMode === 'character' ? uploadedPhotoImg : null; }
+
 function goStep2() {
   const nickname = document.getElementById('studentName').value.trim();
-  if (!nickname) {
-    alert('활동 2로 이동하기 전에 나의 별명을 입력하거나 [별명 추천]을 눌러 주세요.');
-    document.getElementById('studentName').focus();
-    return;
-  }
-  if (!isNicknameAllowed(nickname)) {
-    alert('욕설·비속어 또는 부적절한 표현은 별명으로 사용할 수 없습니다.');
+  if (nickname.length !== 2) {
+    alert('성을 제외한 이름 두 글자를 입력해 주세요.');
     document.getElementById('studentName').focus();
     return;
   }
@@ -1258,7 +1259,7 @@ function goStep4() {
     return;
   }
 
-  const name = document.getElementById('studentName').value.trim() || "멋진 탐험가";
+  const name = getDisplayName() || '멋진 친구';
   const chosenVerbObjs = selected3.map(t => VERBS.find(v => v.text === t)).filter(Boolean);
   const chosenTags = chosenVerbObjs.map(v => v.tag);
 
@@ -1320,7 +1321,7 @@ function selectJob(jobId) {
   selectedJob = JOBS_DB.find(j => j.id === jobId);
   if (!selectedJob) return;
 
-  const name = document.getElementById('studentName').value.trim() || "멋진 탐험가";
+  const name = getDisplayName() || '멋진 친구';
   const lovedJobs = myJobs.filter(j => j.loved).map(j => j.name).slice(0, 3).join(', ');
 
   document.getElementById('jobDetailView').innerHTML = `
@@ -1382,24 +1383,32 @@ function selectJob(jobId) {
   `;
 
   showStep(5);
-  if (uploadedPhotoImg) drawIllustCard(uploadedPhotoImg);
-  else loadDefaultSeoyeojin(0);
+  drawIllustCard(selectedPortrait());
 }
 
-function loadDefaultSeoyeojin(idx = 0) {
-  if (idx >= DEFAULT_PHOTO_CANDIDATES.length) {
-    const fb = new Image();
-    fb.onload = () => { uploadedPhotoImg = fb; drawIllustCard(fb); };
-    fb.src = FALLBACK_SVG_SRC;
-    return;
-  }
-  const img = new Image();
-  img.onload = () => {
-    uploadedPhotoImg = img;
-    drawIllustCard(img);
+function chooseSeoyeojinCharacter() {
+  const candidates = ['서여진_2.png', '서여진.png', '서여진(1).webp'];
+  const tryLoad = (idx) => {
+    if (idx >= candidates.length) { alert('서여진 캐릭터 이미지 파일을 찾을 수 없습니다.'); return; }
+    const img = new Image();
+    img.onload = () => {
+      uploadedPhotoImg = img;
+      portraitMode = 'character';
+      document.getElementById('portraitStatus').textContent = '서여진 캐릭터를 선택했어요.';
+      if (selectedJob) drawIllustCard(img);
+    };
+    img.onerror = () => tryLoad(idx + 1);
+    img.src = candidates[idx];
   };
-  img.onerror = () => loadDefaultSeoyeojin(idx + 1);
-  img.src = DEFAULT_PHOTO_CANDIDATES[idx];
+  tryLoad(0);
+}
+function clearPortraitSelection() {
+  uploadedPhotoImg = null;
+  portraitMode = 'blank';
+  const file = document.getElementById('photoUpload');
+  if (file) file.value = '';
+  document.getElementById('portraitStatus').textContent = '얼굴 영역을 비워 두었어요.';
+  if (selectedJob) drawIllustCard(null);
 }
 
 function handlePhotoUpload(e) {
@@ -1410,6 +1419,8 @@ function handlePhotoUpload(e) {
     const img = new Image();
     img.onload = function() {
       uploadedPhotoImg = img;
+      portraitMode = 'photo';
+      document.getElementById('portraitStatus').textContent = '내 사진을 선택했어요.';
       drawIllustCard(img);
     };
     img.src = ev.target.result;
@@ -1421,7 +1432,7 @@ function drawIllustCard(photo) {
   const canvas = document.getElementById('illustCanvas');
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
-  const name = document.getElementById('studentName').value.trim() || "서여진";
+  const name = getDisplayName() || '멋진 친구';
 
   // 서여진 로즈·블러시·라벤더 파스텔 배경
   const grad = ctx.createLinearGradient(0, 0, W, H);
@@ -1466,13 +1477,14 @@ function drawIllustCard(photo) {
   ctx.fillStyle = '#fff7f9';
   ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
-  const scale = Math.max((radius * 2) / photo.width, (radius * 2) / photo.height);
-  const drawW = photo.width * scale;
-  const drawH = photo.height * scale;
-  const dx = cx - drawW / 2;
-  const dy = cy - drawH * 0.44;
-
-  ctx.drawImage(photo, dx, dy, drawW, drawH);
+  if (photo) {
+    const scale = Math.max((radius * 2) / photo.width, (radius * 2) / photo.height);
+    const drawW = photo.width * scale;
+    const drawH = photo.height * scale;
+    const dx = cx - drawW / 2;
+    const dy = cy - drawH * 0.44;
+    ctx.drawImage(photo, dx, dy, drawW, drawH);
+  }
   ctx.restore();
 
   // 원형 테두리
@@ -1546,7 +1558,7 @@ function roundRect(ctx, x, y, w, h, r) {
 function safeDreamFilename(v){return String(v||'나의꿈').replace(/[\\/:*?"<>|]/g,'_').slice(0,40);}
 function downloadCard(){
   const canvas=document.getElementById('illustCanvas');if(!canvas||canvas.style.display==='none')return alert('먼저 카드를 생성해 주세요.');
-  const name=safeDreamFilename(document.getElementById('studentName').value.trim()||'서여진');
+  const name=safeDreamFilename(getDisplayName()||'멋진친구');
   const link=document.createElement('a');link.download=`${name}_${safeDreamFilename(selectedJob?.name)}_일러스트카드.png`;link.href=canvas.toDataURL('image/png');document.body.appendChild(link);link.click();link.remove();
 }
 function buildDreamPdf(canvas){
@@ -1557,7 +1569,7 @@ function buildDreamPdf(canvas){
 }
 function downloadCardPdf(){
   const canvas=document.getElementById('illustCanvas');if(!canvas||canvas.style.display==='none')return alert('먼저 카드를 생성해 주세요.');
-  try{const blob=buildDreamPdf(canvas),url=URL.createObjectURL(blob),link=document.createElement('a'),name=safeDreamFilename(document.getElementById('studentName').value.trim()||'서여진');link.href=url;link.download=`${name}_${safeDreamFilename(selectedJob?.name)}_일러스트카드.pdf`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}catch(e){console.error(e);alert('PDF 저장 중 오류가 발생했습니다: '+e.message);}
+  try{const blob=buildDreamPdf(canvas),url=URL.createObjectURL(blob),link=document.createElement('a'),name=safeDreamFilename(getDisplayName()||'멋진친구');link.href=url;link.download=`${name}_${safeDreamFilename(selectedJob?.name)}_일러스트카드.pdf`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}catch(e){console.error(e);alert('PDF 저장 중 오류가 발생했습니다: '+e.message);}
 }
 
 renderMyJobs();

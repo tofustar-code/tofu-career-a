@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7fa">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>서여진과 꿈 찾기 동사로 나의 적성과 직업을 찾아봐요</title>
 <style>
 :root{
@@ -361,6 +362,80 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
 #dreamPrompt:focus{outline:2px solid rgba(224,90,132,.22);border-color:var(--rose)}
 .padlet-submit{text-align:center}
 @media(max-width:640px){.choice-chip{flex:1 1 calc(50% - 9px);padding:10px 8px}.prompt-panel,.padlet-submit{padding:15px}}
+
+/* 전 기기 반응형 안정화 */
+html{width:100%;min-width:0;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{width:100%;min-width:0;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%;height:auto}
+.wrap{width:min(100%,1020px);min-width:0;margin-inline:auto;padding-left:clamp(10px,2.2vw,22px);padding-right:clamp(10px,2.2vw,22px)}
+header,.panel,.step-head,.field,.header-main,.infohead,.prompt-panel,.padlet-submit{min-width:0}
+header>* , .header-main>*{min-width:0;max-width:100%}
+h1,h2,h3,p,button,a,label,span{overflow-wrap:anywhere}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(224,90,132,.38);outline-offset:2px}
+.btn,.hall-link-btn,.add-btn,.f-tab,.verb-btn,.job-chip,.choice-chip{max-width:100%;white-space:normal;line-height:1.4}
+.btnrow,.filter-tabs,.choice-grid,.job-chips,.verb-grid{min-width:0}
+.btnrow{display:flex;flex-wrap:wrap;align-items:stretch}
+.btnrow>*{min-width:0}
+.visual-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));align-items:stretch}
+.visual-choice{width:100%;min-width:0;min-height:clamp(164px,18vw,194px);padding:clamp(8px,1.3vw,13px);gap:9px;overflow:hidden}
+.visual-choice img{width:100%;height:clamp(112px,12vw,142px);max-width:100%;object-fit:contain;object-position:center;background:linear-gradient(145deg,#fff8fb,#f7f3fc);border-radius:14px}
+.visual-choice span{font-size:clamp(12px,1.25vw,14px);word-break:keep-all}
+input[type=text],textarea,select{max-width:100%;min-width:0}
+#dreamPrompt{min-height:220px;max-height:55vh;overflow:auto;overflow-wrap:anywhere;word-break:break-word}
+.step-head>div:last-child{min-width:0}
+.job-cards,.stat-strip,.roadmap,.infogrid{min-width:0}
+@media(min-width:1200px){.wrap{max-width:1080px}.panel{padding:32px}}
+@media(max-width:900px){
+  .wrap{padding-top:16px;padding-bottom:52px}
+  header{gap:14px;padding:clamp(14px,3vw,22px)}
+  .header-main{min-width:0;flex:1 1 100%}
+  .visual-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .visual-choice{min-height:170px}
+}
+@media(max-width:640px){
+  .wrap{padding:10px 10px calc(34px + env(safe-area-inset-bottom))}
+  header{border-radius:20px;padding:14px;gap:12px}
+  .header-main{flex-direction:column;align-items:center;text-align:center;gap:10px}
+  .seoyeo-hero-box{width:78px;height:78px;border-radius:18px}
+  .hall-link-btn{width:100%;justify-content:center;text-align:center;padding:12px 14px}
+  .panel{padding:clamp(13px,4vw,19px);border-radius:19px}
+  .step-head{align-items:flex-start;padding:12px;gap:10px;border-radius:16px}
+  .step-avatar{width:46px;height:46px;border-radius:13px}
+  .step-head h2{font-size:clamp(16px,4.5vw,19px)}
+  .step-head p{font-size:13px}
+  .steps{font-size:10px;gap:3px}
+  .visual-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .visual-choice{min-height:150px;padding:8px;gap:6px;border-radius:16px}
+  .visual-choice img{height:clamp(96px,30vw,126px)}
+  .visual-choice span{font-size:12px}
+  .btnrow{gap:8px}
+  .btnrow .btn{flex:1 1 100%;width:100%;min-height:46px}
+  .prompt-panel,.padlet-submit{padding:13px;border-radius:16px}
+  #dreamPrompt{min-height:190px;font-size:13px}
+  .add-row{flex-wrap:wrap}
+  .add-row input{flex:1 1 100%;min-width:0}
+  .add-row .add-btn{min-height:44px;flex:1 1 100%}
+  .choice-chip{flex:1 1 calc(50% - 8px);min-width:0}
+}
+@media(max-width:360px){
+  .wrap{padding-left:8px;padding-right:8px}
+  .panel{padding:11px}
+  .visual-grid{gap:7px}
+  .visual-choice{min-height:138px;padding:6px}
+  .visual-choice img{height:94px}
+  .steps{font-size:9px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .wrap{padding-top:8px;padding-bottom:24px}
+  .seoyeo-hero-box{width:64px;height:64px}
+  .panel{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
@@ -1350,7 +1425,7 @@ function generateDreamPrompt() {
 [나의 진로 탐색 결과]
 - 핵심 동사 3개(한글 문자 그대로): ${verbs}
 - 선택한 미래 직업: ${jobName}
-- 캐릭터 연령과 복장: 중학교 여학생. 첨부한 「서여진 캐릭터 보드」를 교복 디자인 참고 이미지로 삼고, 차콜 재킷·흰 셔츠·빨강/초록 체크 넥타이·가슴의 빨간 문장·체크 플리츠 스커트를 반영할 것.
+- 캐릭터 연령과 복장: 중학교 여학생. 첨부한 「서여진 캐릭터 보드」를 교복 디자인 참고 이미지로 삼고, 차콜 재킷·흰 셔츠·빨강/초록 체크 넥타이·체크 플리츠 스커트의 분위기와 디자인을 반영할 것. 단, 교복 상의 왼쪽 가슴을 포함해 옷 어디에도 학교 마크, 학교 문장, 로고, 배지, 글자, 숫자, 휘장을 절대 넣지 말 것. 재킷 가슴 부분은 장식 없는 단색 차콜 원단으로 깔끔하게 표현할 것.
 
 [그림 제작 요청]
 1. 위에 적힌 얼굴형, 헤어스타일, 안경 착용 여부, 피부톤을 주인공 외모에 정확하게 반영해 주세요.
@@ -1358,7 +1433,7 @@ function generateDreamPrompt() {
 3. 핵심 동사 ${verbs}의 느낌이 표정, 자세, 주변 소품에 드러나게 해 주세요.
 4. 중학생이 좋아할 만한 귀엽고 감성적인 고품질 디지털 일러스트, 깨끗한 선, 부드러운 파스텔 색감, 따뜻한 조명으로 제작해 주세요.
 5. 인물은 카드 중앙에 전신 또는 무릎 위까지 보이게 배치하고, 배경은 복잡하지 않게 정리해 주세요.
-6. 카드에 한글 텍스트를 넣을 경우 별명 "${nickname}", 직업명 "${jobName}", 핵심 동사 "${verbs}"를 각각 읽기 쉬운 문자 형태로 정확하게 넣어 주세요. 핵심 동사는 해시태그나 그림 기호가 아닌 실제 한글 단어로 표시하고, 다른 글자나 워터마크는 넣지 마세요.
+6. 카드에 한글 텍스트를 넣을 경우 별명 "${nickname}", 직업명 "${jobName}", 핵심 동사 "${verbs}"를 각각 읽기 쉬운 문자 형태로 정확하게 넣어 주세요. 핵심 동사는 해시태그나 그림 기호가 아닌 실제 한글 단어로 표시하고, 다른 글자나 워터마크는 넣지 마세요. 특히 교복 상의에는 학교 마크·학교 문장·로고·배지·휘장을 절대 생성하지 말고, 왼쪽 가슴을 무늬 없는 차콜색으로 비워 두세요.
 7. 세로형 4:5 비율의 완성된 포스터처럼 만들어 주세요.
 
 나의 꿈과 지금의 모습을 응원하는 밝고 긍정적인 작품으로 완성해 주세요.`;

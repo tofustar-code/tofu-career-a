@@ -342,15 +342,19 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
 .choice-chip:hover{border-color:#e5a7be;transform:translateY(-1px)}
 .choice-chip.selected{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-dark);box-shadow:0 4px 12px rgba(224,90,132,.12)}
 
-.visual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px}
-.visual-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-  min-height:132px;padding:10px 7px;border:1.5px solid #edd8e1;border-radius:16px;
-  background:#fff;color:var(--ink);font-size:13px;font-weight:750;cursor:pointer;transition:.18s}
-.visual-choice:hover{border-color:#e5a7be;transform:translateY(-2px)}
-.visual-choice.selected{background:var(--rose-soft);border:2px solid var(--rose);box-shadow:0 4px 12px rgba(224,90,132,.12)}
-.visual-choice svg{width:76px;height:82px;display:block;overflow:visible}
-.visual-choice span{line-height:1.3;text-align:center}
-@media(max-width:640px){.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-choice{min-height:126px}}
+
+.visual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:13px}
+.visual-choice{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;
+  min-height:184px;padding:10px 9px 12px;border:1.5px solid #f0dce4;border-radius:20px;
+  background:linear-gradient(180deg,#fff 0%,#fff9fb 100%);color:var(--ink);font-size:13px;font-weight:750;
+  cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.visual-choice:hover{border-color:#e8a9bf;transform:translateY(-3px);box-shadow:0 7px 18px rgba(197,115,145,.12)}
+.visual-choice.selected{background:linear-gradient(180deg,#fff2f7 0%,#ffe8f0 100%);border:2px solid var(--rose);
+  box-shadow:0 5px 16px rgba(224,90,132,.16)}
+.visual-choice img{width:100%;max-width:150px;height:126px;object-fit:contain;display:block;border-radius:13px}
+.visual-choice span{line-height:1.35;text-align:center}
+@media(max-width:640px){.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.visual-choice{min-height:160px;padding:8px}.visual-choice img{height:112px}}
 
 .prompt-panel,.padlet-submit{margin-top:22px;padding:20px;border:1.5px solid var(--line);border-radius:20px;background:linear-gradient(125deg,#fff7fa,#faf5fc)}
 #dreamPrompt{display:block;width:100%;min-height:250px;padding:14px;border:1.5px solid #edd6e0;border-radius:14px;background:#fff;color:var(--ink);font:13px/1.7 "Pretendard","Noto Sans KR",sans-serif;resize:vertical}
@@ -613,7 +617,10 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
   <div class="padlet-submit">
     <h3 style="margin:0 0 8px">🖼️ 나의 꿈 갤러리 워크 전시하기</h3>
     <p style="margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.6">ChatGPT에서 완성한 일러스트 카드를 저장한 뒤, 아래 버튼을 눌러 갤러리 워크에 올려 주세요.</p>
-    <a class="btn primary" href="https://padlet.com/tofustart/dream2026" target="_blank" rel="noopener noreferrer">🌷 나의 꿈 갤러리 워크 전시하기 →</a>
+    <div class="btnrow" style="justify-content:center;gap:10px;flex-wrap:wrap">
+      <a class="btn secondary" href="https://sites.google.com/view/tofu1/%ED%99%88" target="_blank" rel="noopener noreferrer">🔔 띵커벨에 이미지 올리기 →</a>
+      <a class="btn primary" href="https://padlet.com/tofustart/dream2026" target="_blank" rel="noopener noreferrer">🌷 나의 꿈 갤러리 워크 전시하기 →</a>
+    </div>
   </div>
   <div class="btnrow">
     <button class="btn secondary" type="button" onclick="showStep(4)">← 다른 추천 직업 보기</button>
@@ -1265,72 +1272,32 @@ function selectJob(jobId) {
 
 const appearanceOptions = {
   face: [
-    ['둥근 얼굴형','둥근형'],['계란형 얼굴','계란형'],['갸름한 얼굴형','갸름형'],
-    ['각진 얼굴형','각진형'],['볼살이 통통한 얼굴형','통통한 볼']
+    ['둥근 얼굴형','둥근형'],['계란형 얼굴','계란형'],
+    ['갸름한 얼굴형','갸름형'],['각진 얼굴형','각진형']
   ],
   hair: [
-    ['턱선 길이의 단발머리','단발'],['어깨 길이의 중간 머리','중간 머리'],
-    ['가슴 아래까지 내려오는 긴 생머리','긴 생머리'],['하나로 묶은 머리','묶음머리'],
-    ['양 갈래로 묶은 머리','양 갈래'],['자연스러운 웨이브 머리','웨이브'],
-    ['앞머리가 있는 헤어스타일','앞머리 있음'],['앞머리가 없는 헤어스타일','앞머리 없음']
+    ['턱선 길이의 단발머리','단발머리'],['어깨 길이의 중간 머리','중간 머리'],
+    ['가슴 아래까지 내려오는 긴 생머리','긴 생머리'],['하나로 묶은 머리','묶은 머리']
   ],
   glasses: [
     ['안경을 착용하지 않음','안경 없음'],['둥근 테 안경을 착용함','둥근 안경'],
     ['얇은 테 안경을 착용함','얇은 테 안경'],['뿔테 안경을 착용함','뿔테 안경']
   ],
   skin: [
-    ['밝고 자연스러운 피부톤','밝은 톤'],['건강하고 따뜻한 피부톤','따뜻한 톤'],
-    ['차분하고 자연스러운 중간 피부톤','중간 톤']
+    ['밝고 자연스러운 피부톤','밝은 피부톤'],['화사하고 맑은 피부톤','맑은 피부톤'],
+    ['차분하고 자연스러운 중간 피부톤','중간 피부톤'],['건강하고 따뜻한 피부톤','따뜻한 피부톤']
   ]
 };
-function appearanceSvg(group, index) {
-  const skinColors = ['#f7d9c5','#d9a47e','#bd805f'];
-  const facePaths = [
-    'M38 15 C17 15 12 34 17 55 C21 73 31 82 45 82 C59 82 69 73 73 55 C78 34 69 15 52 15 Z',
-    'M38 13 C20 13 16 33 20 54 C24 73 34 83 45 83 C56 83 66 73 70 54 C74 33 64 13 52 13 Z',
-    'M39 12 C24 13 21 34 25 55 C29 73 37 83 45 83 C53 83 61 73 65 55 C69 34 60 12 51 12 Z',
-    'M29 17 Q45 8 61 17 L70 48 L63 72 Q45 88 27 72 L20 48 Z',
-    'M38 15 C17 15 12 34 17 55 Q20 70 31 77 Q45 88 59 77 Q70 70 73 55 C78 34 69 15 52 15 Z'
-  ];
-  const skin = group === 'skin' ? skinColors[index] : '#f1c7ad';
-  const face = group === 'face' ? facePaths[index] : facePaths[1];
-  let hair = '';
-  if (group === 'hair') {
-    const styles = [
-      '<path d="M16 43 Q10 7 45 7 Q80 7 74 43 L69 61 L64 31 Q45 18 26 31 L21 61Z" fill="#49342f"/>',
-      '<path d="M15 47 Q10 7 45 7 Q80 7 75 47 L71 69 Q65 77 62 57 L64 32 Q45 19 26 32 L28 57 Q25 77 19 69Z" fill="#49342f"/>',
-      '<path d="M14 49 Q9 5 45 5 Q81 5 76 49 L76 83 L65 83 L65 31 Q45 18 25 31 L25 83 L14 83Z" fill="#49342f"/>',
-      '<path d="M15 45 Q10 7 45 7 Q80 7 75 45 L69 63 L65 32 Q45 18 26 32 L21 63Z" fill="#49342f"/><path d="M66 35 Q86 41 78 73 Q72 82 67 72Z" fill="#49342f"/><circle cx="75" cy="75" r="5" fill="#e88cae"/>',
-      '<path d="M15 45 Q10 7 45 7 Q80 7 75 45 L69 63 L65 32 Q45 18 26 32 L21 63Z" fill="#49342f"/><path d="M24 35 Q4 42 12 73 Q18 82 23 72Z" fill="#49342f"/><path d="M66 35 Q86 42 78 73 Q72 82 67 72Z" fill="#49342f"/>',
-      '<path d="M15 45 Q10 7 45 7 Q80 7 75 45 L69 70 Q63 80 61 55 Q45 70 29 55 Q27 80 21 70Z" fill="#49342f"/><path d="M23 28 Q35 12 45 25 Q57 11 68 28" fill="none" stroke="#49342f" stroke-width="7" stroke-linecap="round"/>',
-      '<path d="M15 45 Q10 7 45 7 Q80 7 75 45 L69 61 L64 31 Q45 18 26 31 L21 61Z" fill="#49342f"/><path d="M23 30 Q33 20 45 27 Q57 20 67 30 L64 39 Q45 32 26 39Z" fill="#49342f"/>',
-      '<path d="M15 45 Q10 7 45 7 Q80 7 75 45 L69 61 L64 31 Q45 18 26 31 L21 61Z" fill="#49342f"/>'
-    ];
-    hair = styles[index];
-  }
-  let glasses = '';
-  if (group === 'glasses') {
-    const styles = [
-      '',
-      '<circle cx="33" cy="48" r="10" fill="none" stroke="#49342f" stroke-width="3"/><circle cx="57" cy="48" r="10" fill="none" stroke="#49342f" stroke-width="3"/><path d="M43 48H47" stroke="#49342f" stroke-width="3"/>',
-      '<rect x="21" y="40" width="21" height="15" rx="5" fill="none" stroke="#806c63" stroke-width="2"/><rect x="48" y="40" width="21" height="15" rx="5" fill="none" stroke="#806c63" stroke-width="2"/><path d="M42 47H48" stroke="#806c63" stroke-width="2"/>',
-      '<rect x="20" y="39" width="23" height="17" rx="4" fill="none" stroke="#302824" stroke-width="4"/><rect x="47" y="39" width="23" height="17" rx="4" fill="none" stroke="#302824" stroke-width="4"/><path d="M43 47H47" stroke="#302824" stroke-width="4"/>'
-    ];
-    glasses = styles[index];
-  }
-  const swatch = group === 'skin' ? `<circle cx="45" cy="44" r="28" fill="${skin}" stroke="#d9b29e" stroke-width="2"/><path d="M31 43 Q36 39 40 43 M50 43 Q55 39 59 43" fill="none" stroke="#65483d" stroke-width="2.5" stroke-linecap="round"/><path d="M38 57 Q45 62 52 57" fill="none" stroke="#b86f72" stroke-width="2.5" stroke-linecap="round"/>` : '';
-  return `<svg viewBox="0 0 90 92" role="img" aria-hidden="true">
-    ${group === 'skin' ? swatch : `<path d="${face}" fill="${skin}" stroke="#c58e78" stroke-width="1.5"/>${hair}<path d="M31 47 Q35 44 39 47 M51 47 Q55 44 59 47" fill="none" stroke="#49342f" stroke-width="2.5" stroke-linecap="round"/><path d="M39 64 Q45 68 51 64" fill="none" stroke="#b86f72" stroke-width="2.5" stroke-linecap="round"/>${glasses}` }
-  </svg>`;
-}
 function renderAppearanceOptions() {
+  const assetRow = {face:1, hair:2, glasses:3, skin:4};
   Object.entries(appearanceOptions).forEach(([group, options]) => {
     const grid = document.querySelector(`[data-visual-group="${group}"]`);
     if (!grid) return;
     grid.innerHTML = options.map(([value,label], index) => `
-      <button type="button" class="visual-choice ${index === 0 ? 'selected' : ''}"
-        data-group="${group}" data-value="${value}" aria-pressed="${index === 0 ? 'true' : 'false'}">
-        ${appearanceSvg(group,index)}<span>${label}</span>
+      <button type="button" class="visual-choice ${appearanceChoices[group] === value ? 'selected' : ''}"
+        data-group="${group}" data-value="${value}" aria-pressed="${appearanceChoices[group] === value ? 'true' : 'false'}">
+        <img src="assets/appearance-${assetRow[group]}-${index+1}.webp" alt="${label} 캐릭터 예시" loading="lazy">
+        <span>${label}</span>
       </button>`).join('');
   });
 }
@@ -1383,6 +1350,7 @@ function generateDreamPrompt() {
 [나의 진로 탐색 결과]
 - 핵심 동사 3개(한글 문자 그대로): ${verbs}
 - 선택한 미래 직업: ${jobName}
+- 캐릭터 연령과 복장: 중학교 여학생. 첨부한 「서여진 캐릭터 보드」를 교복 디자인 참고 이미지로 삼고, 차콜 재킷·흰 셔츠·빨강/초록 체크 넥타이·가슴의 빨간 문장·체크 플리츠 스커트를 반영할 것.
 
 [그림 제작 요청]
 1. 위에 적힌 얼굴형, 헤어스타일, 안경 착용 여부, 피부톤을 주인공 외모에 정확하게 반영해 주세요.

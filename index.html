@@ -83,7 +83,7 @@ header p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
   border-radius:999px;overflow:hidden;
 }
 .bar{
-  height:100%;width:16.6%;
+  height:100%;width:14.2857%;
   background:linear-gradient(90deg,var(--rose),#f497b6);
   border-radius:999px;transition:width .4s cubic-bezier(.34,1.35,.64,1);
 }
@@ -317,50 +317,6 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
   display:inline-flex;align-items:center;justify-content:center;
 }
 
-/* 카드 제작 스튜디오 */
-.studio-box{
-  background:linear-gradient(135deg,#fff4f8 0%,#f8f1fc 100%);
-  border:1.5px solid #f0d8e2;border-radius:22px;
-  padding:24px;text-align:center;
-}
-.studio-header-seoyeo{
-  display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;
-}
-.studio-header-seoyeo img{
-  width:54px;height:54px;border-radius:16px;background:#fff;
-  padding:3px;border:1.5px solid #efd2de;object-fit:contain;
-}
-.studio-box h3{margin:0;font-size:18.5px;color:var(--ink)}
-.studio-box p{margin:0 0 16px;font-size:13.8px;color:var(--muted)}
-.upload-label{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:11px 22px;border-radius:999px;
-  background:#fff;border:2px dashed #e6a8c0;
-  color:var(--rose-dark);font-weight:800;font-size:14px;cursor:pointer;transition:.2s;
-}
-.upload-label:hover{background:#fff7f9;border-color:var(--rose)}
-.portrait-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center;width:100%;margin:0 auto;text-align:center}.portrait-actions>*{margin:0 auto}
-.canvas-wrap{margin:18px auto 12px;max-width:360px}
-#illustCanvas{
-  width:100%;height:auto;border-radius:20px;
-  box-shadow:0 12px 26px rgba(184,61,101,0.14);display:none;
-}
-
-/* 서여 꿈 전시관 전시 신청 박스 */
-.publish-box{
-  margin-top:24px;padding:24px;background:#fff;
-  border:1.5px solid #f0d8e2;border-radius:20px;text-align:center;
-}
-.publish-box h3{margin:0 0 8px;font-size:18.5px;color:var(--ink)}
-.publish-box p{margin:0 0 16px;font-size:13.8px;color:var(--muted);line-height:1.6}
-.publish-form-row{
-  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center;
-}
-.publish-form-row select{
-  padding:11px 16px;border:1.5px solid #edd6e0;border-radius:12px;
-  background:#fff;color:var(--ink);font-weight:700;cursor:pointer;outline:none;
-}
-.publish-form-row select:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(224,90,132,0.14)}
 .gallery-note{font-size:12.5px;color:#7e829c;line-height:1.6;margin-top:12px}
 
 .footer{font-size:12px;color:#8a8ea8;text-align:center;line-height:1.7;margin-top:28px}
@@ -373,25 +329,23 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
   header,.header-main,.infohead{flex-direction:column;align-items:center;text-align:center}
   .header-main>div:last-child{text-align:center}
   .job-cards,.stat-strip,.roadmap,.infogrid{grid-template-columns:1fr}
-  .studio-box,.publish-box{padding:16px}
-  .publish-form-row{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
-  .publish-form-row label{align-self:end;text-align:left}
-  .publish-form-row input,.publish-form-row select,.publish-form-row button{width:100%!important;min-width:0}
-  .publish-form-row #exhibitionYearLabel{grid-column:span 2}
   .btnrow{gap:8px}
   .btnrow .btn{flex:1 1 100%}
-  .canvas-wrap{width:min(100%,360px)}
 }
 @media(max-width:420px){
   .wrap{padding:12px 9px 38px}
   .panel{padding:13px;border-radius:17px}
-  .studio-box,.publish-box{padding:12px;border-radius:16px}
-  .studio-header-seoyeo{flex-direction:column}
-  .portrait-actions{flex-direction:column;gap:9px}
-  .portrait-actions .upload-label,.portrait-actions button{width:min(100%,280px);justify-content:center}
-  .publish-form-row{grid-template-columns:1fr}
-  .publish-form-row #exhibitionYearLabel{grid-column:auto}
 }
+
+.choice-grid{display:flex;flex-wrap:wrap;gap:9px}
+.choice-chip{border:1.5px solid #edd8e1;background:#fff;color:var(--ink);border-radius:14px;padding:11px 15px;font-size:14px;font-weight:750;transition:.18s;min-height:44px}
+.choice-chip:hover{border-color:#e5a7be;transform:translateY(-1px)}
+.choice-chip.selected{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-dark);box-shadow:0 4px 12px rgba(224,90,132,.12)}
+.prompt-panel,.padlet-submit{margin-top:22px;padding:20px;border:1.5px solid var(--line);border-radius:20px;background:linear-gradient(125deg,#fff7fa,#faf5fc)}
+#dreamPrompt{display:block;width:100%;min-height:250px;padding:14px;border:1.5px solid #edd6e0;border-radius:14px;background:#fff;color:var(--ink);font:13px/1.7 "Pretendard","Noto Sans KR",sans-serif;resize:vertical}
+#dreamPrompt:focus{outline:2px solid rgba(224,90,132,.22);border-color:var(--rose)}
+.padlet-submit{text-align:center}
+@media(max-width:640px){.choice-chip{flex:1 1 calc(50% - 9px);padding:10px 8px}.prompt-panel,.padlet-submit{padding:15px}}
 </style>
 </head>
 <body>
@@ -399,7 +353,7 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
 <header>
   <div class="header-main">
     <div class="seoyeo-hero-box" title="서여진">
-      <img src="서여진_2.png" alt="서여진 캐릭터" onerror="this.src='서여진.png';this.onerror=function(){this.parentElement.style.display='none'}">
+      <img src="서여진_2.png" alt="서여진 캐릭터" onerror="if(this.src.endsWith('서여진_2.png')){this.src='서여진.png'}else{this.parentElement.style.display='none'}">
     </div>
     <div>
       <span class="tag">🌸 천안서여중 진로정보 탐색활동 · 꿈 찾기 동사</span>
@@ -407,18 +361,18 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
       <p>서여진과 함께 가슴을 뛰게 하는 동사를 골라 나만의 미래 직업을 발견해 봐요!</p>
     </div>
   </div>
-  <a href="seoyeo_dream_gallery.html" class="hall-link-btn">🏛️ 서여 꿈 전시관 구경하기 →</a>
+  <a href="https://padlet.com/tofustart/dream2026" target="_blank" rel="noopener noreferrer" class="hall-link-btn">🖼️ 나의 꿈 갤러리 워크 →</a>
 </header>
 
 <div class="progress-wrap">
   <div class="progress"><div class="bar" id="bar"></div></div>
-  <div class="steps"><span id="stepText">INTRO · 활동 안내 영상 보기</span><span id="stepCount">준비 / 5</span></div>
+  <div class="steps"><span id="stepText">INTRO · 활동 안내 영상 보기</span><span id="stepCount">준비 / 6</span></div>
 </div>
 
 <!-- INTRO: 유튜브 영상 일러스트 이동 버튼 -->
 <section class="panel" id="step0">
   <div class="step-head">
-    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="this.src='서여진.png'"></div>
+    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="if(this.src.endsWith('서여진_2.png')){this.src='서여진.png'}else{this.parentElement.style.display='none'}"></div>
     <div>
       <h2>🎬 시작하기 전에 · 꿈 찾기 동사 영상 보기</h2>
       <p>아래의 <b>유튜브 영상 일러스트 버튼</b>을 눌러 영상을 시청한 뒤 활동을 시작해 보세요! 이미 봤거나 바로 시작하고 싶다면 아래 스킵 버튼으로 넘어갈 수 있어요.</p>
@@ -481,7 +435,7 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
 <!-- 활동 1 -->
 <section class="panel hidden" id="step1">
   <div class="step-head">
-    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="this.src='서여진.png'"></div>
+    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="if(this.src.endsWith('서여진_2.png')){this.src='서여진.png'}else{this.parentElement.style.display='none'}"></div>
     <div>
       <h2>🌷 활동 1 · 돈과 관계없이 계속하고 싶은 직업 찾기</h2>
       <p>내가 되고 싶거나 '저런 거 해보면 어떨까?' 생각했던 직업들을 골라 보고, 그중 <b>돈이 아주 많아도 계속하고 싶은 직업 3개 이상</b>을 클릭해 💗 하트를 눌러 주세요!</p>
@@ -521,7 +475,7 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
 <!-- 활동 2 -->
 <section class="panel hidden" id="step2">
   <div class="step-head">
-    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="this.src='서여진.png'"></div>
+    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="if(this.src.endsWith('서여진_2.png')){this.src='서여진.png'}else{this.parentElement.style.display='none'}"></div>
     <div>
       <h2>💓 활동 2 · 내 가슴을 뛰게 하는 '꿈 찾기 동사' 10개 고르기</h2>
       <p>그럴듯해 보이는 단어가 아니라, <b>정말 내 마음이 두근거리는 동사 10개</b>를 골라 주세요! (총 75개 동사)</p>
@@ -551,7 +505,7 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
 <!-- 활동 3 -->
 <section class="panel hidden" id="step3">
   <div class="step-head">
-    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="this.src='서여진.png'"></div>
+    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="if(this.src.endsWith('서여진_2.png')){this.src='서여진.png'}else{this.parentElement.style.display='none'}"></div>
     <div>
       <h2>✨ 활동 3 · 나의 눈을 반짝이게 하는 핵심 동사 3개 고르기</h2>
       <p>활동 2에서 고른 10개의 동사 중, <b>유독 시선이 오래 머물고 눈이 반짝이는 최종 동사 3개</b>를 남겨 보세요!</p>
@@ -570,7 +524,7 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
 <!-- 활동 4 -->
 <section class="panel hidden" id="step4">
   <div class="step-head">
-    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="this.src='서여진.png'"></div>
+    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="if(this.src.endsWith('서여진_2.png')){this.src='서여진.png'}else{this.parentElement.style.display='none'}"></div>
     <div>
       <h2>🌸 활동 4 · 동사 3개의 공통점 & 구체적인 추천 직업</h2>
       <p>내가 고른 3개 동사의 공통점을 분석해 꼭 어울리는 직업을 찾았어요. <b>가장 끌리는 직업 1개</b>를 클릭해 자세히 알아보세요!</p>
@@ -586,71 +540,106 @@ input[type=text]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,90
   </div>
 </section>
 
-<!-- STEP 5 -->
+<!-- 활동 5: 선택 직업 자세히 알아보기 -->
 <section class="panel hidden" id="step5">
   <div class="infographic" id="jobDetailView"></div>
+  <div class="btnrow">
+    <button class="btn secondary" type="button" onclick="showStep(4)">← 다른 추천 직업 보기</button>
+    <button class="btn primary" type="button" onclick="goStep6()">처음부터 다시 탐험하기 →</button>
+  </div>
+</section>
 
-  <div class="studio-box" style="margin-top:22px">
-    <div class="studio-header-seoyeo">
-      <img src="서여진_2.png" alt="서여진" onerror="this.src='서여진.png'">
-      <h3>🎨 나만의 직업 일러스트 카드 만들기</h3>
-    </div>
-    <p>내 사진 또는 서여진 캐릭터를 선택해 나만의 직업 일러스트 카드를 꾸며 보세요.</p>
-    <div class="portrait-actions">
-      <label class="upload-label">📸 내 사진 업로드하기
-        <input type="file" id="photoUpload" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
-      </label>
-      <button type="button" class="btn secondary" onclick="chooseSeoyeojinCharacter()">🌷 서여진 캐릭터</button>
-    </div>
-    <div id="portraitStatus" class="gallery-note">사진 또는 서여진 캐릭터를 선택해 주세요.</div>
-    <div class="canvas-wrap">
-      <canvas id="illustCanvas" width="720" height="900"></canvas>
-    </div>
-    <div id="downloadActions" class="hidden" style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:10px">
-      <button id="downloadBtn" class="btn primary" onclick="downloadCard()">🖼️ 이미지(PNG) 다운로드</button>
-      <button class="btn secondary" onclick="downloadCardPdf()">📄 PDF 다운로드</button>
-    </div>
-
-    <!-- 서여 꿈 전시관 전시 신청 박스 -->
-    <div class="publish-box">
-      <h3>🏛️ 서여 꿈 전시관에 전시하기</h3>
-      <p>전시 신청 후 교사가 승인하면 <b>서여 꿈 전시관</b>에 공개돼요.<br>이름 두 글자와 카드 이미지가 공개되며, 연락처 등 민감한 개인정보는 입력하지 마세요.</p>
-      <div class="publish-form-row">
-        <label style="font-weight:800">전시 연도</label>
-        <strong id="exhibitionYearLabel" style="padding:11px 16px;border-radius:12px;background:#fff7f9;color:var(--rose-dark)"></strong>
-        <button id="publishBtn" type="button" class="btn primary" style="padding:11px 22px" onclick="publishDreamCard()">✨ 갤러리에 전시하기</button>
-      </div>
-      <div class="gallery-note">입력한 두 글자 이름과 카드 이미지가 전시됩니다. 공개를 원하지 않을 경우 꿈 카드만 다운로드하세요. 꿈 전시관에 공개할 경우 아래 사항에 동의해 주세요.</div>
-      <label style="display:flex;gap:8px;align-items:flex-start;justify-content:center;margin:14px auto 4px;max-width:680px;font-size:13px;line-height:1.6;text-align:left;cursor:pointer">
-        <input type="checkbox" id="privacyConsent" style="margin-top:4px">
-        <span>안내를 읽었습니다. 연락처 등 민감한 개인정보를 입력하지 않았으며, 이름 두 글자와 카드 이미지가 공개되는 것에 동의합니다.</span>
-      </label>
-      <div id="photoConsentWrap" class="hidden" style="margin:10px auto 4px;max-width:680px;padding:12px;border:1.5px solid #f0c5d4;border-radius:12px;background:#fff7fa">
-        <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.6;cursor:pointer">
-          <input type="checkbox" id="photoPublicConsent" style="margin-top:4px">
-          <span><b>실제 얼굴 사진 공개 별도 동의 (필수)</b><br>내가 업로드한 실제 얼굴 사진이 꿈 카드에 포함되어 전시관 방문자에게 공개되는 것에 별도로 동의합니다. 동의하지 않으면 사진을 제거하고 서여진 캐릭터 또는 빈 얼굴로 바꿔 주세요.</span>
-        </label>
-      </div>
-      <div id="publishStatus" class="gallery-note" style="font-weight:700;color:var(--rose-dark)"></div>
-      <div style="margin-top:16px">
-        <a href="seoyeo_dream_gallery.html" class="btn secondary">🏛️ 서여 꿈 전시관 바로 가기 →</a>
-      </div>
+<!-- 활동 6: 나의 직업 일러스트 카드 만들기 -->
+<section class="panel hidden" id="step6">
+  <div class="step-head">
+    <div class="step-avatar"><img src="서여진_2.png" alt="서여진" onerror="if(this.src.endsWith('서여진_2.png')){this.src='서여진.png'}else{this.parentElement.style.display='none'}"></div>
+    <div>
+      <h2>🎨 활동 6 · 나의 직업 일러스트 카드 만들기</h2>
+      <p>지금 나의 모습을 선택하고, 나의 꿈을 담은 일러스트 카드를 만들어 갤러리 워크에 전시해 보세요!</p>
     </div>
   </div>
-
+  <div class="common-box" style="margin-bottom:20px">
+    <h3 style="margin:0 0 8px">🌷 지금 나의 모습을 선택하세요</h3>
+    <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">각 항목에서 나와 가장 비슷한 모습을 골라 주세요. 선택한 내용은 일러스트 생성 프롬프트에 반영됩니다.</p>
+  </div>
+  <div class="field">
+    <div class="q">1. 나의 얼굴형</div>
+    <div class="choice-grid">
+      <button type="button" class="choice-chip selected" data-group="face" data-value="둥근 얼굴형">😊 둥근형</button>
+      <button type="button" class="choice-chip" data-group="face" data-value="계란형 얼굴">🙂 계란형</button>
+      <button type="button" class="choice-chip" data-group="face" data-value="갸름한 얼굴형">☺️ 갸름형</button>
+      <button type="button" class="choice-chip" data-group="face" data-value="각진 얼굴형">😌 각진형</button>
+      <button type="button" class="choice-chip" data-group="face" data-value="볼살이 통통한 얼굴형">🥰 통통한 볼</button>
+    </div>
+  </div>
+  <div class="field">
+    <div class="q">2. 나의 헤어스타일</div>
+    <div class="choice-grid">
+      <button type="button" class="choice-chip selected" data-group="hair" data-value="턱선 길이의 단발머리">💇‍♀️ 단발</button>
+      <button type="button" class="choice-chip" data-group="hair" data-value="어깨 길이의 중간 머리">💇‍♀️ 중간 머리</button>
+      <button type="button" class="choice-chip" data-group="hair" data-value="가슴 아래까지 내려오는 긴 생머리">💁‍♀️ 긴머리</button>
+      <button type="button" class="choice-chip" data-group="hair" data-value="하나로 묶은 머리">🎀 묶음머리</button>
+      <button type="button" class="choice-chip" data-group="hair" data-value="양 갈래로 묶은 머리">🎀 양 갈래</button>
+      <button type="button" class="choice-chip" data-group="hair" data-value="자연스러운 웨이브 머리">〰️ 웨이브</button>
+      <button type="button" class="choice-chip" data-group="hair" data-value="앞머리가 있는 헤어스타일">✂️ 앞머리 있음</button>
+      <button type="button" class="choice-chip" data-group="hair" data-value="앞머리가 없는 헤어스타일">✨ 앞머리 없음</button>
+    </div>
+  </div>
+  <div class="field">
+    <div class="q">3. 안경을 착용하나요?</div>
+    <div class="choice-grid">
+      <button type="button" class="choice-chip selected" data-group="glasses" data-value="안경을 착용하지 않음">👀 안경 없음</button>
+      <button type="button" class="choice-chip" data-group="glasses" data-value="둥근 테 안경을 착용함">🤓 둥근 안경</button>
+      <button type="button" class="choice-chip" data-group="glasses" data-value="얇은 테 안경을 착용함">👓 얇은 테 안경</button>
+      <button type="button" class="choice-chip" data-group="glasses" data-value="뿔테 안경을 착용함">🕶️ 뿔테 안경</button>
+    </div>
+  </div>
+  <div class="field">
+    <div class="q">4. 나의 피부톤 느낌</div>
+    <div class="choice-grid">
+      <button type="button" class="choice-chip selected" data-group="skin" data-value="밝고 자연스러운 피부톤">🌼 밝은 톤</button>
+      <button type="button" class="choice-chip" data-group="skin" data-value="건강하고 따뜻한 피부톤">🌞 따뜻한 톤</button>
+      <button type="button" class="choice-chip" data-group="skin" data-value="차분하고 자연스러운 중간 피부톤">🍑 자연스러운 톤</button>
+    </div>
+  </div>
+  <div class="field">
+    <div class="q">5. 카드에 담고 싶은 분위기</div>
+    <div class="choice-grid">
+      <button type="button" class="choice-chip selected" data-group="mood" data-value="밝고 사랑스러운 분위기">🌸 사랑스러운</button>
+      <button type="button" class="choice-chip" data-group="mood" data-value="세련되고 자신감 있는 분위기">💫 세련된</button>
+      <button type="button" class="choice-chip" data-group="mood" data-value="따뜻하고 다정한 분위기">☁️ 따뜻한</button>
+      <button type="button" class="choice-chip" data-group="mood" data-value="활기차고 씩씩한 분위기">🌈 활기찬</button>
+      <button type="button" class="choice-chip" data-group="mood" data-value="차분하고 지적인 분위기">📚 차분한</button>
+    </div>
+  </div>
+  <div class="prompt-panel">
+    <h3 style="margin:0 0 8px">✨ 나의 꿈 일러스트 만들기</h3>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.6">선택한 나의 모습과 진로 탐색 결과가 담긴 ChatGPT 이미지 생성 프롬프트를 자동으로 만들어요.</p>
+    <textarea id="dreamPrompt" rows="12" readonly aria-label="자동 생성된 나의 꿈 일러스트 프롬프트" placeholder="선택한 모습과 진로 탐색 결과가 여기에 표시됩니다."></textarea>
+    <div class="btnrow" style="justify-content:center;margin-top:12px">
+      <button class="btn primary" type="button" onclick="generateDreamPrompt()">✨ 프롬프트 만들기</button>
+      <button class="btn secondary" type="button" onclick="copyDreamPrompt()">📋 프롬프트 복사하기</button>
+      <a class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">🤖 ChatGPT 바로가기</a>
+    </div>
+    <p id="promptStatus" class="gallery-note" role="status" aria-live="polite"></p>
+  </div>
+  <div class="padlet-submit">
+    <h3 style="margin:0 0 8px">🖼️ 나의 꿈 갤러리 워크 전시하기</h3>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.6">ChatGPT에서 완성한 일러스트 카드를 저장한 뒤, 아래 버튼을 눌러 갤러리 워크에 올려 주세요.</p>
+    <a class="btn primary" href="https://padlet.com/tofustart/dream2026" target="_blank" rel="noopener noreferrer">🌷 나의 꿈 갤러리 워크 전시하기 →</a>
+  </div>
   <div class="btnrow">
-    <button class="btn secondary" onclick="showStep(4)">← 다른 추천 직업 보기</button>
-    <button class="btn primary" onclick="location.reload()">처음부터 다시 탐험하기</button>
+    <button class="btn secondary" type="button" onclick="showStep(4)">← 다른 추천 직업 보기</button>
+    <button class="btn primary" type="button" onclick="restartExploration()">처음부터 다시 탐험하기 ↻</button>
   </div>
 </section>
 
 <div class="footer">
   서여진과 꿈 찾기 동사로 나의 적성과 직업을 찾아봐요 · 진로정보탐색활동 워크북 기반<br>
-  영상 출처: 유튜브 [이조잘 JOJAL LEE] (https://www.youtube.com/watch?v=tQgYSkstenY) · 업로드한 사진은 카드 변환 후 안전하게 처리됩니다.
+  <a href="https://sites.google.com/view/tofu1/%ED%99%88" target="_blank" rel="noopener noreferrer">띵커벨 홈</a> · <a href="https://padlet.com/tofustart/dream2026" target="_blank" rel="noopener noreferrer">나의 꿈 갤러리 워크</a>
 </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 let myJobs = [
   { name:"웹툰·일러스트 작가", loved:false },
@@ -978,112 +967,15 @@ let selected3 = [];
 let currentVerbFilter = 'all';
 let currentRecommendedJobs = [];
 let selectedJob = null;
-let uploadedPhotoImg = null;
-let portraitMode = 'blank';
-const DEFAULT_PHOTO_CANDIDATES = ["서여진_2.png", "서여진.png"];
-const FALLBACK_SVG_SRC = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff2f6"/><stop offset="100%" stop-color="#f8f0fc"/></linearGradient></defs><rect width="360" height="360" fill="url(#g)"/><circle cx="180" cy="145" r="68" fill="#fff"/><text x="180" y="168" font-size="82" text-anchor="middle">🌸</text><text x="180" y="260" font-size="24" font-weight="bold" fill="#b83d65" text-anchor="middle">서여진 캐릭터</text></svg>`);
 
-// Supabase 설정
-const SUPABASE_URL = 'https://susfxvtsampovqaqdaeh.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_SdKJ4L_jxXVNXxqdz9hZuA_ak7Phb_S';
-const CLOUD_MODE = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_') && !SUPABASE_ANON_KEY.includes('YOUR_');
-
-let supabaseClient = null;
-let cloudUser = null;
-const DREAM_GALLERY_KEY = 'dubu_dream_gallery_v4';
-const DREAM_USER_KEY = 'dubu_dream_user_v4';
-
-let teacherInviteValid = false;
-let teacherInviteToken = null;
-let teacherSpecialCounts = {};
-let dreamGallery = [];
-try {
-  dreamGallery = JSON.parse(localStorage.getItem(DREAM_GALLERY_KEY) || '[]');
-  if (!Array.isArray(dreamGallery)) dreamGallery = [];
-} catch (e) {
-  dreamGallery = [];
-}
-let dreamUserId = localStorage.getItem(DREAM_USER_KEY) || ('local_' + Math.random().toString(36).slice(2));
-try { localStorage.setItem(DREAM_USER_KEY, dreamUserId); } catch (e) {}
-
-function persistDreamGallery() {
-  try {
-    localStorage.setItem(DREAM_GALLERY_KEY, JSON.stringify(dreamGallery));
-    return true;
-  } catch (e) {
-    alert('브라우저 저장 공간이 부족합니다.');
-    return false;
-  }
-}
-
-function cloudReady() {
-  return !!supabaseClient && !!cloudUser;
-}
-
-function setPublishStatus(msg, isError = false) {
-  const el = document.getElementById('publishStatus');
-  if (!el) return;
-  el.textContent = msg;
-  el.style.color = isError ? '#b82948' : '#b83d65';
-}
-
-async function initDreamCloud() {
-  if (!CLOUD_MODE || !window.supabase) {
-    setPublishStatus('시범 모드: 현재 브라우저에 저장됩니다.');
-    return;
-  }
-  try {
-    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    let { data: sessionData } = await supabaseClient.auth.getSession();
-    let user = sessionData?.session?.user;
-    if (!user) {
-      const { data, error } = await supabaseClient.auth.signInAnonymously();
-      if (error) throw error;
-      user = data.user;
-    }
-    cloudUser = user;
-    dreamUserId = cloudUser.id;
-    try { localStorage.setItem(DREAM_USER_KEY, dreamUserId); } catch (e) {}
-    setPublishStatus('공동 전시관 서버 연결 완료 · 전시하기를 누르면 서여 꿈 전시관으로 이동합니다.');
-  } catch (e) {
-    setPublishStatus('공동 전시관 연결 오류: ' + e.message, true);
-  }
-}
-
-async function publishDreamCard() {
-  const canvas = document.getElementById('illustCanvas');
-  const consent = document.getElementById('privacyConsent');
-  const photoConsent = document.getElementById('photoPublicConsent');
-  if (!canvas || canvas.style.display === 'none' || !selectedJob) {
-    return alert('먼저 직업 일러스트 카드를 생성해 주세요.');
-  }
-  if (!consent?.checked) return alert('전시 카드 공개 동의를 선택해 주세요.');
-  const studentName = document.getElementById('studentName').value.trim();
-  if (studentName.length !== 2) return alert('공개할 이름 두 글자를 입력해 주세요.');
-  const nickname = getDisplayName().slice(0, 30);
-  const hasRealPhoto = portraitMode === 'photo';
-  if (hasRealPhoto && !photoConsent?.checked) return alert('실제 얼굴 사진을 전시하려면 사진 공개에 별도로 동의해야 합니다.');
-  const year = new Date().getFullYear();
-  const image = canvas.toDataURL('image/jpeg', 0.82);
-  const btn = document.getElementById('publishBtn');
-  if (btn) { btn.disabled = true; btn.textContent = '전시 신청 중...'; }
-  try {
-    if (cloudReady()) {
-      const { error } = await supabaseClient.from('dream_cards').insert({
-        entry_year: year, exhibition_year: year,
-        nickname: studentName, job: selectedJob.name, image_data: image,
-        owner_id: dreamUserId, status: 'pending'
-      });
-      if (error) return alert('전시 신청 실패: ' + error.message);
-      alert('전시 신청이 완료되었어요! 진로교사 승인 후 공개됩니다. 실제 이름이나 학번 등 개인정보는 저장하지 않습니다.');
-      window.location.href = 'seoyeo_dream_gallery.html?submitted=1';
-      return;
-    }
-    alert('전시 신청을 위해 온라인 전시관(Supabase)에 연결해야 합니다. 연결 후 다시 신청해 주세요.');
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '✨ 갤러리에 전시하기'; }
-  }
-}
+// 프로젝트 연결 정보(현재 버전은 갤러리 데이터베이스를 사용하지 않습니다).
+const APP_CONFIG = Object.freeze({
+  supabaseUrl: 'https://susfxvtsampovqaqdaeh.supabase.co',
+  supabasePublishableKey: 'sb_publishable_SdKJ4L_jxXVNXxqdz9hZuA_ak7Phb_S',
+  teacherAdminUid: '3e499c7d-71b3-4ab6-8c98-8f19be3be79a',
+  thinkerbellUrl: 'https://sites.google.com/view/tofu1/%ED%99%88',
+  padletUrl: 'https://padlet.com/tofustart/dream2026'
+});
 
 function renderMyJobs() {
   const wrap = document.getElementById('jobChips');
@@ -1184,18 +1076,22 @@ function toggleVerb3(text) {
 }
 
 function showStep(n) {
-  [0,1,2,3,4,5].forEach(i => document.getElementById('step' + i).classList.toggle('hidden', i !== n));
+  for (let i = 0; i <= 6; i++) {
+    const section = document.getElementById('step' + i);
+    if (section) section.classList.toggle('hidden', i !== n);
+  }
   const titles = {
     0: "INTRO · 활동 안내 영상 보기",
     1: "활동 1 · 내가 해보고 싶은 직업",
     2: "활동 2 · 꿈 찾기 동사 10개 고르기",
     3: "활동 3 · 핵심 동사 3개 고르기",
     4: "활동 4 · 공통점 & 구체적인 추천 직업",
-    5: "STEP 5 · 나의 꿈 직업 인포그래픽 & 일러스트"
+    5: "활동 5 · 선택 직업 자세히 알아보기",
+    6: "활동 6 · 나의 직업 일러스트 카드 만들기"
   };
-  document.getElementById('stepText').textContent = titles[n];
-  document.getElementById('stepCount').textContent = n === 0 ? "준비 / 5" : `${n} / 5`;
-  document.getElementById('bar').style.width = `${((n + 1) / 6) * 100}%`;
+  document.getElementById('stepText').textContent = titles[n] || "진로 탐험";
+  document.getElementById('stepCount').textContent = n === 0 ? "준비 / 6" : `${n} / 6`;
+  document.getElementById('bar').style.width = `${((n + 1) / 7) * 100}%`;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1219,9 +1115,7 @@ function updateDisplayName() {
   const adjectiveInput = document.getElementById('studentAdjective');
   if (name && !adjectiveInput.value.trim()) adjectiveInput.value = POSITIVE_ADJECTIVES[Math.floor(Math.random() * POSITIVE_ADJECTIVES.length)];
   if (status) status.textContent = name ? `꿈 카드에는 “${getDisplayName()}”으로 표시됩니다.` : '실명 대신 사용할 별명 두 글자를 입력해 주세요.';
-  if (selectedJob && document.getElementById('illustCanvas')?.style.display !== 'none') drawIllustCard(selectedPortrait());
 }
-function selectedPortrait() { return portraitMode === 'photo' || portraitMode === 'character' ? uploadedPhotoImg : null; }
 
 function goStep2() {
   const nickname = document.getElementById('studentName').value.trim();
@@ -1366,7 +1260,7 @@ function selectJob(jobId) {
 
       <div class="advice-box">
         <div class="advice-head">
-          <img src="서여진_2.png" alt="서여진" onerror="this.src='서여진.png'">
+          <img src="서여진_2.png" alt="서여진" onerror="if(this.src.endsWith('서여진_2.png')){this.src='서여진.png'}else{this.parentElement.style.display='none'}">
           <h3>💌 서여진의 진로 응원</h3>
         </div>
         <ul class="advice-list">
@@ -1379,210 +1273,103 @@ function selectJob(jobId) {
   `;
 
   showStep(5);
-  drawIllustCard(selectedPortrait());
 }
 
-function updatePhotoConsentUI() {
-  const wrap = document.getElementById('photoConsentWrap');
-  const checkbox = document.getElementById('photoPublicConsent');
-  if (!wrap) return;
-  const isPhoto = portraitMode === 'photo';
-  wrap.classList.toggle('hidden', !isPhoto);
-  if (!isPhoto && checkbox) checkbox.checked = false;
-}
+const appearanceChoices = {
+  face: '둥근 얼굴형',
+  hair: '턱선 길이의 단발머리',
+  glasses: '안경을 착용하지 않음',
+  skin: '밝고 자연스러운 피부톤',
+  mood: '밝고 사랑스러운 분위기'
+};
 
-function chooseSeoyeojinCharacter() {
-  const candidates = ['서여진_2.png', '서여진.png', '서여진(1).webp'];
-  const tryLoad = (idx) => {
-    if (idx >= candidates.length) { alert('서여진 캐릭터 이미지 파일을 찾을 수 없습니다.'); return; }
-    const img = new Image();
-    img.onload = () => {
-      uploadedPhotoImg = img;
-      portraitMode = 'character';
-      updatePhotoConsentUI();
-      document.getElementById('portraitStatus').textContent = '서여진 캐릭터를 선택했어요.';
-      if (selectedJob) drawIllustCard(img);
-    };
-    img.onerror = () => tryLoad(idx + 1);
-    img.src = candidates[idx];
-  };
-  tryLoad(0);
-}
-function clearPortraitSelection() {
-  uploadedPhotoImg = null;
-  portraitMode = 'blank';
-  updatePhotoConsentUI();
-  const file = document.getElementById('photoUpload');
-  if (file) file.value = '';
-  document.getElementById('portraitStatus').textContent = '얼굴 영역을 비워 두었어요.';
-  if (selectedJob) drawIllustCard(null);
-}
-
-function handlePhotoUpload(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    const img = new Image();
-    img.onload = function() {
-      uploadedPhotoImg = img;
-      portraitMode = 'photo';
-      updatePhotoConsentUI();
-      document.getElementById('portraitStatus').textContent = '내 사진을 선택했어요.';
-      drawIllustCard(img);
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-function drawIllustCard(photo) {
-  const canvas = document.getElementById('illustCanvas');
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  const name = getDisplayName() || '멋진 친구';
-
-  // 서여진 로즈·블러시·라벤더 파스텔 배경
-  const grad = ctx.createLinearGradient(0, 0, W, H);
-  grad.addColorStop(0, '#ffeef4');
-  grad.addColorStop(0.55, '#fff9fb');
-  grad.addColorStop(1, '#f7effc');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, W, H);
-
-  ctx.fillStyle = 'rgba(255,255,255,0.82)';
-  [[105,115,52],[155,120,38],[605,145,56],[650,150,40],[90,765,48],[630,785,52]].forEach(([x,y,r])=>{
-    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
-  });
-
-  // 메인 카드 프레임
-  ctx.save();
-  ctx.fillStyle = 'rgba(255,255,255,0.97)';
-  roundRect(ctx, 42, 42, W-84, H-84, 34);
-  ctx.fill();
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = '#f2dce5';
-  ctx.stroke();
-  ctx.restore();
-
-  // 상단 뱃지
-  ctx.fillStyle = '#fff2f6';
-  roundRect(ctx, 175, 76, 370, 44, 22);
-  ctx.fill();
-  ctx.fillStyle = '#b83d65';
-  ctx.font = '800 19px "Pretendard","Noto Sans KR",sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('🌸 SEOYEO DREAM ILLUSTRATION CARD 🌸', W/2, 105);
-
-  // 원형 캐릭터/사진 영역
-  const cx = W/2, cy = 345, radius = 175;
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-  ctx.closePath();
-  ctx.clip();
-
-  ctx.fillStyle = '#fff7f9';
-  ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
-
-  if (photo) {
-    const scale = Math.max((radius * 2) / photo.width, (radius * 2) / photo.height);
-    const drawW = photo.width * scale;
-    const drawH = photo.height * scale;
-    const dx = cx - drawW / 2;
-    const dy = cy - drawH * 0.44;
-    ctx.drawImage(photo, dx, dy, drawW, drawH);
+function goStep6() {
+  if (!selectedJob) {
+    alert('활동 4에서 추천 직업을 먼저 선택해 주세요.');
+    showStep(4);
+    return;
   }
-  ctx.restore();
-
-  // 원형 테두리
-  ctx.beginPath();
-  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-  ctx.lineWidth = 10;
-  ctx.strokeStyle = '#ffffff';
-  ctx.stroke();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = '#ebb8ca';
-  ctx.stroke();
-
-  // 우측 하단 직업 이모지 뱃지
-  ctx.beginPath();
-  ctx.arc(cx + 126, cy + 126, 50, 0, Math.PI * 2);
-  ctx.fillStyle = '#fff5f8';
-  ctx.fill();
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = '#e05a84';
-  ctx.stroke();
-  ctx.font = '50px serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(selectedJob.emoji, cx + 126, cy + 129);
-  ctx.textBaseline = 'alphabetic';
-
-  // 분야 및 별명
-  ctx.fillStyle = '#696d85';
-  ctx.font = '700 21px "Pretendard","Noto Sans KR",sans-serif';
-  ctx.fillText(`미래의 멋진 ${DOMAIN_META[selectedJob.domain].label} 인재`, W/2, 582);
-
-  ctx.fillStyle = '#2b2d42';
-  ctx.font = '900 40px "Pretendard","Noto Sans KR",sans-serif';
-  ctx.fillText(`${name}`, W/2, 640);
-
-  // 직업명 필 버튼
-  const pillGrad = ctx.createLinearGradient(100, 670, 620, 670);
-  pillGrad.addColorStop(0, '#e05a84');
-  pillGrad.addColorStop(1, '#f284a8');
-  ctx.fillStyle = pillGrad;
-  roundRect(ctx, 100, 672, 520, 64, 32);
-  ctx.fill();
-
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '800 24px "Pretendard","Noto Sans KR",sans-serif';
-  ctx.fillText(`${selectedJob.emoji}  ${selectedJob.name}`, W/2, 712);
-
-  // 핵심 동사 3개
-  ctx.fillStyle = '#b83d65';
-  ctx.font = '800 20px "Pretendard","Noto Sans KR",sans-serif';
-  ctx.fillText(selected3.map(v => `#${v}`).join('   '), W/2, 785);
-
-  ctx.fillStyle = '#8a8ea8';
-  ctx.font = '600 15px "Pretendard","Noto Sans KR",sans-serif';
-  ctx.fillText('서여진과 함께하는 꿈 찾기 동사 진로 탐험대', W/2, 830);
-
-  canvas.style.display = 'block';
-  document.getElementById('downloadActions').classList.remove('hidden');
+  generateDreamPrompt();
+  showStep(6);
 }
 
-function roundRect(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
+function selectAppearance(button) {
+  const group = button.dataset.group;
+  const value = button.dataset.value;
+  if (!group || !value) return;
+  appearanceChoices[group] = value;
+  document.querySelectorAll(`[data-group="${group}"]`).forEach(el => {
+    const selected = el === button;
+    el.classList.toggle('selected', selected);
+    el.setAttribute('aria-pressed', selected ? 'true' : 'false');
+  });
+  generateDreamPrompt();
 }
 
-function safeDreamFilename(v){return String(v||'나의꿈').replace(/[\\/:*?"<>|]/g,'_').slice(0,40);}
-function downloadCard(){
-  const canvas=document.getElementById('illustCanvas');if(!canvas||canvas.style.display==='none')return alert('먼저 카드를 생성해 주세요.');
-  const name=safeDreamFilename(getDisplayName()||'멋진친구');
-  const link=document.createElement('a');link.download=`${name}_${safeDreamFilename(selectedJob?.name)}_일러스트카드.png`;link.href=canvas.toDataURL('image/png');document.body.appendChild(link);link.click();link.remove();
-}
-function buildDreamPdf(canvas){
-  const data=canvas.toDataURL('image/jpeg',.94),raw=atob(data.split(',')[1]),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
-  const pw=595.28,ph=841.89,cw=312,ch=cw*canvas.height/canvas.width,x=(pw-cw)/2,y=(ph-ch)/2,enc=s=>new TextEncoder().encode(s),chunks=[],offsets=[];let pos=0;
-  const pb=b=>{chunks.push(b);pos+=b.length},ps=s=>pb(enc(s)),obj=i=>{offsets[i]=pos;ps(`${i} 0 obj\n`)};
-  ps('%PDF-1.4\n');obj(1);ps('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');obj(2);ps('<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');obj(3);ps(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);obj(4);ps(`<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`);pb(bytes);ps('\nendstream\nendobj\n');const stream=`q\n${cw} 0 0 ${ch} ${x} ${y} cm\n/Im0 Do\nQ\n`;obj(5);ps(`<< /Length ${enc(stream).length} >>\nstream\n${stream}endstream\nendobj\n`);const xr=pos;ps('xref\n0 6\n0000000000 65535 f \n');for(let i=1;i<=5;i++)ps(String(offsets[i]).padStart(10,'0')+' 00000 n \n');ps(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);return new Blob(chunks,{type:'application/pdf'});
-}
-function downloadCardPdf(){
-  const canvas=document.getElementById('illustCanvas');if(!canvas||canvas.style.display==='none')return alert('먼저 카드를 생성해 주세요.');
-  try{const blob=buildDreamPdf(canvas),url=URL.createObjectURL(blob),link=document.createElement('a'),name=safeDreamFilename(getDisplayName()||'멋진친구');link.href=url;link.download=`${name}_${safeDreamFilename(selectedJob?.name)}_일러스트카드.pdf`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}catch(e){console.error(e);alert('PDF 저장 중 오류가 발생했습니다: '+e.message);}
+function generateDreamPrompt() {
+  const nickname = getDisplayName() || '나';
+  const verbs = selected3.length ? selected3.join(', ') : '나의 핵심 가치와 강점';
+  const jobName = selectedJob?.name || '내가 꿈꾸는 직업';
+  const prompt = `중학생을 위한 따뜻하고 세련된 세로형 직업 진로 일러스트 카드를 만들어 주세요.
+
+[카드 주인공]
+- 별명: ${nickname}
+- 얼굴형: ${appearanceChoices.face}
+- 헤어스타일: ${appearanceChoices.hair}
+- 안경: ${appearanceChoices.glasses}
+- 피부톤: ${appearanceChoices.skin}
+- 전체 분위기: ${appearanceChoices.mood}
+
+[나의 진로 탐색 결과]
+- 핵심 동사 3개: ${verbs}
+- 선택한 미래 직업: ${jobName}
+
+[그림 제작 요청]
+1. 위에 적힌 얼굴형, 헤어스타일, 안경 착용 여부, 피부톤을 주인공 외모에 정확하게 반영해 주세요.
+2. 주인공은 선택한 직업(${jobName})을 실제로 수행하는 모습으로 표현해 주세요. 직업을 상징하는 도구와 배경을 자연스럽게 넣어 주세요.
+3. 핵심 동사 ${verbs}의 느낌이 표정, 자세, 주변 소품에 드러나게 해 주세요.
+4. 중학생이 좋아할 만한 귀엽고 감성적인 고품질 디지털 일러스트, 깨끗한 선, 부드러운 파스텔 색감, 따뜻한 조명으로 제작해 주세요.
+5. 인물은 카드 중앙에 전신 또는 무릎 위까지 보이게 배치하고, 배경은 복잡하지 않게 정리해 주세요.
+6. 카드에 한글 텍스트를 넣을 경우 별명 "${nickname}"과 직업명 "${jobName}"만 정확하게 넣어 주세요. 다른 글자나 워터마크는 넣지 마세요.
+7. 세로형 4:5 비율의 완성된 포스터처럼 만들어 주세요.
+
+나의 꿈과 지금의 모습을 응원하는 밝고 긍정적인 작품으로 완성해 주세요.`;
+  const textarea = document.getElementById('dreamPrompt');
+  if (textarea) textarea.value = prompt;
+  const status = document.getElementById('promptStatus');
+  if (status) status.textContent = '선택한 모습과 진로 탐색 결과를 프롬프트에 반영했어요.';
+  return prompt;
 }
 
+async function copyDreamPrompt() {
+  const prompt = generateDreamPrompt();
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(prompt);
+    } else {
+      const textarea = document.getElementById('dreamPrompt');
+      textarea.focus();
+      textarea.select();
+      if (!document.execCommand('copy')) throw new Error('copy unavailable');
+    }
+    document.getElementById('promptStatus').textContent = '프롬프트를 복사했어요! ChatGPT에 붙여 넣어 주세요.';
+  } catch (error) {
+    document.getElementById('promptStatus').textContent = '자동 복사가 제한되었어요. 프롬프트 영역을 선택해 복사해 주세요.';
+  }
+}
+
+function restartExploration() {
+  window.location.reload();
+}
+
+document.addEventListener('click', event => {
+  const choice = event.target.closest('.choice-chip');
+  if (choice) selectAppearance(choice);
+});
+document.querySelectorAll('.choice-chip').forEach(button => {
+  button.setAttribute('aria-pressed', button.classList.contains('selected') ? 'true' : 'false');
+});
 renderMyJobs();
-initDreamCloud();
 </script>
-<script>document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('exhibitionYearLabel');if(e)e.textContent=new Date().getFullYear()+'년';});</script>
 </body>
 </html>
